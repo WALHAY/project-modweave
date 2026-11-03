@@ -87,3 +87,72 @@ src/main/kotlin/               запуск приложения и конфиг
 src/test/kotlin/               HTTP-контракт, регрессии, репозитории, хранилище
 openapi/                      единственный исходный контракт и Arazzo-сценарий
 ```
+
+## Запуск лабораторной №4
+
+Нужны Docker с Compose v2, Python 3.10+ и OpenSSL. JDK 25 и Node.js устанавливаются в контейнере сборки; локально они для запуска стенда не нужны.
+
+```sh
+python3 scripts/setup-lab4.py
+docker compose up -d --build --wait
+python3 scripts/check-lab4.py
+```
+
+Открыть [http://localhost:8088](http://localhost:8088). Команда подготовки создаёт случайные секреты в `.env` и файлы доступа NGINX/SeaweedFS; существующие значения `.env` сохраняются. Шаблон — [.env.example](.env.example). Порт можно изменить переменной `WEB_PORT` в `.env`; внутренний порт приложения задаёт `APP_PORT` (по умолчанию 8090). После изменения выполнить `docker compose up -d --build --wait`.
+
+Только NGINX публикует порт, по умолчанию на `127.0.0.1`. PostgreSQL, Redis, SeaweedFS, приложение и Adminer доступны внутри Compose. `/admin`, `/management`, `/status` и `/status/data` требуют Basic Auth: логин `SERVICE_USER` и пароль `SERVICE_PASSWORD` из локального `.env`. Для Adminer дополнительно выбрать PostgreSQL, сервер `postgres`, значения `DB_NAME`, `DB_USER`, `DB_PASSWORD`. После входа выбрать схему `modweave`. Пароли БД и оператора независимы.
+
+| URL | Назначение |
+|---|---|
+| `/api/v1/…`, `/api/v2/…` | Существующее REST API, права определяет бэкенд |
+| `/api/v2/docs` | Swagger UI и актуальная OpenAPI |
+| `/legacy` | Скачать полнофункциональный консольный клиент |
+| `/documentation` | Визуализация этого README; исходник — `/documentation/README.md` |
+| `/`, `/reserved/` | Одна приветственная страница с эскизами приложения |
+| `/admin` | Защищённая админка PostgreSQL (Adminer) |
+| `/management` | Защищённая страница со ссылками на все разделы |
+| `/status` | Защищённый статус NGINX; данные — `/status/data` |
+| `/health` | 200, если NGINX обрабатывает запросы |
+| `/ready` | 200, если приложение, PostgreSQL и Redis готовы; иначе 503 |
+
+Проверка создаёт временные данные с уникальным префиксом, проверяет все операции консольного клиента через публичный API и удаляет свои записи. Только для роли тестового аккаунта и очистки используется локальный `docker compose exec postgres`; рабочие аккаунты не меняются. Для проверки только маршрутов: `python3 scripts/check-lab4.py --routes-only`. Подробные критерии, таблица маршрутов и результат — [docs/lab04.md](docs/lab04.md).
+
+```sh
+docker compose exec web nginx -t
+docker compose ps
+docker compose logs --tail=60 app web
+docker compose down
+```
+
+Данные сохраняются в именованных volumes после остановки. `restart: unless-stopped` запускает контейнеры после перезапуска Docker; на машине должен автоматически запускаться Docker Engine/Desktop. Число workers NGINX выбирает `worker_processes auto`.
+
+## Консольный клиент
+
+В исходном проекте нет старого MPA/SPA/TUI. Для пункта 4 лабораторной добавлен клиент, который получает все операции из собранной OpenAPI и работает через HTTP API; прямого доступа к БД или S3 у клиента нет.
+
+```sh
+python3 legacy/modweave.py --base-url http://localhost:8088
+python3 legacy/modweave.py --base-url http://localhost:8088 --list
+```
+
+Действие выбирается по номеру или `operationId`. Начать с `registerUser` и `login`; `refreshTokens` обновляет сеанс, `logout` забывает токены. Клиент поддерживает пагинацию, поиск, JSON/PATCH с `null`, формы, одиночные и повторные multipart-файлы, скачивание файлов и изображений. Пароли вводятся скрыто, токены живут только в памяти. Загрузка и скачивание используют потоки; существующие локальные файлы не перезаписываются. Для DELETE требуется ввод `DELETE`.
+
+Для назначения администратора зарегистрировать аккаунт через API, открыть `/admin` с реквизитами выше и в таблице `modweave.users` установить `is_admin=true` только нужному аккаунту. После этого клиенту доступны `createGame`, управление категориями и `moderateVersion`. По умолчанию новые пользователи администраторами не становятся.
+
+## Эскизы интерфейса
+
+Эскизы основаны на трёх сценариях WebLab №1, описанных выше. Они показывают будущие экраны, а не готовую SPA:
+
+![Каталог](static/img/catalog.svg)
+![Публикация](static/img/publish.svg)
+![Модерация](static/img/moderation.svg)
+
+## Проверки приложения
+
+Для запуска без контейнера сборки нужны JDK 25, Node.js/npm и работающий Docker для Testcontainers:
+
+```sh
+./gradlew check ktfmtCheck bootJar
+```
+
+Для проверки mock-контракта сначала запустить `./gradlew mockOpenApi` в отдельном терминале, затем `./gradlew testOpenApi`. Отчёт тестов — `build/reports/tests/test/index.html`. Требования №2/3 и предыдущие проверки — [docs/lab-review.md](docs/lab-review.md).

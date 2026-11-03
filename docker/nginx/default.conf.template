@@ -1,0 +1,107 @@
+upstream modweave_api {
+    server app:${APP_PORT};
+    keepalive 16;
+}
+
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+    absolute_redirect off;
+    client_max_body_size 500m;
+    add_header X-Content-Type-Options nosniff always;
+
+    location = / { try_files /static/index.html =404; }
+    location = /reserved { return 308 /reserved/; }
+    location = /reserved/ { try_files /static/index.html =404; }
+    location ^~ /static/ { try_files $uri =404; }
+    location ~ ^/docs/architecture/(use-case|er|bpmn)\.svg$ { try_files $uri =404; }
+    location ~ ^/docs/(lab04|lab-review)\.md$ { default_type text/plain; charset utf-8; }
+
+    location = /api/v2/docs/ { return 308 /api/v2/docs; }
+    location ~ ^/api/v[12](?:/|$) {
+        include /etc/nginx/proxy.conf;
+        proxy_pass http://modweave_api;
+    }
+    location /api/ { return 404; }
+
+    location = /legacy { try_files /static/legacy.html =404; }
+    location = /legacy/ { return 308 /legacy; }
+    location = /legacy/modweave.py {
+        default_type application/octet-stream;
+        add_header Content-Disposition 'attachment; filename="modweave.py"';
+        add_header X-Content-Type-Options nosniff;
+    }
+    location = /legacy/openapi.json { default_type application/json; }
+    location /legacy/ { return 404; }
+
+    location = /documentation { try_files /static/documentation.html =404; }
+    location = /documentation/ { return 308 /documentation; }
+    location = /documentation/README.md {
+        default_type text/plain;
+        charset utf-8;
+    }
+    location = /documentation/rendered.html { default_type text/html; charset utf-8; }
+    location /documentation/ { return 404; }
+
+    # Service pages have no alternate static URL that bypasses authentication.
+    location = /management {
+        default_type text/html;
+        charset utf-8;
+        add_header Cache-Control no-store always;
+        auth_basic "ModWeave operator";
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        alias /usr/share/nginx/service/management.html;
+    }
+    location /management/ { return 404; }
+    location = /admin {
+        auth_basic "ModWeave operator";
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        # try_files executes in the content phase, after the auth access phase.
+        try_files /does-not-exist @admin_redirect;
+    }
+    location @admin_redirect { return 308 /admin/; }
+    location ^~ /admin/ {
+        add_header Cache-Control no-store always;
+        auth_basic "ModWeave operator";
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        include /etc/nginx/proxy.conf;
+        proxy_set_header Authorization "";
+        proxy_pass http://adminer:8080/;
+    }
+    location = /status {
+        default_type text/html;
+        charset utf-8;
+        add_header Cache-Control no-store always;
+        auth_basic "ModWeave operator";
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        alias /usr/share/nginx/service/status.html;
+    }
+    location = /status/data {
+        add_header Cache-Control no-store always;
+        auth_basic "ModWeave operator";
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        stub_status;
+    }
+    location /status/ { return 404; }
+
+    location = /health {
+        default_type application/json;
+        add_header Cache-Control no-store;
+        return 200 '{"status":"UP","component":"nginx"}';
+    }
+    location = /ready {
+        include /etc/nginx/proxy.conf;
+        proxy_hide_header Cache-Control;
+        proxy_set_header Authorization "";
+        proxy_pass http://modweave_api/internal/health/readiness;
+        proxy_intercept_errors on;
+        error_page 500 502 503 504 = @unready;
+        add_header Cache-Control no-store always;
+    }
+    location @unready {
+        default_type application/json;
+        add_header Cache-Control no-store always;
+        return 503 '{"status":"DOWN"}';
+    }
+    location / { return 404; }
+}

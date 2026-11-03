@@ -38,6 +38,7 @@ class SecurityConfiguration(
         accessDeniedHandler = bearerProblemHandler
       }
       authorizeHttpRequests {
+        authorize(HttpMethod.GET, "/internal/health/**", permitAll)
         authorize("/api/*/auth/**", permitAll)
         authorize(HttpMethod.POST, "/api/*/users", permitAll)
         authorize(HttpMethod.GET, "/api/**", permitAll)

@@ -49,6 +49,7 @@ dependencies {
   implementation project(':api')
   implementation 'org.springframework.boot:spring-boot-starter-data-redis'
   implementation 'org.springframework.boot:spring-boot-starter-cache'
+  implementation 'org.springframework.boot:spring-boot-starter-actuator'
 
   runtimeOnly 'org.postgresql:postgresql:42.7.3'
   runtimeOnly 'org.webjars:swagger-ui:5.33.1'

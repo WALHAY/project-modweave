@@ -71,6 +71,21 @@ storage:
 server:
   port: 8080
 
+management:
+  endpoints:
+    web:
+      base-path: /internal
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db,redis
+
 security:
   jwt:
     issuer: modweave

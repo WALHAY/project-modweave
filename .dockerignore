@@ -1,0 +1,15 @@
+.git
+.gradle
+.kotlin
+.idea
+**/build
+logs
+*.log
+.env
+.env.*
+docker/nginx/.htpasswd
+docker/seaweedfs-local.json
+**/__pycache__
+docs/report
+docs/presentation
+labs.pdf

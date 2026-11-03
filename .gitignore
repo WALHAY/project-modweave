@@ -13,6 +13,11 @@ build/
 
 ## ENV ##
 .env
+.env.*
+!.env.example
+docker/nginx/.htpasswd
+docker/seaweedfs-local.json
+**/__pycache__/
 
 ### STS ###
 .apt_generated

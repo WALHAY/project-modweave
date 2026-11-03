@@ -1,0 +1,8 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Консольный клиент ModWeave</title><link rel="stylesheet" href="/static/site.css"></head><body>
+<header><a href="/">ModWeave</a><nav><a href="/documentation">О проекте</a><a href="/api/v2/docs">API</a></nav></header>
+<main><h1>Консольный клиент</h1><p class="lead">Просматривайте каталог, скачивайте файлы, публикуйте моды и версии, оставляйте комментарии и управляйте подборками. Администратору доступны модерация, игры и категории.</p>
+<p><a href="/legacy/modweave.py" download>Скачать modweave.py</a> · Нужен Python 3.10 или новее; дополнительные пакеты не требуются.</p>
+<pre>python3 modweave.py --base-url http://localhost:8088</pre>
+<p>Если вы изменили порт стенда, укажите его в <code>--base-url</code>. Выберите действие по номеру или названию. <code>registerUser</code> создаёт аккаунт, <code>login</code> выполняет вход, <code>logout</code> завершает сеанс. Пароль вводится скрыто, токены хранятся только в памяти.</p>
+<p>Клиент получает список всех операций из актуальной спецификации. Для загрузок укажите путь к файлу; несколько файлов задаются JSON-массивом путей. Скачивание сохраняется в новый файл и не перезаписывает существующий.</p>
+</main><footer><a href="/">На главную</a></footer></body></html>
