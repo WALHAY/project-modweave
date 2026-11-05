@@ -55,7 +55,6 @@ server {
     location = /admin {
         auth_basic "ModWeave operator";
         auth_basic_user_file /etc/nginx/.htpasswd;
-        # try_files executes in the content phase, after the auth access phase.
         try_files /does-not-exist @admin_redirect;
     }
     location @admin_redirect { return 308 /admin/; }
