@@ -98,7 +98,7 @@ docker compose up -d --build --wait
 python3 scripts/check-lab4.py
 ```
 
-Открыть [http://localhost:8088](http://localhost:8088). Команда подготовки создаёт случайные секреты в `.env` и файлы доступа NGINX/SeaweedFS; существующие значения `.env` сохраняются. Шаблон — [.env.example](.env.example). Порт можно изменить переменной `WEB_PORT` в `.env`; внутренний порт приложения задаёт `APP_PORT` (по умолчанию 8090). После изменения выполнить `docker compose up -d --build --wait`.
+Открыть [http://localhost](http://localhost). NGINX использует стандартный HTTP-порт 80, приложение — внутренний 8080; PostgreSQL — 5432, Redis — 6379, S3 — 8333, Adminer — 8080 внутри своего контейнера. Команда подготовки создаёт случайные секреты в `.env` и файлы доступа NGINX/SeaweedFS; существующие значения `.env` сохраняются. Шаблон — [.env.example](.env.example). Порт можно изменить переменной `WEB_PORT` в `.env`; внутренний порт приложения задаёт `APP_PORT` (по умолчанию 8080). После изменения выполнить `docker compose up -d --build --wait`. Для существующего стенда выставить `WEB_PORT=80` и `APP_PORT=8080` в `.env` — генератор не перезаписывает заданные значения.
 
 Только NGINX публикует порт, по умолчанию на `127.0.0.1`. PostgreSQL, Redis, SeaweedFS, приложение и Adminer доступны внутри Compose. `/admin`, `/management`, `/status` и `/status/data` требуют Basic Auth: логин `SERVICE_USER` и пароль `SERVICE_PASSWORD` из локального `.env`. Для Adminer дополнительно выбрать PostgreSQL, сервер `postgres`, значения `DB_NAME`, `DB_USER`, `DB_PASSWORD`. После входа выбрать схему `modweave`. Пароли БД и оператора независимы.
 
@@ -131,8 +131,8 @@ docker compose down
 В исходном проекте нет старого MPA/SPA/TUI. Для пункта 4 лабораторной добавлен клиент, который получает все операции из собранной OpenAPI и работает через HTTP API; прямого доступа к БД или S3 у клиента нет.
 
 ```sh
-python3 legacy/modweave.py --base-url http://localhost:8088
-python3 legacy/modweave.py --base-url http://localhost:8088 --list
+python3 legacy/modweave.py
+python3 legacy/modweave.py --list
 ```
 
 Действие выбирается по номеру или `operationId`. Начать с `registerUser` и `login`; `refreshTokens` обновляет сеанс, `logout` забывает токены. Клиент поддерживает пагинацию, поиск, JSON/PATCH с `null`, формы, одиночные и повторные multipart-файлы, скачивание файлов и изображений. Пароли вводятся скрыто, токены живут только в памяти. Загрузка и скачивание используют потоки; существующие локальные файлы не перезаписываются. Для DELETE требуется ввод `DELETE`.

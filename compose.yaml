@@ -6,10 +6,10 @@ services:
       context: .
       target: web
     environment:
-      APP_PORT: ${APP_PORT:-8090}
+      APP_PORT: ${APP_PORT:-8080}
       NGINX_ENVSUBST_FILTER: APP_PORT
     ports:
-      - "127.0.0.1:${WEB_PORT:-8088}:8080"
+      - "127.0.0.1:${WEB_PORT:-80}:80"
     volumes:
       - ./docker/nginx/.htpasswd:/run/secrets/operator.htpasswd:ro
     depends_on:
@@ -18,7 +18,7 @@ services:
       adminer:
         condition: service_started
     healthcheck:
-      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/health]
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/health]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -29,7 +29,7 @@ services:
       context: .
       target: app
     environment:
-      SERVER_PORT: ${APP_PORT:-8090}
+      SERVER_PORT: ${APP_PORT:-8080}
       SERVER_FORWARD_HEADERS_STRATEGY: framework
       SPRING_PROFILES_ACTIVE: prod
       LOG_FILE: /tmp/modweave.log

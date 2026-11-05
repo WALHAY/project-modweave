@@ -249,7 +249,7 @@ def interactive(client):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base-url", default="http://localhost:8088")
+    parser.add_argument("--base-url", default="http://localhost")
     parser.add_argument("--list", action="store_true", help="List all supported operationId values")
     args = parser.parse_args()
     try:

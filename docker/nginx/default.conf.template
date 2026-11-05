@@ -4,7 +4,7 @@ upstream modweave_api {
 }
 
 server {
-    listen 8080;
+    listen 80;
     root /usr/share/nginx/html;
     absolute_redirect off;
     client_max_body_size 500m;

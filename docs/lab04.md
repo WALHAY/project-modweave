@@ -6,8 +6,8 @@
 
 | Внешний путь | Компонент и внутренний путь | Префикс | Доступ и ожидаемый результат |
 |---|---|---|---|
-| `/api/v1/…` | Spring Boot `app:8090`, тот же URI | Сохраняется `/api/v1` | Публичное чтение; запись и видимость проверяет Spring Security |
-| `/api/v2/…` | Spring Boot `app:8090`, тот же URI | Сохраняется `/api/v2` | По OpenAPI; JWT передаётся без изменения |
+| `/api/v1/…` | Spring Boot `app:8080`, тот же URI | Сохраняется `/api/v1` | Публичное чтение; запись и видимость проверяет Spring Security |
+| `/api/v2/…` | Spring Boot `app:8080`, тот же URI | Сохраняется `/api/v2` | По OpenAPI; JWT передаётся без изменения |
 | `/api/v2/docs` | Контроллер документации API | `/api/v2` | 200 HTML; `/api/v2/docs/` → 308; не перекрывает операции |
 | `/api/v2/swagger-ui/…` | Локальный WebJar в API | Сохраняется | 200 CSS/JS; нет внешнего CDN |
 | `/api/v2/openapi.yaml` | Контракт внутри JAR | Сохраняется | 200, тот же собранный YAML |
@@ -38,8 +38,8 @@
 
 ```mermaid
 flowchart LR
-    Browser[Браузер / консольный клиент] -->|127.0.0.1:8088| NGINX[NGINX :8080]
-    NGINX -->|API / Swagger| App[Spring Boot :8090]
+    Browser[Браузер / консольный клиент] -->|127.0.0.1:80| NGINX[NGINX :80]
+    NGINX -->|API / Swagger| App[Spring Boot :8080]
     NGINX -->|Basic Auth /admin| Adminer[Adminer :8080]
     NGINX --> Static[HTML / CSS / SVG / README]
     App --> DB[(PostgreSQL :5432)]
@@ -75,13 +75,13 @@ python3 scripts/check-lab4.py
 Управляемое изменение внутреннего порта:
 
 ```sh
-APP_PORT=8080 docker compose up -d --wait
+APP_PORT=8090 docker compose up -d --wait
 python3 scripts/check-lab4.py
 docker compose up -d --wait
 python3 scripts/check-lab4.py
 ```
 
-Первый запуск использует внутренний порт 8080. Второй берёт итоговый `APP_PORT=8090` из `.env`; и SERVER_PORT, и upstream NGINX получают одно значение. Внешний URL `http://localhost:8088` сохраняется. При своих значениях `.env` указать нужный `APP_PORT` явно.
+Первый запуск использует внутренний порт 8090. Второй берёт итоговый `APP_PORT=8080` из `.env`; и SERVER_PORT, и upstream NGINX получают одно значение. Внешний URL `http://localhost` сохраняется. При своих значениях `.env` указать нужный `APP_PORT` явно. Ниже сохранены результаты первоначальных прогонов с прежними портами.
 
 Проверка отказа и восстановления:
 
@@ -155,6 +155,12 @@ python3 scripts/check-lab4.py
 | 11. Воспроизводимый запуск | Чистый Compose project проходит команды README и весь HTTP-набор |
 
 ИИ-трек подтверждён таблицей маршрутов, Compose/Dockerfile/`.env.example`, однокомандным HTTP-набором, фактическими запусками, исправлениями, сменой внутреннего порта и чистым запуском. Общие правила страницы 2 отражены в [AI_CONTEXT.md](../AI_CONTEXT.md) и [AI_REVIEW.md](../AI_REVIEW.md); рабочая версия передачи — `lab04-2026-11-05`.
+
+## Стандартные порты — 05.11.2026
+
+По просьбе пользователя итоговая конфигурация использует NGINX 80 внутри контейнера и снаружи (`127.0.0.1:80`), Spring Boot 8080, PostgreSQL 5432, Redis 6379, S3 8333 и Adminer 8080 в отдельном контейнере. Основной адрес — `http://localhost`. Обновлены Compose, healthcheck, `.env.example`, генератор, клиент и текущая таблица маршрутов. Для существующего `.env` нужно явно выставить WEB_PORT=80 и APP_PORT=8080: setup сохраняет ранее заданные параметры. Исторические результаты выше относятся к прежним портам.
+
+После перехода `up -d --build --wait`, `nginx -t` и все 90 HTTP-проверок проходят. Консольный клиент без `--base-url` получает 39 операций и выполняет `listCategories` с ответом 200. Генератор из пустого каталога создаёт стандартные порты и сохраняет `.env` при повторном запуске. Секреты, volumes и ограничения доступа сохранены. Логи — `build/lab4-verification/default-ports-*20261105*`.
 
 ## Дополнительные пункты
 

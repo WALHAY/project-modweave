@@ -292,7 +292,9 @@ def main():
     parser.add_argument("--expect-unready", action="store_true", help="Expect /health=200 and /ready=503 while app is stopped")
     args = parser.parse_args()
     env = environment()
-    checks = Checks(args.base_url or "http://localhost:" + env.get("WEB_PORT", "8088"), env)
+    web_port = env.get("WEB_PORT", "80")
+    base_url = "http://localhost" + ("" if web_port == "80" else ":" + web_port)
+    checks = Checks(args.base_url or base_url, env)
     checks.routes(unready=args.expect_unready)
     if not args.routes_only and not args.expect_unready:
         checks.admin_login()

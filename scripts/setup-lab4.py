@@ -34,7 +34,7 @@ def private_write(path, content):
 def main():
     env_path = ROOT / ".env"
     defaults = {
-        "WEB_PORT": "8088", "APP_PORT": "8090",
+        "WEB_PORT": "80", "APP_PORT": "8080",
         "DB_NAME": "modweave", "DB_USER": "modweave",
         "DB_PASSWORD": secrets.token_urlsafe(32),
         "S3_ACCESS_KEY": secrets.token_hex(16),

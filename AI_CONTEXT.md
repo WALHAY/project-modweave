@@ -2,7 +2,7 @@
 
 Текущая задача: WebLab №4, [labs.pdf](labs.pdf), страницы 9–10 и общие правила ИИ-трека на странице 2. Вход: действующее API лабораторной №3, [OpenAPI 2.1.3](openapi/openapi.yaml), [README](README.md), [ADR](docs/architecture/decisions.md).
 
-Проверка 05.11.2026: повторно сверить все 11 пунктов основной части и ИИ-трек с PDF, выполнить свежий прогон Gradle/Testcontainers и настоящего Compose-стенда, проверить изменение внутреннего порта и восстановление после отказа. Исправления и документы закоммитить; публикацию пользователь выполняет сам.
+Текущее изменение 05.11.2026: по просьбе пользователя вернуть стандартные порты — NGINX 80 снаружи и внутри контейнера, приложение 8080. Согласованно обновить Compose, шаблон окружения, генератор, клиент и документацию; переключить локальный `.env`, сохранив секреты и данные. Проверить реальный стенд и закоммитить; публикацию пользователь выполняет сам. PostgreSQL 5432, Redis 6379, S3 8333 и Adminer 8080 уже используют стандартные внутренние порты.
 
 ModWeave публикует игровые моды. Гость читает опубликованные моды и скачивает файлы; пользователь публикует моды, версии, комментарии и подборки; администратор управляет играми, категориями и модерацией. Версии PENDING/REJECTED видны только автору и администратору.
 
@@ -24,6 +24,6 @@ docker compose logs --tail=60 app web
 docker compose down
 ```
 
-`down` сохраняет данные. Не применять `down -v` к рабочему стенду. Для чистого прогона использовать отдельный Compose project и env-файл. Внешний адрес по умолчанию `http://localhost:8088`; только web публикует порт на loopback. API получает bearer JWT; служебные страницы используют отдельный Basic Auth.
+`down` сохраняет данные. Не применять `down -v` к рабочему стенду. Для чистого прогона использовать отдельный Compose project и env-файл. Внешний адрес по умолчанию `http://localhost` (80); приложение слушает 8080, только web публикует порт на loopback. API получает bearer JWT; служебные страницы используют отдельный Basic Auth.
 
-Проверки приложения: `./gradlew check ktfmtCheck bootJar`; для свежего прогона Testcontainers — `./gradlew test --rerun-tasks`. Docker нужен для Testcontainers, Node/npm — для Redocly. Для `testOpenApi` сначала запустить `./gradlew mockOpenApi` в другом терминале. Консольный клиент: `python3 legacy/modweave.py --base-url http://localhost:8088`. Запись ИИ-цикла — [AI_REVIEW.md](AI_REVIEW.md).
+Проверки приложения: `./gradlew check ktfmtCheck bootJar`; для свежего прогона Testcontainers — `./gradlew test --rerun-tasks`. Docker нужен для Testcontainers, Node/npm — для Redocly. Для `testOpenApi` сначала запустить `./gradlew mockOpenApi` в другом терминале. Консольный клиент: `python3 legacy/modweave.py` (по умолчанию `http://localhost`). Запись ИИ-цикла — [AI_REVIEW.md](AI_REVIEW.md).
