@@ -104,7 +104,7 @@ class Checks:
         assert "text/html" in headers["Content-Type"]
         _, body = self.request("/status/data", auth=True)
         assert b"Active connections:" in body
-        for path in ("/internal/health/readiness", "/static/management.html", "/static/status.html", "/service/management.html", "/api/v3/categories", "/missing.css"):
+        for path in ("/internal/health/readiness", "/static/management.html", "/static/status.html", "/service/management.html", "/api/v3/categories", "/api/v20/categories", "/missing.css"):
             self.request(path, 404)
         headers, body = self.request("/health")
         assert json.loads(body) == {"status": "UP", "component": "nginx"}
@@ -118,6 +118,22 @@ class Checks:
         _, body = self.request("/api/v2/categories")
         assert "items" in json.loads(body)
         self.request("/api/v2/mods?page=0&size=2&sort=name,asc")
+        _, body = self.request("/api/v2/mods?page=0&size=2", headers={
+            "Forwarded": "host=example.invalid;proto=https",
+            "X-Forwarded-Host": "example.invalid",
+            "X-Forwarded-Proto": "https",
+            "X-Forwarded-For": "192.0.2.1",
+            "X-Forwarded-Prefix": "/spoof",
+            "X-Forwarded-Port": "443",
+            "X-Forwarded-Ssl": "on",
+        })
+        links = json.loads(body)["_links"]
+        assert links, "Missing pagination links"
+        for relation in links.values():
+            href = urllib.parse.urlsplit(relation["href"])
+            assert href.path == "/api/v2/mods", "Proxy trusted a client-supplied prefix"
+            if href.netloc:
+                assert href.netloc == urllib.parse.urlsplit(self.base_url).netloc, "Proxy trusted a client-supplied origin"
         _, body = self.request("/api/v2/docs")
         assert b"/api/v2/openapi.yaml" in body
         assert b"/api/v2/swagger-ui/swagger-ui.css" in body
