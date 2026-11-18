@@ -1,0 +1,155 @@
+OK 200 /
+OK 200 /reserved/
+OK 308 /reserved
+OK 200 /static/site.css
+OK 200 /static/documentation.js
+OK 200 /static/status.js
+OK 200 /static/img/catalog.svg
+OK 200 /static/img/publish.svg
+OK 200 /static/img/moderation.svg
+OK 200 /docs/architecture/use-case.svg
+OK 200 /docs/architecture/er.svg
+OK 200 /docs/architecture/bpmn.svg
+OK 200 /legacy
+OK 200 /legacy/modweave.py
+OK 200 /documentation
+OK 200 /documentation/README.md
+OK 200 /documentation/rendered.html
+OK 401 /admin
+OK 401 /admin/
+OK 401 /admin/?pgsql=postgres
+OK 401 /admin/index.php
+OK 401 /management
+OK 401 /status
+OK 401 /status/data
+OK 401 /admin/
+OK 308 /admin
+OK 200 /admin/
+OK 200 /management
+OK 200 /status
+OK 200 /status/data
+OK 404 /internal/health/readiness
+OK 404 /static/management.html
+OK 404 /static/status.html
+OK 404 /service/management.html
+OK 404 /api/v3/categories
+OK 404 /api/v20/categories
+OK 404 /missing.css
+OK 200 /health
+OK 200 /ready
+OK 200 /api/v1/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/mods?page=0&size=2&sort=name,asc
+OK 200 /api/v2/mods?page=0&size=2
+OK 200 /api/v2/docs
+OK 308 /api/v2/docs/
+OK 200 /api/v2/swagger-ui/swagger-ui.css
+OK 200 /api/v2/swagger-ui/swagger-ui-bundle.js
+OK 200 /api/v2/openapi.yaml
+OK 200 /legacy/openapi.json
+OK Adminer login opens application tables under /admin/
+OK 201 client registerUser
+OK 200 client login
+OK 200 client refreshTokens
+OK 200 client getUser
+OK 200 client listUsers
+OK 200 client updateCurrentUser
+OK 200 client listUserMods
+OK 200 client listUserCollections
+OK 201 client createCategory
+OK 200 client getCategory
+OK 200 client updateCategory
+OK 200 client listCategories
+OK 201 client createGame
+OK 200 client listGames
+OK 200 client getGame
+OK 200 client getGameImage
+OK 201 client createMod
+OK 200 client getMod
+OK 200 client listMods
+OK 200 client getModImage
+OK 200 client listModVersions
+OK 200 client getModVersion
+OK 200 client moderateVersion
+OK 201 client createVersion
+OK 200 client downloadFile
+OK 201 client createComment
+OK 200 client listModComments
+OK 200 client getComment
+OK 204 client deleteComment
+OK 201 client createCollection
+OK 200 client getCollection
+OK 200 client addCollectionMod
+OK 200 client listCollectionMods
+OK 204 client removeCollectionMod
+OK 204 client deleteCollection
+OK 204 client deleteVersion
+OK 204 client deleteMod
+OK 204 client deleteGame
+OK 204 client deleteCategory
+OK 401 /api/v2/categories
+OK client exercised all 39 OpenAPI operations
+OK 201 client registerUser
+OK 200 client login
+OK 200 client refreshTokens
+OK 200 client getUser
+OK 200 client listUsers
+OK 200 client updateCurrentUser
+OK 200 client listUserMods
+OK 200 client listUserCollections
+OK 201 client createCategory
+OK 200 client getCategory
+OK 200 client updateCategory
+OK 200 client listCategories
+OK 201 client createGame
+OK 200 client listGames
+OK 200 client getGame
+OK 200 client getGameImage
+OK 201 client createMod
+OK 200 client getMod
+OK 200 client listMods
+OK 200 client getModImage
+OK 200 client listModVersions
+OK 200 client getModVersion
+OK 200 client moderateVersion
+OK 201 client createVersion
+OK 200 client downloadFile
+OK 201 client createComment
+OK 200 client listModComments
+OK 200 client getComment
+OK 204 client deleteComment
+OK 201 client createCollection
+OK 200 client getCollection
+OK 200 client addCollectionMod
+OK 200 client listCollectionMods
+OK 204 client removeCollectionMod
+OK 204 client deleteCollection
+OK 204 client deleteVersion
+OK 204 client deleteMod
+OK 204 client deleteGame
+OK 204 client deleteCategory
+OK 401 /api/v2/categories
+OK client exercised all 39 OpenAPI operations
+OK three services: weighted reads, writer-only mutations, isolated DB roles and physical replica
+OK 200 /api/v2/categories/lab6_lag_6492449538
+OK 404 /mirror/api/v2/categories/lab6_lag_6492449538
+OK 200 /mirror/api/v2/categories/lab6_lag_6492449538
+OK 200 /api/v2/categories
+OK 503 /ready
+OK 200 /ready
+OK idempotency including concurrency; identity outage gives bounded 503 and recovery
+OK 200 /monitoring/login
+OK 200 /monitoring/api/dashboards/uid/modweave-lab6
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=up%7Bjob%3D%22modweave-services%22%7D
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=up%7Bjob%3D%22modweave-services%22%7D
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Curi%3D~%22%2Fapi%2F.%2A%22%7D%5B1m%5D%29%29
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=histogram_quantile%280.95%2C%20sum%20by%28instance%2Cle%29%20%28rate%28http_server_requests_seconds_bucket%7Bapplication%3D%22modweave%22%2Curi%3D~%22%2Fapi%2F.%2A%22%7D%5B1m%5D%29%29%29
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=%28sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Cstatus%3D~%225..%22%7D%5B1m%5D%29%29%20or%20on%28instance%29%20%280%20%2A%20sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%7D%5B1m%5D%29%29%29%29%20%2F%20clamp_min%28sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%7D%5B1m%5D%29%29%2C%200.001%29
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum%20by%28service%2Cinstance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Cmethod%3D%22GET%22%2Curi%3D~%22%2Fapi%2F.%2A%22%2Curi%21~%22%2Fapi%2F%5B%5E%2F%5D%2B%2Ffiles%28%2F.%2A%29%3F%22%2Cinstance%21~%22.%2A-mirror%22%7D%5B1m%5D%29%29%20%2F%20on%28service%29%20group_left%20sum%20by%28service%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Cmethod%3D%22GET%22%2Curi%3D~%22%2Fapi%2F.%2A%22%2Curi%21~%22%2Fapi%2F%5B%5E%2F%5D%2B%2Ffiles%28%2F.%2A%29%3F%22%2Cinstance%21~%22.%2A-mirror%22%7D%5B1m%5D%29%29
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum%20by%28instance%29%20%28jvm_memory_used_bytes%7Bapplication%3D%22modweave%22%2Carea%3D%22heap%22%7D%29
+OK 200 /monitoring/api/datasources/proxy/uid/loki/loki/api/v1/label/instance/values
+OK 200 /monitoring/api/datasources/proxy/uid/loki/loki/api/v1/query_range?query=%7Bapplication%3D%22modweave%22%7D%20%7C%3D%20%22requestId%3D356dd6267e9de6298e1e9edad6f2ec7c%22&limit=1000
+OK 200 /monitoring/api/datasources/proxy/uid/tempo/api/traces/79c58e78527150970c319cb3dd5cbd83
+OK 200 /monitoring/api/datasources/proxy/uid/tempo/api/search?q=%7Bresource.service.name%20%3D~%20%22identity%7Ccatalog%7Ccommunity%22%7D
+OK Grafana timeline/metrics, Loki correlation and one distributed trace through all three services
+PASS: 442 checks; results: /Users/walhay/Projects/project-modweave/build/lab6/acceptance.json
