@@ -1,0 +1,16 @@
+local.file_match "applications" {
+  path_targets = [
+    {"__path__" = "/logs/app/spring.log", "application" = "modweave", "instance" = "app", "role" = "writer"},
+    {"__path__" = "/logs/reader1/spring.log", "application" = "modweave", "instance" = "reader1", "role" = "reader"},
+    {"__path__" = "/logs/reader2/spring.log", "application" = "modweave", "instance" = "reader2", "role" = "reader"},
+    {"__path__" = "/logs/mirror-app/spring.log", "application" = "modweave", "instance" = "mirror-app", "role" = "reader"},
+  ]
+  sync_period = "5s"
+}
+loki.source.file "applications" {
+  targets = local.file_match.applications.targets
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint { url = "http://loki:3100/loki/api/v1/push" }
+}

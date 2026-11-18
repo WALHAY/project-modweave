@@ -14,6 +14,13 @@ import software.amazon.awssdk.services.s3.model.*
 
 class StorageServiceTest {
   @Test
+  fun `readers do not initialize or modify object storage buckets`() {
+    val client = mock(S3Client::class.java)
+    S3ObjectStorage(client, "mods", "images", initialize = false).initBuckets()
+    verifyNoInteractions(client)
+  }
+
+  @Test
   fun `existing file and image buckets become private`() {
     val client =
         mock(S3Client::class.java) { invocation ->

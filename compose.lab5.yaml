@@ -1,0 +1,287 @@
+name: modweave-lab5
+
+x-app: &app
+  image: modweave-lab5-app:local
+  build: {context: ., target: app}
+  mem_limit: 768m
+  cpus: 1.5
+  environment: &app-env
+    JAVA_TOOL_OPTIONS: -Xms128m -Xmx384m
+    SERVER_PORT: ${APP_PORT:-8080}
+    SERVER_FORWARD_HEADERS_STRATEGY: framework
+    SPRING_PROFILES_ACTIVE: prod
+    INSTANCE_NAME: app
+    LOG_FILE: /logs/spring.log
+    LOG_PATH: /logs
+    DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+    DB_USER: mw_writer
+    DB_PASSWORD: ${DB_WRITE_PASSWORD:?Run python3 scripts/setup-lab5.py}
+    REDIS_HOST: redis
+    S3_ENDPOINT: http://seaweedfs:8333
+    S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+    S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+    JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+    SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: 10
+  depends_on:
+    db-bootstrap: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+    seaweedfs: {condition: service_healthy}
+  healthcheck:
+    test: [CMD-SHELL, 'curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null']
+    interval: 5s
+    timeout: 5s
+    retries: 40
+    start_period: 60s
+  restart: unless-stopped
+
+services:
+  web:
+    image: modweave-lab5-web:local
+    build: {context: ., target: web-lab5}
+    environment: &web-env
+      APP_PORT: ${APP_PORT:-8080}
+      READER1_PORT: ${READER1_PORT:-8081}
+      READER2_PORT: ${READER2_PORT:-8082}
+      MIRROR_PORT: ${MIRROR_PORT:-8083}
+      PUBLIC_PREFIX: ''
+      READ_SERVERS: "server app:${APP_PORT:-8080} weight=2; server reader1:${READER1_PORT:-8081} weight=1; server reader2:${READER2_PORT:-8082} weight=1;"
+      NGINX_ENVSUBST_FILTER: APP_PORT|READER1_PORT|READER2_PORT|MIRROR_PORT|PUBLIC_PREFIX|READ_SERVERS
+    ports: ['127.0.0.1:${WEB_PORT:-80}:80']
+    volumes: [./docker/nginx/.htpasswd:/run/secrets/operator.htpasswd:ro]
+    depends_on:
+      app: {condition: service_healthy}
+      reader1: {condition: service_healthy}
+      reader2: {condition: service_healthy}
+      mirror-web: {condition: service_healthy}
+      grafana: {condition: service_healthy}
+      adminer: {condition: service_started}
+    healthcheck: &web-health
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/health]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    <<: *app
+    volumes: [./logs/lab5/app:/logs]
+
+  reader1:
+    <<: *app
+    environment:
+      <<: *app-env
+      SERVER_PORT: ${READER1_PORT:-8081}
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: reader1
+      DB_USER: mw_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab5.py}
+    volumes: [./logs/lab5/reader1:/logs]
+
+  reader2:
+    <<: *app
+    environment:
+      <<: *app-env
+      SERVER_PORT: ${READER2_PORT:-8082}
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: reader2
+      DB_USER: mw_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab5.py}
+    volumes: [./logs/lab5/reader2:/logs]
+
+  mirror-app:
+    <<: *app
+    environment:
+      <<: *app-env
+      SERVER_PORT: ${MIRROR_PORT:-8083}
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: mirror-app
+      DB_URL: jdbc:postgresql://postgres-replica:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab5.py}
+      # Never populate a shared primary cache with a lagging replica's result.
+      SPRING_CACHE_TYPE: none
+    depends_on:
+      postgres-replica: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      seaweedfs: {condition: service_healthy}
+      app: {condition: service_healthy}
+    volumes: [./logs/lab5/mirror-app:/logs]
+
+  mirror-web:
+    image: modweave-lab5-web:local
+    build: {context: ., target: web-lab5}
+    environment:
+      <<: *web-env
+      PUBLIC_PREFIX: /mirror
+      READ_SERVERS: "server mirror-app:${MIRROR_PORT:-8083};"
+    volumes: [./docker/nginx/.htpasswd:/run/secrets/operator.htpasswd:ro]
+    depends_on:
+      mirror-app: {condition: service_healthy}
+      adminer: {condition: service_started}
+      grafana: {condition: service_healthy}
+    healthcheck: *web-health
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    command: [postgres, -c, wal_level=replica, -c, max_wal_senders=5, -c, max_replication_slots=5, -c, max_slot_wal_keep_size=1GB]
+    environment:
+      POSTGRES_DB: ${DB_NAME:-modweave}
+      POSTGRES_USER: ${DB_USER:-modweave}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run python3 scripts/setup-lab5.py}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./sql/storage-cleanup.sql:/docker-entrypoint-initdb.d/02-storage-cleanup.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  db-bootstrap:
+    image: postgres:16-alpine
+    entrypoint: [sh, /bootstrap.sh]
+    environment:
+      DB_NAME: ${DB_NAME:-modweave}
+      DB_USER: ${DB_USER:-modweave}
+      DB_PASSWORD: ${DB_PASSWORD:?Run python3 scripts/setup-lab5.py}
+      DB_WRITE_PASSWORD: ${DB_WRITE_PASSWORD:?Run python3 scripts/setup-lab5.py}
+      DB_READ_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab5.py}
+      DB_REPLICATION_PASSWORD: ${DB_REPLICATION_PASSWORD:?Run python3 scripts/setup-lab5.py}
+    volumes: [./docker/postgres/bootstrap.sh:/bootstrap.sh:ro]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: 'no'
+
+  postgres-replica:
+    image: postgres:16-alpine
+    entrypoint: [sh, /replica.sh]
+    environment:
+      PGDATA: /var/lib/postgresql/data/replica
+      DB_USER: ${DB_USER:-modweave}
+      DB_NAME: ${DB_NAME:-modweave}
+      DB_REPLICATION_PASSWORD: ${DB_REPLICATION_PASSWORD:?Run python3 scripts/setup-lab5.py}
+    volumes:
+      - postgres-replica:/var/lib/postgresql/data
+      - ./docker/postgres/replica.sh:/replica.sh:ro
+    depends_on:
+      db-bootstrap: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$${DB_USER}" -d "$${DB_NAME}" && test -f "$${PGDATA}/standby.signal"']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4.2-alpine
+    command: [redis-server, --appendonly, 'yes']
+    volumes: [redis:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  seaweedfs:
+    image: chrislusf/seaweedfs@sha256:4e61d15fd35994cb1e43e1e553dff106794841fd9a99ade2fc8c8bfce4d7872d
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json -ip.bind=0.0.0.0
+    volumes:
+      - seaweedfs:/data
+      - ./docker/seaweedfs-local.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: [CMD-SHELL, "wget -q -O /dev/null http://127.0.0.1:9333/cluster/status && wget --spider -S http://127.0.0.1:8333/ 2>&1 | grep -q 'HTTP/1.1 403'"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:5.4.1-standalone
+    environment: {ADMINER_DEFAULT_SERVER: postgres}
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - >-
+        sed -e "s/APP_PORT/$${APP_PORT}/g" -e "s/READER1_PORT/$${READER1_PORT}/g"
+        -e "s/READER2_PORT/$${READER2_PORT}/g" -e "s/MIRROR_PORT/$${MIRROR_PORT}/g"
+        /etc/prometheus/template.yaml > /tmp/prometheus.yaml;
+        exec /bin/prometheus --config.file=/tmp/prometheus.yaml --storage.tsdb.path=/prometheus
+        --storage.tsdb.retention.time=7d
+    environment:
+      APP_PORT: ${APP_PORT:-8080}
+      READER1_PORT: ${READER1_PORT:-8081}
+      READER2_PORT: ${READER2_PORT:-8082}
+      MIRROR_PORT: ${MIRROR_PORT:-8083}
+    volumes:
+      - ./docker/monitoring/prometheus.yaml:/etc/prometheus/template.yaml:ro
+      - prometheus:/prometheus
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:3.6.1
+    command: [-config.file=/etc/loki/local.yaml]
+    volumes:
+      - ./docker/monitoring/loki.yaml:/etc/loki/local.yaml:ro
+      - loki:/loki
+    restart: unless-stopped
+
+  alloy:
+    image: grafana/alloy:v1.11.3
+    command: [run, --storage.path=/var/lib/alloy, /etc/alloy/config.alloy]
+    volumes:
+      - ./docker/monitoring/config.alloy:/etc/alloy/config.alloy:ro
+      - ./logs/lab5:/logs:ro
+      - alloy:/var/lib/alloy
+    depends_on: [loki]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.3.1
+    environment:
+      GF_SERVER_ROOT_URL: http://localhost:${WEB_PORT:-80}/monitoring/
+      GF_SERVER_SERVE_FROM_SUB_PATH: 'true'
+      GF_SECURITY_ADMIN_USER: ${SERVICE_USER:-operator}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Run python3 scripts/setup-lab5.py}
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    volumes:
+      - ./docker/monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/monitoring/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    depends_on: [prometheus, loki]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:3000/monitoring/api/health]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  load:
+    image: grafana/k6:1.3.0
+    profiles: [load]
+    volumes:
+      - ./scripts/load-lab5.js:/scripts/load.js:ro
+      - ./build/lab5:/results
+    user: '0:0'
+    entrypoint: [k6]
+    command: [run, --summary-export=/results/load-summary.json, /scripts/load.js]
+    environment: {BASE_URL: 'http://web'}
+
+volumes:
+  postgres:
+  postgres-replica:
+  redis:
+  seaweedfs:
+  prometheus:
+  loki:
+  alloy:
+  grafana:

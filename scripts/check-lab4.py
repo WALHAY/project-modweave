@@ -99,7 +99,7 @@ class Checks:
         headers, body = self.request("/management", auth=True)
         assert "text/html" in headers["Content-Type"]
         for link in ("/api/v1/categories", "/api/v2/categories", "/api/v2/docs", "/legacy", "/documentation", "/", "/reserved/", "/admin", "/status", "/health", "/ready"):
-            assert f'href="{link}"'.encode() in body, f"Missing management link: {link}"
+            assert f'href="{link.lstrip('/') or './'}"'.encode() in body, f"Missing management link: {link}"
         headers, _ = self.request("/status", auth=True)
         assert "text/html" in headers["Content-Type"]
         _, body = self.request("/status/data", auth=True)
@@ -175,6 +175,7 @@ class Checks:
 
     def client_scenarios(self):
         client = Client(self.base_url)
+        api_prefix = urllib.parse.urlsplit(self.base_url).path + "/api/v2/"
         seen = set()
 
         def call(operation, expected=200, **kwargs):
@@ -188,7 +189,7 @@ class Checks:
                     for relation in value.get("_links", {}).values():
                         href = relation["href"]
                         parsed = urllib.parse.urlsplit(href)
-                        assert parsed.path.startswith("/api/v2/"), href
+                        assert parsed.path.startswith(api_prefix), href
                         if parsed.netloc:
                             assert parsed.netloc == urllib.parse.urlsplit(self.base_url).netloc, href
                     for child in value.values():
@@ -199,7 +200,7 @@ class Checks:
             check_links(body)
             if expected == 201:
                 location = urllib.parse.urlsplit(headers["Location"])
-                assert location.path.startswith("/api/v2/"), "Location lost version prefix"
+                assert location.path.startswith(api_prefix), "Location lost version prefix"
                 assert not location.netloc or location.netloc == urllib.parse.urlsplit(self.base_url).netloc
             print(f"OK {status} client {operation}")
             return body

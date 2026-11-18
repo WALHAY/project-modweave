@@ -1,0 +1,16 @@
+{
+  "http_checks": 287,
+  "read_distribution": {
+    "reader1": 20,
+    "reader2": 20,
+    "app": 40
+  },
+  "replay_resume_visibility_ms": 469.3,
+  "api_operations_per_entry_point": 39,
+  "instances": [
+    "app",
+    "reader1",
+    "reader2",
+    "mirror-app"
+  ]
+}

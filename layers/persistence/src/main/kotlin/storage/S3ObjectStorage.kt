@@ -20,11 +20,13 @@ class S3ObjectStorage(
     private val client: S3Client,
     @param:Value("\${storage.s3.buckets.mods}") private val modsBucket: String,
     @param:Value("\${storage.s3.buckets.images}") private val imagesBucket: String,
+    @param:Value("\${storage.s3.initialize:true}") private val initialize: Boolean = true,
 ) : ObjectStorageClient {
   private val logger = KotlinLogging.logger {}
 
   @EventListener(ApplicationReadyEvent::class)
   fun initBuckets() {
+    if (!initialize) return
     for (bucket in setOf(modsBucket, imagesBucket)) {
       try {
         client.headBucket { it.bucket(bucket) }

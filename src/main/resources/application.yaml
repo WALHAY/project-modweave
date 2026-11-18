@@ -76,7 +76,14 @@ management:
     web:
       base-path: /internal
       exposure:
-        include: health
+        include: health,prometheus
+  metrics:
+    tags:
+      application: modweave
+      instance: ${INSTANCE_NAME:app}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
   endpoint:
     health:
       show-details: never
@@ -92,6 +99,10 @@ security:
     secret: ${JWT_SECRET}
     access-token-ttl: 15m
     refresh-token-ttl: 30d
+
+deployment:
+  instance: ${INSTANCE_NAME:app}
+  read-only: false
 
 ---
 spring:
@@ -116,6 +127,21 @@ logging:
     git.walhay.modweave: INFO
     org.springframework: WARN
     org.hibernate: WARN
+---
+spring:
+  config:
+    activate:
+      on-profile: reader
+  datasource:
+    hikari:
+      read-only: true
+storage:
+  s3:
+    initialize: false
+  cleanup:
+    enabled: false
+deployment:
+  read-only: true
 ---
 spring:
   config:

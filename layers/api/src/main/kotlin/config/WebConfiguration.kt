@@ -1,6 +1,7 @@
 package git.walhay.modweave.api.config
 
 import git.walhay.modweave.api.config.interceptor.UserActionLoggingInterceptor
+import jakarta.servlet.http.HttpServletRequest
 import mu.KLogger
 import mu.KotlinLogging
 import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer
@@ -62,18 +63,28 @@ class WebConfiguration : WebMvcConfigurer {
 class ApiDocumentationController {
   @GetMapping("/api/v2/docs", produces = ["text/html"])
   @ResponseBody
-  fun documentation(): String =
-      """
+  fun documentation(request: HttpServletRequest): String {
+    val prefix = request.contextPath
+    return """
       <!doctype html>
       <html lang="en"><head><meta charset="utf-8"><title>ModWeave API v2</title>
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="stylesheet" href="/api/v2/swagger-ui/swagger-ui.css"></head>
+      <link rel="stylesheet" href="$prefix/api/v2/swagger-ui/swagger-ui.css"></head>
       <body><div id="swagger-ui"></div>
-      <script src="/api/v2/swagger-ui/swagger-ui-bundle.js"></script>
+      <script src="$prefix/api/v2/swagger-ui/swagger-ui-bundle.js"></script>
       <script>
-      SwaggerUIBundle({url: '/api/v2/openapi.yaml', dom_id: '#swagger-ui',
-        deepLinking: true, validatorUrl: null});
+      SwaggerUIBundle({url: '$prefix/api/v2/openapi.yaml', dom_id: '#swagger-ui',
+        deepLinking: true, validatorUrl: null,
+        requestInterceptor: request => {
+          const url = new URL(request.url, window.location.origin);
+          if (url.origin === window.location.origin && url.pathname.startsWith('/api/')) {
+            url.pathname = '$prefix' + url.pathname;
+            request.url = url.href;
+          }
+          return request;
+        }});
       </script></body></html>
       """
-          .trimIndent()
+        .trimIndent()
+  }
 }

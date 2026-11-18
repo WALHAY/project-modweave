@@ -1,0 +1,16 @@
+{
+  "fixture_categories": 40,
+  "description_bytes": 276,
+  "read_distribution": {
+    "app": 70830,
+    "reader1": 35415,
+    "reader2": 35416
+  },
+  "read_shares": {
+    "app": 0.4999964704470532,
+    "reader1": 0.2499982352235266,
+    "reader2": 0.25000529432942026
+  },
+  "throughput_target_rps": 100,
+  "distribution_tolerance_percentage_points": 2
+}

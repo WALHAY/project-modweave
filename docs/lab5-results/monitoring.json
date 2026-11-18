@@ -1,0 +1,274 @@
+{
+  "panels": [
+    {
+      "title": "\u0413\u043e\u0442\u043e\u0432\u043d\u043e\u0441\u0442\u044c \u0432\u0441\u0435\u0445 \u044d\u043a\u0437\u0435\u043c\u043f\u043b\u044f\u0440\u043e\u0432",
+      "result": [
+        {
+          "metric": {
+            "__name__": "up",
+            "deployment": "primary",
+            "instance": "app:8080",
+            "job": "modweave",
+            "role": "writer"
+          },
+          "value": [
+            1795015662.454,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "deployment": "primary",
+            "instance": "reader1:8081",
+            "job": "modweave",
+            "role": "reader"
+          },
+          "value": [
+            1795015662.454,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "deployment": "primary",
+            "instance": "reader2:8082",
+            "job": "modweave",
+            "role": "reader"
+          },
+          "value": [
+            1795015662.454,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "deployment": "mirror",
+            "instance": "mirror-app:8083",
+            "job": "modweave",
+            "role": "reader"
+          },
+          "value": [
+            1795015662.454,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "\u0417\u0430\u043f\u0440\u043e\u0441\u044b / \u0441\u0435\u043a\u0443\u043d\u0434\u0443",
+      "result": [
+        {
+          "metric": {
+            "instance": "reader1"
+          },
+          "value": [
+            1795015662.461,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "app"
+          },
+          "value": [
+            1795015662.461,
+            "0.2598012241867194"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "reader2"
+          },
+          "value": [
+            1795015662.461,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "mirror-app"
+          },
+          "value": [
+            1795015662.461,
+            "0.057278333333333334"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "p95 HTTP",
+      "result": [
+        {
+          "metric": {
+            "instance": "mirror-app"
+          },
+          "value": [
+            1795015662.471,
+            "0.03163081145215"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "reader1"
+          },
+          "value": [
+            1795015662.471,
+            "NaN"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "app"
+          },
+          "value": [
+            1795015662.471,
+            "0.20624670878082585"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "reader2"
+          },
+          "value": [
+            1795015662.471,
+            "NaN"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "\u0414\u043e\u043b\u044f HTTP 5xx",
+      "result": [
+        {
+          "metric": {
+            "instance": "app"
+          },
+          "value": [
+            1795015662.485,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "reader1"
+          },
+          "value": [
+            1795015662.485,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "reader2"
+          },
+          "value": [
+            1795015662.485,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "mirror-app"
+          },
+          "value": [
+            1795015662.485,
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "\u0414\u043e\u043b\u0438 \u0447\u0442\u0435\u043d\u0438\u0439 \u043e\u0441\u043d\u043e\u0432\u043d\u043e\u0433\u043e API",
+      "result": [
+        {
+          "metric": {
+            "instance": "reader1"
+          },
+          "value": [
+            1795015662.494,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "app"
+          },
+          "value": [
+            1795015662.494,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "reader2"
+          },
+          "value": [
+            1795015662.494,
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Heap JVM",
+      "result": [
+        {
+          "metric": {
+            "instance": "reader1"
+          },
+          "value": [
+            1795015662.503,
+            "82688552"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "app"
+          },
+          "value": [
+            1795015662.503,
+            "108994328"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "reader2"
+          },
+          "value": [
+            1795015662.503,
+            "105096888"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "mirror-app"
+          },
+          "value": [
+            1795015662.503,
+            "84769832"
+          ]
+        }
+      ]
+    }
+  ],
+  "log_instances": [
+    "app",
+    "mirror-app",
+    "reader1",
+    "reader2"
+  ],
+  "grafana_assets": [
+    "/monitoring/public/build/grafana.app.1f6473bb54b1e1647be8.css",
+    "/monitoring/public/build/grafana.dark.1e8d85816912aadbbba5.css",
+    "/monitoring/public/build/runtime.2522cca31d96c0ca6a3f.js",
+    "/monitoring/public/build/6029.bdcbf27bcdd36812f646.js",
+    "/monitoring/public/build/5671.d42d77fa90924a3065ef.js",
+    "/monitoring/public/build/6814.d05cdc48b2b90279dfbe.js",
+    "/monitoring/public/build/5923.aeaf625512c50b16652a.js",
+    "/monitoring/public/build/9414.62caf44012390cfdd223.js",
+    "/monitoring/public/build/app.056f82200185a21ef854.js"
+  ]
+}

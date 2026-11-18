@@ -1,0 +1,9 @@
+{
+  "roles": [
+    "mw_reader|f|f",
+    "mw_replicator|f|t",
+    "mw_writer|f|f"
+  ],
+  "replication": "walreceiver|streaming|async",
+  "replica_in_recovery": true
+}

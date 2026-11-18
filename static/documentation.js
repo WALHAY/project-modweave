@@ -1,4 +1,4 @@
-fetch('/documentation/rendered.html').then(response => {
+fetch('documentation/rendered.html').then(response => {
   if (!response.ok) throw new Error('Не удалось загрузить README');
   return response.text();
 }).then(html => {

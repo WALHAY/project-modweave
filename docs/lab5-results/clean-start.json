@@ -1,0 +1,105 @@
+{
+  "project": "modweave-lab5-cleancheck",
+  "fresh_named_volumes": true,
+  "public_port": 18080,
+  "services": [
+    {
+      "service": "adminer",
+      "state": "running",
+      "health": ""
+    },
+    {
+      "service": "alloy",
+      "state": "running",
+      "health": ""
+    },
+    {
+      "service": "app",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "grafana",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "loki",
+      "state": "running",
+      "health": ""
+    },
+    {
+      "service": "mirror-app",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "mirror-web",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "postgres",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "postgres-replica",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "prometheus",
+      "state": "running",
+      "health": ""
+    },
+    {
+      "service": "reader1",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "reader2",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "redis",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "seaweedfs",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "web",
+      "state": "running",
+      "health": "healthy"
+    }
+  ],
+  "http": [
+    {
+      "path": "/ready",
+      "status": 200,
+      "instance": "reader1"
+    },
+    {
+      "path": "/mirror/ready",
+      "status": 200,
+      "instance": "mirror-app"
+    },
+    {
+      "path": "/api/v2/categories",
+      "status": 200,
+      "instance": "reader2"
+    },
+    {
+      "path": "/mirror/api/v2/categories",
+      "status": 200,
+      "instance": "mirror-app"
+    }
+  ],
+  "replica_in_recovery": true
+}

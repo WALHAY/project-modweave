@@ -1,0 +1,278 @@
+OK 200 /
+OK 200 /legacy
+OK 200 /documentation
+OK 308 /reserved
+OK 200 /static/site.css
+OK 304 /static/site.css
+OK 200 /static/documentation.js
+OK 304 /static/documentation.js
+OK 200 /static/status.js
+OK 304 /static/status.js
+OK 200 /static/img/catalog.svg
+OK 304 /static/img/catalog.svg
+OK 200 /docs/architecture/er.svg
+OK 304 /docs/architecture/er.svg
+OK 200 /
+OK 200 /legacy
+OK 200 /documentation
+OK 200 /health
+OK 200 /ready
+OK 401 /admin
+OK 401 /admin/
+OK 401 /management
+OK 401 /status
+OK 401 /status/data
+OK 200 /management
+OK 200 /status
+OK 200 /status/data
+OK 200 /admin/
+OK 404 /internal/prometheus
+OK 404 /internal/health/readiness
+OK 404 /api/v3/categories
+OK 404 /missing
+OK 200 /api/v1/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/docs
+OK 200 /api/v2/swagger-ui/swagger-ui.css
+OK 200 /api/v2/swagger-ui/swagger-ui-bundle.js
+OK 200 /api/v2/openapi.yaml
+OK 200 /legacy/openapi.json
+OK 200 /static/site.css
+OK 200 /static/img/catalog.svg
+OK 200 /api/v2/docs
+OK 200 /api/v2/categories
+OK 200 /mirror/
+OK 200 /mirror/legacy
+OK 200 /mirror/documentation
+OK 308 /mirror/reserved
+OK 200 /mirror/static/site.css
+OK 304 /mirror/static/site.css
+OK 200 /mirror/static/documentation.js
+OK 304 /mirror/static/documentation.js
+OK 200 /mirror/static/status.js
+OK 304 /mirror/static/status.js
+OK 200 /mirror/static/img/catalog.svg
+OK 304 /mirror/static/img/catalog.svg
+OK 200 /mirror/docs/architecture/er.svg
+OK 304 /mirror/docs/architecture/er.svg
+OK 200 /mirror/
+OK 200 /mirror/legacy
+OK 200 /mirror/documentation
+OK 200 /mirror/health
+OK 200 /mirror/ready
+OK 401 /mirror/admin
+OK 401 /mirror/admin/
+OK 401 /mirror/management
+OK 401 /mirror/status
+OK 401 /mirror/status/data
+OK 200 /mirror/management
+OK 200 /mirror/status
+OK 200 /mirror/status/data
+OK 200 /mirror/admin/
+OK 404 /mirror/internal/prometheus
+OK 404 /mirror/internal/health/readiness
+OK 404 /mirror/api/v3/categories
+OK 404 /mirror/missing
+OK 200 /mirror/api/v1/categories
+OK 200 /mirror/api/v2/categories
+OK 200 /mirror/api/v2/docs
+OK 200 /mirror/api/v2/swagger-ui/swagger-ui.css
+OK 200 /mirror/api/v2/swagger-ui/swagger-ui-bundle.js
+OK 200 /mirror/api/v2/openapi.yaml
+OK 200 /mirror/legacy/openapi.json
+OK 200 /mirror/static/site.css
+OK 200 /mirror/static/img/catalog.svg
+OK 200 /mirror/api/v2/docs
+OK 200 /mirror/api/v2/categories
+OK 308 /mirror
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK 200 /api/v2/categories
+OK DB role denies INSERT (42501); physical replica denies INSERT (25006)
+OK 404 /mirror/api/v2/categories/lab5_lag_ec49287ad2
+OK 200 /api/v2/categories/lab5_lag_ec49287ad2
+OK 200 /api/v2/categories/lab5_lag_ec49287ad2
+OK 200 /mirror/api/v2/categories/lab5_lag_ec49287ad2
+OK mirror writes use primary; paused replica is stale; resume makes data visible
+OK 201 client registerUser
+OK 200 client login
+OK 200 client refreshTokens
+OK 200 client getUser
+OK 200 client listUsers
+OK 200 client updateCurrentUser
+OK 200 client listUserMods
+OK 200 client listUserCollections
+OK 201 client createCategory
+OK 200 client getCategory
+OK 200 client updateCategory
+OK 200 client listCategories
+OK 201 client createGame
+OK 200 client listGames
+OK 200 client getGame
+OK 200 client getGameImage
+OK 201 client createMod
+OK 200 client getMod
+OK 200 client listMods
+OK 200 client getModImage
+OK 200 client listModVersions
+OK 200 client getModVersion
+OK 200 client moderateVersion
+OK 201 client createVersion
+OK 200 client downloadFile
+OK 201 client createComment
+OK 200 client listModComments
+OK 200 client getComment
+OK 204 client deleteComment
+OK 201 client createCollection
+OK 200 client getCollection
+OK 200 client addCollectionMod
+OK 200 client listCollectionMods
+OK 204 client removeCollectionMod
+OK 204 client deleteCollection
+OK 204 client deleteVersion
+OK 204 client deleteMod
+OK 204 client deleteGame
+OK 204 client deleteCategory
+OK 401 /api/v2/categories
+OK client exercised all 39 OpenAPI operations
+OK 201 client registerUser
+OK 200 client login
+OK 200 client refreshTokens
+OK 200 client getUser
+OK 200 client listUsers
+OK 200 client updateCurrentUser
+OK 200 client listUserMods
+OK 200 client listUserCollections
+OK 201 client createCategory
+OK 200 client getCategory
+OK 200 client updateCategory
+OK 200 client listCategories
+OK 201 client createGame
+OK 200 client listGames
+OK 200 client getGame
+OK 200 client getGameImage
+OK 201 client createMod
+OK 200 client getMod
+OK 200 client listMods
+OK 200 client getModImage
+OK 200 client listModVersions
+OK 200 client getModVersion
+OK 200 client moderateVersion
+OK 201 client createVersion
+OK 200 client downloadFile
+OK 201 client createComment
+OK 200 client listModComments
+OK 200 client getComment
+OK 204 client deleteComment
+OK 201 client createCollection
+OK 200 client getCollection
+OK 200 client addCollectionMod
+OK 200 client listCollectionMods
+OK 204 client removeCollectionMod
+OK 204 client deleteCollection
+OK 204 client deleteVersion
+OK 204 client deleteMod
+OK 204 client deleteGame
+OK 204 client deleteCategory
+OK 401 /api/v2/categories
+OK client exercised all 39 OpenAPI operations
+OK 302 /monitoring/
+OK 200 /monitoring/login
+OK 200 /monitoring/public/build/grafana.app.1f6473bb54b1e1647be8.css
+OK 200 /monitoring/public/build/grafana.dark.1e8d85816912aadbbba5.css
+OK 200 /monitoring/public/build/runtime.2522cca31d96c0ca6a3f.js
+OK 200 /monitoring/public/build/6029.bdcbf27bcdd36812f646.js
+OK 200 /monitoring/public/build/5671.d42d77fa90924a3065ef.js
+OK 200 /monitoring/public/build/6814.d05cdc48b2b90279dfbe.js
+OK 200 /monitoring/public/build/5923.aeaf625512c50b16652a.js
+OK 200 /monitoring/public/build/9414.62caf44012390cfdd223.js
+OK 200 /monitoring/public/build/app.056f82200185a21ef854.js
+OK 200 /monitoring/api/dashboards/uid/modweave-lab5
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=up%7Bjob%3D%22modweave%22%7D
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=up%7Bjob%3D%22modweave%22%7D
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Curi%3D~%22%2Fapi%2F.%2A%22%7D%5B1m%5D%29%29
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=histogram_quantile%280.95%2C%20sum%20by%28instance%2Cle%29%20%28rate%28http_server_requests_seconds_bucket%7Bapplication%3D%22modweave%22%2Curi%3D~%22%2Fapi%2F.%2A%22%7D%5B1m%5D%29%29%29
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=%28sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Cstatus%3D~%225..%22%7D%5B1m%5D%29%29%20or%20on%28instance%29%20%280%20%2A%20sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%7D%5B1m%5D%29%29%29%29%20%2F%20clamp_min%28sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%7D%5B1m%5D%29%29%2C%200.001%29
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Cmethod%3D%22GET%22%2Curi%3D~%22%2Fapi%2F.%2A%22%2Cinstance%21%3D%22mirror-app%22%7D%5B1m%5D%29%29%20%2F%20scalar%28sum%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Cmethod%3D%22GET%22%2Curi%3D~%22%2Fapi%2F.%2A%22%2Cinstance%21%3D%22mirror-app%22%7D%5B1m%5D%29%29%29
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum%20by%28instance%29%20%28jvm_memory_used_bytes%7Bapplication%3D%22modweave%22%2Carea%3D%22heap%22%7D%29
+OK 200 /monitoring/api/datasources/proxy/uid/loki/loki/api/v1/label/instance/values
+OK 200 /monitoring/api/datasources/proxy/uid/loki/loki/api/v1/query_range?query=%7Bapplication%3D%22modweave%22%7D%20%7C%3D%20%22httpRequest%22&limit=1000
+OK Grafana dashboard, Prometheus metrics and Loki request logs from all four instances
+PASS: 287 HTTP checks; results: /Users/walhay/Projects/project-modweave/build/lab5/acceptance.json

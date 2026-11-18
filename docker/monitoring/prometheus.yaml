@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+scrape_configs:
+  - job_name: modweave
+    metrics_path: /internal/prometheus
+    honor_labels: true
+    static_configs:
+      - targets: [app:APP_PORT]
+        labels: {deployment: primary, role: writer}
+      - targets: [reader1:READER1_PORT, reader2:READER2_PORT]
+        labels: {deployment: primary, role: reader}
+      - targets: [mirror-app:MIRROR_PORT]
+        labels: {deployment: mirror, role: reader}

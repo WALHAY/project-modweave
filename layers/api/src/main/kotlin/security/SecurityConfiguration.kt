@@ -39,6 +39,7 @@ class SecurityConfiguration(
       }
       authorizeHttpRequests {
         authorize(HttpMethod.GET, "/internal/health/**", permitAll)
+        authorize(HttpMethod.GET, "/internal/prometheus", permitAll)
         authorize("/api/*/auth/**", permitAll)
         authorize(HttpMethod.POST, "/api/*/users", permitAll)
         authorize(HttpMethod.GET, "/api/**", permitAll)
