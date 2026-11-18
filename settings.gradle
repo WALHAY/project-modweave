@@ -7,3 +7,9 @@ include ':api'
 project(':persistence').projectDir = file('layers/persistence')
 project(':domain').projectDir = file('layers/domain')
 project(':api').projectDir = file('layers/api')
+
+include ':service-common', ':identity', ':catalog', ':community'
+project(':service-common').projectDir = file('services/common')
+['identity', 'catalog', 'community'].each { name ->
+  project(":${name}").projectDir = file("services/${name}")
+}

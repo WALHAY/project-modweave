@@ -8,7 +8,7 @@ import git.walhay.modweave.domain.collection.CollectionId
 import git.walhay.modweave.domain.collection.CollectionService
 import git.walhay.modweave.domain.common.paging.Page
 import git.walhay.modweave.domain.mod.ModId
-import git.walhay.modweave.domain.mod.ModService
+import git.walhay.modweave.domain.mod.ModQueries
 import git.walhay.modweave.domain.user.UserId
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Min
@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.*
 @RequestMapping("/collections")
 class CollectionController(
     private val collectionService: CollectionService,
-    private val modService: ModService,
+    private val modService: ModQueries,
 ) {
   private val logger: KLogger = KotlinLogging.logger {}
 

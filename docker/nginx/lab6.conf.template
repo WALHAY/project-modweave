@@ -1,0 +1,206 @@
+resolver 127.0.0.11 valid=5s ipv6=off;
+resolver_timeout 1s;
+
+upstream identity_reads {
+    zone identity_reads 64k;
+    server identity-1:${APP_PORT} resolve weight=2;
+    server identity-2:${READER1_PORT} resolve weight=1;
+    server identity-3:${READER2_PORT} resolve weight=1;
+    keepalive 16;
+}
+upstream identity_writer { zone identity_writer 64k; server identity-1:${APP_PORT} resolve; keepalive 8; }
+upstream identity_mirror { zone identity_mirror 64k; server identity-mirror:${MIRROR_PORT} resolve; keepalive 8; }
+upstream catalog_reads {
+    zone catalog_reads 64k;
+    server catalog-1:${APP_PORT} resolve weight=2;
+    server catalog-2:${READER1_PORT} resolve weight=1;
+    server catalog-3:${READER2_PORT} resolve weight=1;
+    keepalive 16;
+}
+upstream catalog_writer { zone catalog_writer 64k; server catalog-1:${APP_PORT} resolve; keepalive 8; }
+upstream catalog_mirror { zone catalog_mirror 64k; server catalog-mirror:${MIRROR_PORT} resolve; keepalive 8; }
+upstream community_reads {
+    zone community_reads 64k;
+    server community-1:${APP_PORT} resolve weight=2;
+    server community-2:${READER1_PORT} resolve weight=1;
+    server community-3:${READER2_PORT} resolve weight=1;
+    keepalive 16;
+}
+upstream community_writer { zone community_writer 64k; server community-1:${APP_PORT} resolve; keepalive 8; }
+upstream community_mirror { zone community_mirror 64k; server community-mirror:${MIRROR_PORT} resolve; keepalive 8; }
+upstream mirror_site { zone mirror_site 64k; server mirror-web:80 resolve; keepalive 16; }
+upstream grafana_site { zone grafana_site 64k; server grafana:3000 resolve; keepalive 8; }
+map $uri $api_owner {
+    ~^/api/v[12]/(users|auth)(/|$) identity;
+    ~^/api/v[12]/(comments|collections)(/|$) community;
+    default catalog;
+}
+map $api_owner $writer_upstream {
+    identity http://identity_writer;
+    community http://community_writer;
+    default http://catalog_writer;
+}
+map "$request_method:$uri" $safe_read {
+    default 0;
+    ~^(GET|HEAD):/api/v[12]/files(/|$) 0;
+    ~^(GET|HEAD):/api/v[12](/|$) 1;
+}
+map "$api_owner:$safe_read" $api_upstream {
+    default $writer_upstream;
+    identity:1 http://identity_${READ_ROLE};
+    catalog:1 http://catalog_${READ_ROLE};
+    community:1 http://community_${READ_ROLE};
+}
+
+map $http_upgrade $upgrade_connection { default upgrade; '' close; }
+
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    absolute_redirect off;
+    client_max_body_size 500m;
+    add_header Cache-Control no-store always;
+    # All public HTML uses relative links under this base, including the mirror.
+    sub_filter_once on;
+    sub_filter '<base href="/">' '<base href="${PUBLIC_PREFIX}/">';
+
+    location = / { try_files /static/index.html =404; }
+    location = /reserved { return 308 ${PUBLIC_PREFIX}/reserved/; }
+    location = /reserved/ { try_files /static/index.html =404; }
+    location ^~ /static/ {
+        try_files $uri =404;
+        add_header Cache-Control 'public, max-age=3600' always;
+    }
+    location ~ ^/docs/architecture/(use-case|er|bpmn)\.svg$ {
+        try_files $uri =404;
+        add_header Cache-Control 'public, max-age=3600' always;
+    }
+    location ~ ^/docs/(lab04|lab05|lab06|lab-review)\.md$ { default_type text/plain; charset utf-8; }
+
+    location = /api/v2/docs/ { return 308 ${PUBLIC_PREFIX}/api/v2/docs; }
+    location ~ ^/api/v[12](?:/|$) {
+        include /etc/nginx/conf.d/lab5-proxy.inc;
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control 'private, no-cache, no-store' always;
+        proxy_set_header X-Service-Key "";
+        proxy_set_header X-Read-Replica "";
+        proxy_intercept_errors on;
+        error_page 502 504 = @service_unavailable;
+        proxy_pass $api_upstream;
+    }
+    location /api/ { return 404; }
+
+    location = /mirror { return 308 /mirror/; }
+    location ^~ /mirror/ {
+        include /etc/nginx/conf.d/lab5-proxy.inc;
+        proxy_pass http://mirror_site/;
+        # Preserve the mirror's own static/API cache policy.
+        add_header Cache-Control '';
+    }
+
+    location = /legacy { try_files /static/legacy.html =404; }
+    location = /legacy/ { return 308 ${PUBLIC_PREFIX}/legacy; }
+    location = /legacy/modweave.py {
+        default_type application/octet-stream;
+        add_header Content-Disposition 'attachment; filename="modweave.py"';
+        add_header Cache-Control no-store always;
+    }
+    location = /legacy/openapi.json { default_type application/json; }
+    location /legacy/ { return 404; }
+
+    location = /documentation { try_files /static/documentation.html =404; }
+    location = /documentation/ { return 308 ${PUBLIC_PREFIX}/documentation; }
+    location = /documentation/README.md { default_type text/plain; charset utf-8; }
+    location = /documentation/rendered.html { default_type text/html; charset utf-8; }
+    location /documentation/ { return 404; }
+
+    location = /management {
+        default_type text/html;
+        charset utf-8;
+        auth_basic 'ModWeave operator';
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        alias /usr/share/nginx/service/management.html;
+    }
+    location /management/ { return 404; }
+    location = /admin {
+        auth_basic 'ModWeave operator';
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        try_files /does-not-exist @admin_redirect;
+    }
+    location @admin_redirect { return 308 ${PUBLIC_PREFIX}/admin/; }
+    location ^~ /admin/ {
+        auth_basic 'ModWeave operator';
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        include /etc/nginx/conf.d/lab5-proxy.inc;
+        proxy_set_header Authorization '';
+        proxy_hide_header Cache-Control;
+        proxy_hide_header Expires;
+        proxy_pass http://adminer:8080/;
+    }
+    location = /status {
+        default_type text/html;
+        charset utf-8;
+        auth_basic 'ModWeave operator';
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        alias /usr/share/nginx/service/status.html;
+    }
+    location = /status/data {
+        auth_basic 'ModWeave operator';
+        auth_basic_user_file /etc/nginx/.htpasswd;
+        stub_status;
+    }
+    location /status/ { return 404; }
+    location = /health {
+        default_type application/json;
+        return 200 '{"status":"UP","component":"nginx"}';
+    }
+    location = /ready {
+        include /etc/nginx/conf.d/lab5-proxy.inc;
+        proxy_set_header Authorization '';
+        proxy_hide_header Cache-Control;
+        proxy_pass http://identity_${READ_ROLE}/internal/v2/gateway/ready;
+        proxy_intercept_errors on;
+        error_page 500 502 503 504 = @unready;
+    }
+    location @unready { default_type application/json; return 503 '{"status":"DOWN"}'; }
+
+    location = /monitoring { return 308 /monitoring/; }
+    location ^~ /monitoring/ {
+        # Grafana authenticates its own users; data sources stay on the private network.
+        include /etc/nginx/conf.d/lab5-proxy.inc;
+        proxy_hide_header Cache-Control;
+        proxy_hide_header Expires;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $upgrade_connection;
+        proxy_pass http://grafana_site;
+    }
+    location @service_unavailable {
+        default_type application/problem+json;
+        return 503 '{"status":503,"title":"Service temporarily unavailable"}';
+    }
+    location / { return 404; }
+}
+
+map "$uri:$http_x_read_replica" $internal_upstream {
+    ~^/internal/v2/identity/ http://identity_reads;
+    ~^/internal/v2/catalog/.*:true$ http://catalog_mirror;
+    ~^/internal/v2/community/.*:true$ http://community_mirror;
+    ~^/internal/v2/catalog/ http://catalog_reads;
+    ~^/internal/v2/community/ http://community_reads;
+    default http://identity_reads;
+}
+server {
+    listen 8085;
+    location /internal/v2/ {
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Connection "";
+        proxy_set_header X-Forwarded-Prefix "";
+        proxy_set_header Forwarded "";
+        proxy_connect_timeout 1s;
+        proxy_read_timeout 2s;
+        proxy_next_upstream off;
+        proxy_pass $internal_upstream;
+    }
+    location / { return 404; }
+}

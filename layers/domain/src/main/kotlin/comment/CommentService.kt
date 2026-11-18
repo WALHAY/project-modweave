@@ -6,9 +6,9 @@ import git.walhay.modweave.domain.common.paging.PageSizePolicy
 import git.walhay.modweave.domain.common.paging.SortOrder
 import git.walhay.modweave.domain.mod.ModId
 import git.walhay.modweave.domain.mod.ModNotFoundException
-import git.walhay.modweave.domain.mod.ModService
+import git.walhay.modweave.domain.mod.ModQueries
+import git.walhay.modweave.domain.user.UserDirectory
 import git.walhay.modweave.domain.user.UserId
-import git.walhay.modweave.domain.user.UserService
 import mu.KLogger
 import mu.KotlinLogging
 import org.springframework.cache.annotation.CacheEvict
@@ -19,9 +19,9 @@ import org.springframework.transaction.annotation.Transactional
 @Service
 class CommentService(
     private val commentRepository: CommentRepository,
-    private val userService: UserService,
+    private val userService: UserDirectory,
     private val pageSizePolicy: PageSizePolicy,
-    private val modService: ModService,
+    private val modService: ModQueries,
 ) {
   private val logger: KLogger = KotlinLogging.logger {}
 

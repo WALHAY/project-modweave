@@ -81,6 +81,7 @@ management:
     tags:
       application: modweave
       instance: ${INSTANCE_NAME:app}
+      service: ${SERVICE_NAME:monolith}
     distribution:
       percentiles-histogram:
         http.server.requests: true
@@ -103,6 +104,11 @@ security:
 deployment:
   instance: ${INSTANCE_NAME:app}
   read-only: false
+  service: ${SERVICE_NAME:monolith}
+
+services:
+  router-url: ${SERVICE_ROUTER_URL:http://web:8085}
+  auth-token: ${SERVICE_AUTH_TOKEN:}
 
 ---
 spring:

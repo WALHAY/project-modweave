@@ -20,7 +20,10 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
 import org.springframework.context.annotation.Import
+import org.springframework.security.authentication.AuthenticationServiceException
+import org.springframework.security.core.userdetails.User
 import org.springframework.security.core.userdetails.UserDetailsService
+import org.springframework.security.core.userdetails.UsernameNotFoundException
 import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*
@@ -46,10 +49,30 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers.*
 @EnableConfigurationProperties(JwtProperties::class)
 class ApiRoutingTest {
   @Autowired lateinit var mvc: MockMvc
+  @Autowired lateinit var jwt: JwtService
   @MockitoBean lateinit var games: GameService
   @MockitoBean lateinit var mods: ModService
   @MockitoBean lateinit var versions: VersionService
   @MockitoBean lateinit var users: UserDetailsService
+
+  @Test
+  fun `account dependency outage is retryable while deleted accounts remain unauthorized`() {
+    val user = User.withUsername("outage").password("unused").roles("USER").build()
+    val token = jwt.generateAccessToken(user)
+    doThrow(AuthenticationServiceException("Account service unavailable"))
+        .`when`(users)
+        .loadUserByUsername("outage")
+    mvc.perform(get("/api/v2/mods").header("Authorization", "Bearer $token"))
+        .andExpect(status().isServiceUnavailable)
+        .andExpect(header().string("Retry-After", "1"))
+        .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
+        .andExpect(jsonPath("$.status").value(503))
+    doThrow(UsernameNotFoundException("Deleted account")).`when`(users).loadUserByUsername("outage")
+    mvc.perform(get("/api/v2/mods").header("Authorization", "Bearer $token"))
+        .andExpect(status().isUnauthorized)
+        .andExpect(jsonPath("$.status").value(401))
+    verifyNoInteractions(mods)
+  }
 
   @Test
   fun `versioned public endpoints allow guests and mutations require authentication`() {

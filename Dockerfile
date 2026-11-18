@@ -6,6 +6,7 @@ WORKDIR /workspace
 COPY gradlew settings.gradle build.gradle redocly.yaml ./
 COPY gradle/ gradle/
 COPY layers/ layers/
+COPY services/ services/
 COPY src/ src/
 COPY sql/ sql/
 COPY openapi/ openapi/
@@ -58,3 +59,7 @@ COPY docker/nginx/lab5-nginx.conf /etc/nginx/nginx.conf
 COPY docker/nginx/lab5.conf.template /etc/nginx/templates/default.conf.template
 COPY docker/nginx/lab5-proxy.conf /etc/nginx/templates/lab5-proxy.inc.template
 COPY docs/lab05.md /usr/share/nginx/html/docs/lab05.md
+
+FROM web-lab5 AS web-lab6
+COPY docker/nginx/lab6.conf.template /etc/nginx/templates/default.conf.template
+COPY docs/lab06.md /usr/share/nginx/html/docs/lab06.md

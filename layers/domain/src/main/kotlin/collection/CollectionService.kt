@@ -5,7 +5,7 @@ import git.walhay.modweave.domain.common.paging.PageRequest
 import git.walhay.modweave.domain.common.paging.PageSizePolicy
 import git.walhay.modweave.domain.common.paging.SortOrder
 import git.walhay.modweave.domain.mod.ModId
-import git.walhay.modweave.domain.mod.ModService
+import git.walhay.modweave.domain.mod.ModQueries
 import git.walhay.modweave.domain.user.UserId
 import mu.KLogger
 import mu.KotlinLogging
@@ -20,8 +20,8 @@ import org.springframework.transaction.annotation.Transactional
 class CollectionService(
     private val collectionRepository: CollectionRepository,
     private val pageSizePolicy: PageSizePolicy,
-    private val modService: ModService,
-) {
+    private val modService: ModQueries,
+) : CollectionQueries {
   private val logger: KLogger = KotlinLogging.logger {}
 
   @Cacheable("collections", key = "#p0")
@@ -90,7 +90,7 @@ class CollectionService(
     collectionRepository.save(collection)
   }
 
-  fun findCollectionsOfUser(
+  override fun findCollectionsOfUser(
       id: UserId,
       page: Int,
       size: Int,

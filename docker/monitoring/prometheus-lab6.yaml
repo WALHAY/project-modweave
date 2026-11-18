@@ -1,0 +1,80 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+scrape_configs:
+- job_name: modweave-services
+  metrics_path: /internal/prometheus
+  honor_labels: true
+  static_configs:
+  - targets:
+    - identity-1:APP_PORT
+    labels:
+      service: identity
+      role: writer
+      deployment: primary
+  - targets:
+    - identity-2:READER1_PORT
+    labels:
+      service: identity
+      role: reader
+      deployment: primary
+  - targets:
+    - identity-3:READER2_PORT
+    labels:
+      service: identity
+      role: reader
+      deployment: primary
+  - targets:
+    - identity-mirror:MIRROR_PORT
+    labels:
+      service: identity
+      role: reader
+      deployment: mirror
+  - targets:
+    - catalog-1:APP_PORT
+    labels:
+      service: catalog
+      role: writer
+      deployment: primary
+  - targets:
+    - catalog-2:READER1_PORT
+    labels:
+      service: catalog
+      role: reader
+      deployment: primary
+  - targets:
+    - catalog-3:READER2_PORT
+    labels:
+      service: catalog
+      role: reader
+      deployment: primary
+  - targets:
+    - catalog-mirror:MIRROR_PORT
+    labels:
+      service: catalog
+      role: reader
+      deployment: mirror
+  - targets:
+    - community-1:APP_PORT
+    labels:
+      service: community
+      role: writer
+      deployment: primary
+  - targets:
+    - community-2:READER1_PORT
+    labels:
+      service: community
+      role: reader
+      deployment: primary
+  - targets:
+    - community-3:READER2_PORT
+    labels:
+      service: community
+      role: reader
+      deployment: primary
+  - targets:
+    - community-mirror:MIRROR_PORT
+    labels:
+      service: community
+      role: reader
+      deployment: mirror

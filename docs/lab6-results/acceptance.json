@@ -1,0 +1,689 @@
+{
+  "http_checks": 442,
+  "api_operations_per_entry_point": 39,
+  "read_distribution": {
+    "identity": {
+      "identity-1": 40,
+      "identity-3": 20,
+      "identity-2": 20
+    },
+    "catalog": {
+      "catalog-2": 20,
+      "catalog-1": 40,
+      "catalog-3": 20
+    },
+    "community": {
+      "community-3": 20,
+      "community-1": 40,
+      "community-2": 20
+    }
+  },
+  "replica_resume_visibility_ms": 508.45,
+  "resilience": {
+    "comments": {
+      "same_response": true,
+      "concurrent_single_mutation": true,
+      "records": 2,
+      "conflict_status": 409
+    },
+    "collections": {
+      "same_response": true,
+      "concurrent_single_mutation": true,
+      "records": 2,
+      "conflict_status": 409
+    },
+    "outage": {
+      "status": 503,
+      "duration_seconds": 3.39,
+      "retry_attempts": 3,
+      "guest_catalog_available": true,
+      "no_mutation": true,
+      "recovered": true
+    }
+  },
+  "monitoring": {
+    "metrics": [
+      {
+        "title": "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u044c \u044d\u043a\u0437\u0435\u043c\u043f\u043b\u044f\u0440\u043e\u0432",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "catalog-1:8080",
+              "job": "modweave-services",
+              "role": "writer",
+              "service": "catalog"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "catalog-2:8081",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "catalog"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "identity-3:8082",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "identity"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "mirror",
+              "instance": "catalog-mirror:8083",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "catalog"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "identity-2:8081",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "identity"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "catalog-3:8082",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "catalog"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "community-1:8080",
+              "job": "modweave-services",
+              "role": "writer",
+              "service": "community"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "community-3:8082",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "community"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "community-2:8081",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "community"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "mirror",
+              "instance": "community-mirror:8083",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "community"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "identity-1:8080",
+              "job": "modweave-services",
+              "role": "writer",
+              "service": "identity"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "mirror",
+              "instance": "identity-mirror:8083",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "identity"
+            },
+            "value": [
+              1795040710.482,
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "\u0417\u0430\u043f\u0440\u043e\u0441\u044b / \u0441\u0435\u043a\u0443\u043d\u0434\u0443",
+        "result": [
+          {
+            "metric": {
+              "instance": "catalog-3"
+            },
+            "value": [
+              1795040710.492,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-1"
+            },
+            "value": [
+              1795040710.492,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-1"
+            },
+            "value": [
+              1795040710.492,
+              "0.01818181818181818"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-3"
+            },
+            "value": [
+              1795040710.492,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-2"
+            },
+            "value": [
+              1795040710.492,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-mirror"
+            },
+            "value": [
+              1795040710.492,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-mirror"
+            },
+            "value": [
+              1795040710.492,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-mirror"
+            },
+            "value": [
+              1795040710.492,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-2"
+            },
+            "value": [
+              1795040710.492,
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "p95 HTTP",
+        "result": [
+          {
+            "metric": {
+              "instance": "catalog-3"
+            },
+            "value": [
+              1795040710.511,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-1"
+            },
+            "value": [
+              1795040710.511,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-1"
+            },
+            "value": [
+              1795040710.511,
+              "0.6218754717499999"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-3"
+            },
+            "value": [
+              1795040710.511,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-mirror"
+            },
+            "value": [
+              1795040710.511,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-mirror"
+            },
+            "value": [
+              1795040710.511,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-2"
+            },
+            "value": [
+              1795040710.511,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-mirror"
+            },
+            "value": [
+              1795040710.511,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-2"
+            },
+            "value": [
+              1795040710.511,
+              "NaN"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "\u0414\u043e\u043b\u044f HTTP 5xx",
+        "result": [
+          {
+            "metric": {
+              "instance": "community-1"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-2"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-1"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-2"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-3"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-mirror"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-mirror"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-3"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-mirror"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-2"
+            },
+            "value": [
+              1795040710.547,
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "\u0414\u043e\u043b\u0438 \u0447\u0442\u0435\u043d\u0438\u0439 \u0432 \u043a\u0430\u0436\u0434\u043e\u043c \u0441\u0435\u0440\u0432\u0438\u0441\u0435",
+        "result": [
+          {
+            "metric": {
+              "instance": "catalog-3",
+              "service": "catalog"
+            },
+            "value": [
+              1795040710.562,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-1",
+              "service": "catalog"
+            },
+            "value": [
+              1795040710.562,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-1",
+              "service": "community"
+            },
+            "value": [
+              1795040710.562,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-3",
+              "service": "community"
+            },
+            "value": [
+              1795040710.562,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-2",
+              "service": "community"
+            },
+            "value": [
+              1795040710.562,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-2",
+              "service": "catalog"
+            },
+            "value": [
+              1795040710.562,
+              "NaN"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Heap JVM",
+        "result": [
+          {
+            "metric": {
+              "instance": "identity-3"
+            },
+            "value": [
+              1795040710.582,
+              "78730928"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-2"
+            },
+            "value": [
+              1795040710.582,
+              "92310688"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-1"
+            },
+            "value": [
+              1795040710.582,
+              "91285672"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-2"
+            },
+            "value": [
+              1795040710.582,
+              "97092728"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-3"
+            },
+            "value": [
+              1795040710.582,
+              "98823160"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-1"
+            },
+            "value": [
+              1795040710.582,
+              "137810496"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-mirror"
+            },
+            "value": [
+              1795040710.582,
+              "122413624"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-mirror"
+            },
+            "value": [
+              1795040710.582,
+              "113951880"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-3"
+            },
+            "value": [
+              1795040710.582,
+              "114023512"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-mirror"
+            },
+            "value": [
+              1795040710.582,
+              "124313072"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-2"
+            },
+            "value": [
+              1795040710.582,
+              "95064712"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-1"
+            },
+            "value": [
+              1795040710.582,
+              "117283456"
+            ]
+          }
+        ]
+      }
+    ],
+    "log_instances": [
+      "catalog-1",
+      "catalog-2",
+      "catalog-3",
+      "catalog-mirror",
+      "community-1",
+      "community-2",
+      "community-3",
+      "community-mirror",
+      "identity-1",
+      "identity-2",
+      "identity-3",
+      "identity-mirror"
+    ],
+    "trace_id": "79c58e78527150970c319cb3dd5cbd83",
+    "request_id": "356dd6267e9de6298e1e9edad6f2ec7c",
+    "trace_services": [
+      "catalog",
+      "community",
+      "identity"
+    ],
+    "span_count": 39,
+    "trace_table_frames": 1
+  }
+}

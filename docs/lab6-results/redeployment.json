@@ -1,0 +1,10 @@
+{
+  "recreated_service": "community-3",
+  "gateway_unchanged": true,
+  "read_instances": {
+    "community-1": 20,
+    "community-2": 10,
+    "community-3": 10
+  },
+  "ready_status": 200
+}

@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+FROM node:22.22.0-bookworm-slim AS node
+FROM azul/zulu-openjdk:25 AS build
+COPY --from=node /usr/local/ /usr/local/
+WORKDIR /workspace
+COPY gradlew settings.gradle build.gradle redocly.yaml ./
+COPY gradle/ gradle/
+COPY layers/ layers/
+COPY services/ services/
+COPY src/ src/
+COPY sql/ sql/
+COPY openapi/ openapi/
+RUN --mount=type=cache,target=/root/.gradle --mount=type=cache,target=/root/.npm \
+    chmod +x gradlew && ./gradlew --no-daemon --max-workers=2 :identity:bootJar :catalog:bootJar :community:bootJar
+
+FROM azul/zulu-openjdk:25-jre AS runtime
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL https://repo.maven.apache.org/maven2/io/opentelemetry/javaagent/opentelemetry-javaagent/2.33.1/opentelemetry-javaagent-2.33.1.jar -o /opt/otel-agent.jar && \
+    echo 'e43a270df53c6f423e0ab157be9c27ccc01d5dc3232e162fe54777573db2f149  /opt/otel-agent.jar' | sha256sum -c -
+WORKDIR /app
+USER 10001:10001
+ENTRYPOINT ["java", "-javaagent:/opt/otel-agent.jar", "-jar", "/app/service.jar"]
+
+FROM runtime AS identity
+COPY --from=build /workspace/services/identity/build/libs/identity.jar /app/service.jar
+
+FROM runtime AS catalog
+COPY --from=build /workspace/services/catalog/build/libs/catalog.jar /app/service.jar
+
+FROM runtime AS community
+COPY --from=build /workspace/services/community/build/libs/community.jar /app/service.jar

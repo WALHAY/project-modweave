@@ -1,0 +1,24 @@
+local.file_match "applications" {
+  path_targets = [
+    {"__path__" = "/logs/identity-1/spring.log", "application" = "modweave", "service" = "identity", "instance" = "identity-1", "role" = "writer"},
+    {"__path__" = "/logs/identity-2/spring.log", "application" = "modweave", "service" = "identity", "instance" = "identity-2", "role" = "reader"},
+    {"__path__" = "/logs/identity-3/spring.log", "application" = "modweave", "service" = "identity", "instance" = "identity-3", "role" = "reader"},
+    {"__path__" = "/logs/identity-mirror/spring.log", "application" = "modweave", "service" = "identity", "instance" = "identity-mirror", "role" = "reader"},
+    {"__path__" = "/logs/catalog-1/spring.log", "application" = "modweave", "service" = "catalog", "instance" = "catalog-1", "role" = "writer"},
+    {"__path__" = "/logs/catalog-2/spring.log", "application" = "modweave", "service" = "catalog", "instance" = "catalog-2", "role" = "reader"},
+    {"__path__" = "/logs/catalog-3/spring.log", "application" = "modweave", "service" = "catalog", "instance" = "catalog-3", "role" = "reader"},
+    {"__path__" = "/logs/catalog-mirror/spring.log", "application" = "modweave", "service" = "catalog", "instance" = "catalog-mirror", "role" = "reader"},
+    {"__path__" = "/logs/community-1/spring.log", "application" = "modweave", "service" = "community", "instance" = "community-1", "role" = "writer"},
+    {"__path__" = "/logs/community-2/spring.log", "application" = "modweave", "service" = "community", "instance" = "community-2", "role" = "reader"},
+    {"__path__" = "/logs/community-3/spring.log", "application" = "modweave", "service" = "community", "instance" = "community-3", "role" = "reader"},
+    {"__path__" = "/logs/community-mirror/spring.log", "application" = "modweave", "service" = "community", "instance" = "community-mirror", "role" = "reader"},
+  ]
+  sync_period = "5s"
+}
+loki.source.file "applications" {
+  targets = local.file_match.applications.targets
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint { url = "http://loki:3100/loki/api/v1/push" }
+}

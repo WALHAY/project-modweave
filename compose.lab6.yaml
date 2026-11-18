@@ -1,0 +1,962 @@
+name: modweave-lab6
+services:
+  postgres:
+    image: postgres:16-alpine
+    command:
+    - postgres
+    - -c
+    - wal_level=replica
+    - -c
+    - max_wal_senders=5
+    - -c
+    - max_replication_slots=5
+    - -c
+    - max_slot_wal_keep_size=1GB
+    environment:
+      POSTGRES_DB: ${DB_NAME:-modweave}
+      POSTGRES_USER: ${DB_USER:-modweave}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run python3 scripts/setup-lab5.py}
+    volumes:
+    - postgres:/var/lib/postgresql/data
+    - ./sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    - ./sql/storage-cleanup.sql:/docker-entrypoint-initdb.d/02-storage-cleanup.sql:ro
+    - ./sql/lab6-idempotency.sql:/docker-entrypoint-initdb.d/03-idempotency.sql:ro
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  postgres-replica:
+    image: postgres:16-alpine
+    entrypoint:
+    - sh
+    - /replica.sh
+    environment:
+      PGDATA: /var/lib/postgresql/data/replica
+      DB_USER: ${DB_USER:-modweave}
+      DB_NAME: ${DB_NAME:-modweave}
+      DB_REPLICATION_PASSWORD: ${DB_REPLICATION_PASSWORD:?Run python3 scripts/setup-lab5.py}
+    volumes:
+    - postgres-replica:/var/lib/postgresql/data
+    - ./docker/postgres/replica.sh:/replica.sh:ro
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -h 127.0.0.1 -U "$${DB_USER}" -d "$${DB_NAME}" && test -f "$${PGDATA}/standby.signal"
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+  redis:
+    image: redis:7.4.2-alpine
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    volumes:
+    - redis:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  seaweedfs:
+    image: chrislusf/seaweedfs@sha256:4e61d15fd35994cb1e43e1e553dff106794841fd9a99ade2fc8c8bfce4d7872d
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json -ip.bind=0.0.0.0
+    volumes:
+    - seaweedfs:/data
+    - ./docker/seaweedfs-local.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:9333/cluster/status && wget --spider -S http://127.0.0.1:8333/ 2>&1 | grep -q
+        'HTTP/1.1 403'
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  adminer:
+    image: adminer:5.4.1-standalone
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    entrypoint:
+    - /bin/sh
+    - -ec
+    command:
+    - sed -e "s/APP_PORT/$${APP_PORT}/g" -e "s/READER1_PORT/$${READER1_PORT}/g" -e "s/READER2_PORT/$${READER2_PORT}/g" -e
+      "s/MIRROR_PORT/$${MIRROR_PORT}/g" /etc/prometheus/template.yaml > /tmp/prometheus.yaml; exec /bin/prometheus --config.file=/tmp/prometheus.yaml
+      --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=7d
+    environment:
+      APP_PORT: ${APP_PORT:-8080}
+      READER1_PORT: ${READER1_PORT:-8081}
+      READER2_PORT: ${READER2_PORT:-8082}
+      MIRROR_PORT: ${MIRROR_PORT:-8083}
+    volumes:
+    - ./docker/monitoring/prometheus-lab6.yaml:/etc/prometheus/template.yaml:ro
+    - prometheus:/prometheus
+    restart: unless-stopped
+  loki:
+    image: grafana/loki:3.6.1
+    command:
+    - -config.file=/etc/loki/local.yaml
+    volumes:
+    - ./docker/monitoring/loki.yaml:/etc/loki/local.yaml:ro
+    - loki:/loki
+    restart: unless-stopped
+  alloy:
+    image: grafana/alloy:v1.11.3
+    command:
+    - run
+    - --storage.path=/var/lib/alloy
+    - /etc/alloy/config.alloy
+    volumes:
+    - ./docker/monitoring/lab6.alloy:/etc/alloy/config.alloy:ro
+    - ./logs/lab6:/logs:ro
+    - alloy:/var/lib/alloy
+    depends_on:
+    - loki
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:12.3.1
+    environment:
+      GF_SERVER_ROOT_URL: http://localhost:${WEB_PORT:-80}/monitoring/
+      GF_SERVER_SERVE_FROM_SUB_PATH: 'true'
+      GF_SECURITY_ADMIN_USER: ${SERVICE_USER:-operator}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Run python3 scripts/setup-lab5.py}
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    volumes:
+    - ./docker/monitoring/provisioning-lab6:/etc/grafana/provisioning:ro
+    - ./docker/monitoring/dashboards-lab6:/var/lib/grafana/dashboards:ro
+    - grafana:/var/lib/grafana
+    depends_on:
+    - prometheus
+    - loki
+    - tempo
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:3000/monitoring/api/health
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  db-bootstrap:
+    image: postgres:16-alpine
+    entrypoint:
+    - sh
+    - /bootstrap.sh
+    environment:
+      DB_NAME: ${DB_NAME:-modweave}
+      DB_USER: ${DB_USER:-modweave}
+      DB_PASSWORD: ${DB_PASSWORD:?Run python3 scripts/setup-lab5.py}
+      DB_READ_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab5.py}
+      DB_REPLICATION_PASSWORD: ${DB_REPLICATION_PASSWORD:?Run python3 scripts/setup-lab5.py}
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      CATALOG_DB_PASSWORD: ${CATALOG_DB_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      COMMUNITY_DB_PASSWORD: ${COMMUNITY_DB_PASSWORD:?Run python3 scripts/setup-lab6.py}
+    volumes:
+    - ./docker/postgres/bootstrap-lab6.sh:/bootstrap.sh:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: 'no'
+  identity-1:
+    image: modweave-lab6-identity:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: identity
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${APP_PORT:-8080}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod
+      INSTANCE_NAME: identity-1
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_identity_writer
+      DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: identity
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: identity
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=identity-1
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/identity-1:/logs
+  identity-2:
+    image: modweave-lab6-identity:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: identity
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${READER1_PORT:-8081}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: identity-2
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_identity_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: identity
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: identity
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=identity-2
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/identity-2:/logs
+  identity-3:
+    image: modweave-lab6-identity:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: identity
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${READER2_PORT:-8082}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: identity-3
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_identity_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: identity
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: identity
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=identity-3
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/identity-3:/logs
+  identity-mirror:
+    image: modweave-lab6-identity:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: identity
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${MIRROR_PORT:-8083}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: identity-mirror
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres-replica:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_identity_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: identity
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: identity
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=identity-mirror
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+      SPRING_CACHE_TYPE: none
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      postgres-replica:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/identity-mirror:/logs
+  catalog-1:
+    image: modweave-lab6-catalog:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: catalog
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${APP_PORT:-8080}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod
+      INSTANCE_NAME: catalog-1
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_catalog_writer
+      DB_PASSWORD: ${CATALOG_DB_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: catalog
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: catalog
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=catalog-1
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/catalog-1:/logs
+  catalog-2:
+    image: modweave-lab6-catalog:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: catalog
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${READER1_PORT:-8081}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: catalog-2
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_catalog_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: catalog
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: catalog
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=catalog-2
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/catalog-2:/logs
+  catalog-3:
+    image: modweave-lab6-catalog:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: catalog
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${READER2_PORT:-8082}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: catalog-3
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_catalog_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: catalog
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: catalog
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=catalog-3
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/catalog-3:/logs
+  catalog-mirror:
+    image: modweave-lab6-catalog:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: catalog
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${MIRROR_PORT:-8083}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: catalog-mirror
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres-replica:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_catalog_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: catalog
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: catalog
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=catalog-mirror
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+      SPRING_CACHE_TYPE: none
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+      postgres-replica:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/catalog-mirror:/logs
+  community-1:
+    image: modweave-lab6-community:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: community
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${APP_PORT:-8080}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod
+      INSTANCE_NAME: community-1
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_community_writer
+      DB_PASSWORD: ${COMMUNITY_DB_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: community
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: community
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=community-1
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/community-1:/logs
+  community-2:
+    image: modweave-lab6-community:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: community
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${READER1_PORT:-8081}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: community-2
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_community_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: community
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: community
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=community-2
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/community-2:/logs
+  community-3:
+    image: modweave-lab6-community:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: community
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${READER2_PORT:-8082}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: community-3
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_community_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: community
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: community
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=community-3
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/community-3:/logs
+  community-mirror:
+    image: modweave-lab6-community:local
+    build:
+      context: .
+      dockerfile: Dockerfile.services
+      target: community
+    mem_limit: 512m
+    cpus: 0.75
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx256m
+      SERVER_PORT: ${MIRROR_PORT:-8083}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRING_PROFILES_ACTIVE: prod,reader
+      INSTANCE_NAME: community-mirror
+      LOG_FILE: /logs/spring.log
+      LOG_PATH: /logs
+      DB_URL: jdbc:postgresql://postgres-replica:5432/${DB_NAME:-modweave}?currentSchema=modweave
+      DB_USER: mw_community_reader
+      DB_PASSWORD: ${DB_READ_PASSWORD:?Run python3 scripts/setup-lab6.py}
+      REDIS_HOST: redis
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Run python3 scripts/setup-lab5.py}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Run python3 scripts/setup-lab5.py}
+      JWT_SECRET: ${JWT_SECRET:?Run python3 scripts/setup-lab5.py}
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: '6'
+      SERVICE_NAME: community
+      SERVICE_ROUTER_URL: http://web:8085
+      SERVICE_AUTH_TOKEN: ${SERVICE_AUTH_TOKEN:?Run python3 scripts/setup-lab6.py}
+      OTEL_SERVICE_NAME: community
+      OTEL_RESOURCE_ATTRIBUTES: service.instance.id=community-mirror
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      OTEL_TRACES_SAMPLER: always_on
+      SPRING_CACHE_TYPE: none
+    depends_on:
+      db-bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      postgres-replica:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl --fail --silent http://localhost:$${SERVER_PORT}/internal/health/readiness > /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+    restart: unless-stopped
+    volumes:
+    - ./logs/lab6/community-mirror:/logs
+  web:
+    image: modweave-lab6-web:local
+    build:
+      context: .
+      target: web-lab6
+    environment:
+      APP_PORT: ${APP_PORT:-8080}
+      READER1_PORT: ${READER1_PORT:-8081}
+      READER2_PORT: ${READER2_PORT:-8082}
+      MIRROR_PORT: ${MIRROR_PORT:-8083}
+      PUBLIC_PREFIX: ''
+      NGINX_ENVSUBST_FILTER: APP_PORT|READER1_PORT|READER2_PORT|MIRROR_PORT|PUBLIC_PREFIX|READ_ROLE
+      READ_ROLE: reads
+    ports:
+    - 127.0.0.1:${WEB_PORT:-80}:80
+    volumes:
+    - ./docker/nginx/.htpasswd:/run/secrets/operator.htpasswd:ro
+    depends_on:
+      identity-1:
+        condition: service_healthy
+      identity-2:
+        condition: service_healthy
+      identity-3:
+        condition: service_healthy
+      identity-mirror:
+        condition: service_healthy
+      catalog-1:
+        condition: service_healthy
+      catalog-2:
+        condition: service_healthy
+      catalog-3:
+        condition: service_healthy
+      catalog-mirror:
+        condition: service_healthy
+      community-1:
+        condition: service_healthy
+      community-2:
+        condition: service_healthy
+      community-3:
+        condition: service_healthy
+      community-mirror:
+        condition: service_healthy
+      grafana:
+        condition: service_healthy
+      adminer:
+        condition: service_started
+      mirror-web:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1/health
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  mirror-web:
+    image: modweave-lab6-web:local
+    build:
+      context: .
+      target: web-lab6
+    environment:
+      APP_PORT: ${APP_PORT:-8080}
+      READER1_PORT: ${READER1_PORT:-8081}
+      READER2_PORT: ${READER2_PORT:-8082}
+      MIRROR_PORT: ${MIRROR_PORT:-8083}
+      PUBLIC_PREFIX: /mirror
+      NGINX_ENVSUBST_FILTER: APP_PORT|READER1_PORT|READER2_PORT|MIRROR_PORT|PUBLIC_PREFIX|READ_ROLE
+      READ_ROLE: mirror
+    volumes:
+    - ./docker/nginx/.htpasswd:/run/secrets/operator.htpasswd:ro
+    depends_on:
+      identity-mirror:
+        condition: service_healthy
+      catalog-mirror:
+        condition: service_healthy
+      community-mirror:
+        condition: service_healthy
+      grafana:
+        condition: service_healthy
+      adminer:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1/health
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  tempo:
+    image: grafana/tempo:2.8.2
+    user: 0:0
+    command:
+    - -config.file=/etc/tempo/local.yaml
+    volumes:
+    - ./docker/monitoring/tempo.yaml:/etc/tempo/local.yaml:ro
+    - tempo:/tmp/tempo
+    restart: unless-stopped
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.139.0
+    command:
+    - --config=/etc/otel/config.yaml
+    volumes:
+    - ./docker/monitoring/otel-collector.yaml:/etc/otel/config.yaml:ro
+    depends_on:
+    - tempo
+    restart: unless-stopped
+volumes:
+  postgres: null
+  postgres-replica: null
+  redis: null
+  seaweedfs: null
+  prometheus: null
+  loki: null
+  alloy: null
+  grafana: null
+  tempo: null

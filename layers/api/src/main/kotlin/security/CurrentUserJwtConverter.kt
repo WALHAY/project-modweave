@@ -4,6 +4,7 @@ import org.springframework.core.convert.converter.Converter
 import org.springframework.http.HttpStatus
 import org.springframework.security.authentication.AbstractAuthenticationToken
 import org.springframework.security.authentication.AccountStatusUserDetailsChecker
+import org.springframework.security.authentication.AuthenticationServiceException
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
 import org.springframework.security.core.AuthenticationException
 import org.springframework.security.core.userdetails.UserDetails
@@ -21,6 +22,8 @@ class CurrentUserJwtConverter(private val users: UserDetailsService) :
     val user =
         try {
           users.loadUserByUsername(jwt.subject).also { AccountStatusUserDetailsChecker().check(it) }
+        } catch (error: AuthenticationServiceException) {
+          throw error
         } catch (error: AuthenticationException) {
           throw InvalidBearerTokenException("Account is unavailable", error)
         }

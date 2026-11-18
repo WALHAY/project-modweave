@@ -19,15 +19,15 @@ class UserService(
     private val userRepository: UserRepository,
     private val passwordEncoder: PasswordEncoder,
     private val pageSizePolicy: PageSizePolicy,
-) {
+) : UserDirectory {
   private val logger: KLogger = KotlinLogging.logger {}
 
   // Account status and roles must be fresh even when public profile DTOs are cached.
-  fun findUserForAuthentication(userId: UserId): User =
+  override fun findUserForAuthentication(userId: UserId): User =
       userRepository.findByUsername(userId) ?: throw UserNotFoundException(userId)
 
   @Cacheable("users", key = "#p0")
-  fun findUserByUsername(userId: UserId): User {
+  override fun findUserByUsername(userId: UserId): User {
     logger.debug { "Fetching user by username: $userId" }
     return userRepository.findByUsername(userId) ?: throw UserNotFoundException(userId)
   }

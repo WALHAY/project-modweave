@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.http.ProblemDetail
 import org.springframework.security.access.AccessDeniedException
+import org.springframework.security.authentication.AuthenticationServiceException
 import org.springframework.security.core.AuthenticationException
 import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint
 import org.springframework.security.oauth2.server.resource.web.access.BearerTokenAccessDeniedHandler
@@ -27,6 +28,12 @@ class BearerProblemHandler(private val mapper: JsonMapper) :
       response: HttpServletResponse,
       error: AuthenticationException,
   ) {
+    if (error is AuthenticationServiceException) {
+      response.status = 503
+      response.setHeader("Retry-After", "1")
+      writeProblem(request, response, "Account service is temporarily unavailable")
+      return
+    }
     entryPoint.commence(request, response, error)
     writeProblem(request, response, "Authentication is required or the bearer token is invalid")
   }

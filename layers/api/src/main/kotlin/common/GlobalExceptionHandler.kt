@@ -34,6 +34,10 @@ class GlobalExceptionHandler : ResponseEntityExceptionHandler() {
   fun authenticationFailed(): ProblemDetail =
       ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Invalid credentials")
 
+  @ExceptionHandler(UpstreamUnavailableException::class)
+  fun upstreamUnavailable(e: UpstreamUnavailableException): ProblemDetail =
+      ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, e.message!!)
+
   @ExceptionHandler(IllegalArgumentException::class)
   fun invalidArgument(e: IllegalArgumentException): ProblemDetail =
       ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.message ?: "Invalid request")

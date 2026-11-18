@@ -5,9 +5,9 @@ import git.walhay.modweave.api.common.apiLink
 import git.walhay.modweave.api.common.toSortOrders
 import git.walhay.modweave.api.mod.ModResponseDto
 import git.walhay.modweave.api.security.requireUser
-import git.walhay.modweave.domain.collection.CollectionService
+import git.walhay.modweave.domain.collection.CollectionQueries
 import git.walhay.modweave.domain.common.paging.Page
-import git.walhay.modweave.domain.mod.ModService
+import git.walhay.modweave.domain.mod.ModQueries
 import git.walhay.modweave.domain.user.UserId
 import git.walhay.modweave.domain.user.UserService
 import jakarta.validation.Valid
@@ -25,8 +25,8 @@ import org.springframework.web.bind.annotation.*
 @RequestMapping("/users")
 class UserController(
     private val userService: UserService,
-    private val collectionService: CollectionService,
-    private val modService: ModService,
+    private val collectionService: CollectionQueries,
+    private val modService: ModQueries,
 ) {
   private val logger: KLogger = KotlinLogging.logger {}
 

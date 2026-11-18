@@ -10,8 +10,8 @@ import git.walhay.modweave.domain.common.paging.SortOrder
 import git.walhay.modweave.domain.game.GameService
 import git.walhay.modweave.domain.security.AccessSecurity
 import git.walhay.modweave.domain.storage.ISimpleStorageService
+import git.walhay.modweave.domain.user.UserDirectory
 import git.walhay.modweave.domain.user.UserId
-import git.walhay.modweave.domain.user.UserService
 import git.walhay.modweave.domain.version.VersionService
 import git.walhay.modweave.domain.version.VersionStatus
 import java.util.UUID
@@ -26,14 +26,14 @@ import org.springframework.transaction.annotation.Transactional
 class ModService(
     private val modRepository: ModRepository,
     private val accessSecurity: AccessSecurity,
-    private val userService: UserService,
+    private val userService: UserDirectory,
     private val categoryRepository: CategoryRepository,
     private val gamerService: GameService,
     private val versionService: VersionService,
     private val simpleStorageService: ISimpleStorageService,
     private val pageSizePolicy: PageSizePolicy,
-) {
-  fun findModById(modId: ModId): Mod =
+) : ModQueries {
+  override fun findModById(modId: ModId): Mod =
       modRepository.findById(modId, VersionStatus.APPROVED)
           ?: if (accessSecurity.canManageMod(modId.value)) {
             modRepository.findById(modId)
@@ -56,7 +56,7 @@ class ModService(
     return modRepository.findAll(name, pageRequest, visibleStatus)
   }
 
-  fun findModsOfUser(
+  override fun findModsOfUser(
       id: UserId,
       page: Int,
       size: Int,
@@ -67,7 +67,7 @@ class ModService(
           PageRequest(page, pageSizePolicy.normalize(size), sort),
           if (accessSecurity.isSelfOrAdmin(id.value)) null else VersionStatus.APPROVED)
 
-  fun findModsInCollection(
+  override fun findModsInCollection(
       id: CollectionId,
       page: Int,
       size: Int,
@@ -75,6 +75,9 @@ class ModService(
   ): Page<Mod> =
       modRepository.findModsInCollection(
           id, PageRequest(page, pageSizePolicy.normalize(size), sort), VersionStatus.APPROVED)
+
+  override fun findPublishedMods(ids: List<ModId>): List<Mod> =
+      ids.mapNotNull { modRepository.findById(it, VersionStatus.APPROVED) }
 
   @CacheEvict(value = ["mods", "games", "users"], allEntries = true)
   @PreAuthorize("@accessSecurity.isSelf(#p0)")
