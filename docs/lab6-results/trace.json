@@ -6,7 +6,7 @@
           {
             "key": "container.id",
             "value": {
-              "stringValue": "e791731f20f4a80256012e4d2614e09c6ada9e027172142199b9b658b1cd5699"
+              "stringValue": "e23d794c165a3bfc72b071ca4d2877e5d4b3208113352ab30a4c845a0e2a7953"
             }
           },
           {
@@ -18,7 +18,7 @@
           {
             "key": "host.name",
             "value": {
-              "stringValue": "e791731f20f4"
+              "stringValue": "e23d794c165a"
             }
           },
           {
@@ -75,7 +75,7 @@
           {
             "key": "process.runtime.description",
             "value": {
-              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.0.3+1-LTS"
+              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS"
             }
           },
           {
@@ -87,1390 +87,7 @@
           {
             "key": "process.runtime.version",
             "value": {
-              "stringValue": "25.0.5.0.3+1-LTS"
-            }
-          },
-          {
-            "key": "service.instance.id",
-            "value": {
-              "stringValue": "identity-2"
-            }
-          },
-          {
-            "key": "telemetry.distro.name",
-            "value": {
-              "stringValue": "opentelemetry-java-instrumentation"
-            }
-          },
-          {
-            "key": "telemetry.distro.version",
-            "value": {
-              "stringValue": "2.33.1"
-            }
-          },
-          {
-            "key": "telemetry.sdk.language",
-            "value": {
-              "stringValue": "java"
-            }
-          },
-          {
-            "key": "telemetry.sdk.name",
-            "value": {
-              "stringValue": "opentelemetry"
-            }
-          },
-          {
-            "key": "telemetry.sdk.version",
-            "value": {
-              "stringValue": "1.67.0"
-            }
-          },
-          {
-            "key": "service.name",
-            "value": {
-              "stringValue": "identity"
-            }
-          }
-        ]
-      },
-      "scopeSpans": [
-        {
-          "scope": {
-            "name": "io.opentelemetry.jdbc",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "IU8OILt31ig=",
-              "parentSpanId": "k/xSpnV0+FM=",
-              "name": "SELECT modweave.users",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647364931172",
-              "endTimeUnixNano": "1795040647365463506",
-              "attributes": [
-                {
-                  "key": "db.user",
-                  "value": {
-                    "stringValue": "mw_identity_reader"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "postgres"
-                  }
-                },
-                {
-                  "key": "server.port",
-                  "value": {
-                    "intValue": "5432"
-                  }
-                },
-                {
-                  "key": "db.connection_string",
-                  "value": {
-                    "stringValue": "postgresql://postgres:5432"
-                  }
-                },
-                {
-                  "key": "db.system",
-                  "value": {
-                    "stringValue": "postgresql"
-                  }
-                },
-                {
-                  "key": "db.statement",
-                  "value": {
-                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
-                  }
-                },
-                {
-                  "key": "db.sql.table",
-                  "value": {
-                    "stringValue": "modweave.users"
-                  }
-                },
-                {
-                  "key": "db.operation",
-                  "value": {
-                    "stringValue": "SELECT"
-                  }
-                },
-                {
-                  "key": "db.name",
-                  "value": {
-                    "stringValue": "production"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "46"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8081-exec-9"
-                  }
-                }
-              ],
-              "status": {}
-            },
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "1Dsc6hnF8zs=",
-              "parentSpanId": "k/xSpnV0+FM=",
-              "name": "SELECT modweave.users",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647368356172",
-              "endTimeUnixNano": "1795040647368684797",
-              "attributes": [
-                {
-                  "key": "db.user",
-                  "value": {
-                    "stringValue": "mw_identity_reader"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "postgres"
-                  }
-                },
-                {
-                  "key": "server.port",
-                  "value": {
-                    "intValue": "5432"
-                  }
-                },
-                {
-                  "key": "db.connection_string",
-                  "value": {
-                    "stringValue": "postgresql://postgres:5432"
-                  }
-                },
-                {
-                  "key": "db.system",
-                  "value": {
-                    "stringValue": "postgresql"
-                  }
-                },
-                {
-                  "key": "db.statement",
-                  "value": {
-                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
-                  }
-                },
-                {
-                  "key": "db.sql.table",
-                  "value": {
-                    "stringValue": "modweave.users"
-                  }
-                },
-                {
-                  "key": "db.operation",
-                  "value": {
-                    "stringValue": "SELECT"
-                  }
-                },
-                {
-                  "key": "db.name",
-                  "value": {
-                    "stringValue": "production"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "46"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8081-exec-9"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        },
-        {
-          "scope": {
-            "name": "io.opentelemetry.tomcat-10.0",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "k/xSpnV0+FM=",
-              "parentSpanId": "pJd4OBYReCg=",
-              "name": "GET /internal/v2/identity/users/{username}",
-              "kind": "SPAN_KIND_SERVER",
-              "startTimeUnixNano": "1795040647361929506",
-              "endTimeUnixNano": "1795040647372455256",
-              "attributes": [
-                {
-                  "key": "url.path",
-                  "value": {
-                    "stringValue": "/internal/v2/identity/users/lab6_20fe4e4791ce"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "web"
-                  }
-                },
-                {
-                  "key": "client.address",
-                  "value": {
-                    "stringValue": "172.19.0.26"
-                  }
-                },
-                {
-                  "key": "user_agent.original",
-                  "value": {
-                    "stringValue": "Java-http-client/25.0.5.0.3"
-                  }
-                },
-                {
-                  "key": "http.request.method",
-                  "value": {
-                    "stringValue": "GET"
-                  }
-                },
-                {
-                  "key": "url.scheme",
-                  "value": {
-                    "stringValue": "http"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "46"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8081-exec-9"
-                  }
-                },
-                {
-                  "key": "modweave.request_id",
-                  "value": {
-                    "stringValue": "356dd6267e9de6298e1e9edad6f2ec7c"
-                  }
-                },
-                {
-                  "key": "network.peer.port",
-                  "value": {
-                    "intValue": "46414"
-                  }
-                },
-                {
-                  "key": "network.peer.address",
-                  "value": {
-                    "stringValue": "172.19.0.26"
-                  }
-                },
-                {
-                  "key": "network.protocol.version",
-                  "value": {
-                    "stringValue": "1.1"
-                  }
-                },
-                {
-                  "key": "http.route",
-                  "value": {
-                    "stringValue": "/internal/v2/identity/users/{username}"
-                  }
-                },
-                {
-                  "key": "http.response.status_code",
-                  "value": {
-                    "intValue": "200"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        },
-        {
-          "scope": {
-            "name": "io.opentelemetry.hibernate-6.0",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "HZ0xGKlxTuo=",
-              "parentSpanId": "k/xSpnV0+FM=",
-              "name": "Transaction.commit",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647365789214",
-              "endTimeUnixNano": "1795040647366135006",
-              "attributes": [
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "46"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8081-exec-9"
-                  }
-                }
-              ],
-              "status": {}
-            },
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "J2xT+1KESog=",
-              "parentSpanId": "k/xSpnV0+FM=",
-              "name": "Transaction.commit",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647369775589",
-              "endTimeUnixNano": "1795040647370175797",
-              "attributes": [
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "46"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8081-exec-9"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "resource": {
-        "attributes": [
-          {
-            "key": "container.id",
-            "value": {
-              "stringValue": "bfe1128fff3b9ed5dbcf0f378f083499019f582d582b8e7ef3fffbf3e9000bcd"
-            }
-          },
-          {
-            "key": "host.arch",
-            "value": {
-              "stringValue": "aarch64"
-            }
-          },
-          {
-            "key": "host.name",
-            "value": {
-              "stringValue": "bfe1128fff3b"
-            }
-          },
-          {
-            "key": "os.description",
-            "value": {
-              "stringValue": "Linux 6.10.14-linuxkit"
-            }
-          },
-          {
-            "key": "os.type",
-            "value": {
-              "stringValue": "linux"
-            }
-          },
-          {
-            "key": "os.version",
-            "value": {
-              "stringValue": "6.10.14-linuxkit"
-            }
-          },
-          {
-            "key": "process.command_args",
-            "value": {
-              "arrayValue": {
-                "values": [
-                  {
-                    "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
-                  },
-                  {
-                    "stringValue": "-javaagent:/opt/otel-agent.jar"
-                  },
-                  {
-                    "stringValue": "-jar"
-                  },
-                  {
-                    "stringValue": "/app/service.jar"
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "key": "process.executable.path",
-            "value": {
-              "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
-            }
-          },
-          {
-            "key": "process.pid",
-            "value": {
-              "intValue": "1"
-            }
-          },
-          {
-            "key": "process.runtime.description",
-            "value": {
-              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.0.3+1-LTS"
-            }
-          },
-          {
-            "key": "process.runtime.name",
-            "value": {
-              "stringValue": "OpenJDK Runtime Environment"
-            }
-          },
-          {
-            "key": "process.runtime.version",
-            "value": {
-              "stringValue": "25.0.5.0.3+1-LTS"
-            }
-          },
-          {
-            "key": "service.instance.id",
-            "value": {
-              "stringValue": "identity-3"
-            }
-          },
-          {
-            "key": "telemetry.distro.name",
-            "value": {
-              "stringValue": "opentelemetry-java-instrumentation"
-            }
-          },
-          {
-            "key": "telemetry.distro.version",
-            "value": {
-              "stringValue": "2.33.1"
-            }
-          },
-          {
-            "key": "telemetry.sdk.language",
-            "value": {
-              "stringValue": "java"
-            }
-          },
-          {
-            "key": "telemetry.sdk.name",
-            "value": {
-              "stringValue": "opentelemetry"
-            }
-          },
-          {
-            "key": "telemetry.sdk.version",
-            "value": {
-              "stringValue": "1.67.0"
-            }
-          },
-          {
-            "key": "service.name",
-            "value": {
-              "stringValue": "identity"
-            }
-          }
-        ]
-      },
-      "scopeSpans": [
-        {
-          "scope": {
-            "name": "io.opentelemetry.jdbc",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "U3/TxUKCwPQ=",
-              "parentSpanId": "MtelT/ko38I=",
-              "name": "SELECT modweave.users",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647337597006",
-              "endTimeUnixNano": "1795040647338813881",
-              "attributes": [
-                {
-                  "key": "db.user",
-                  "value": {
-                    "stringValue": "mw_identity_reader"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "postgres"
-                  }
-                },
-                {
-                  "key": "server.port",
-                  "value": {
-                    "intValue": "5432"
-                  }
-                },
-                {
-                  "key": "db.connection_string",
-                  "value": {
-                    "stringValue": "postgresql://postgres:5432"
-                  }
-                },
-                {
-                  "key": "db.system",
-                  "value": {
-                    "stringValue": "postgresql"
-                  }
-                },
-                {
-                  "key": "db.statement",
-                  "value": {
-                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
-                  }
-                },
-                {
-                  "key": "db.sql.table",
-                  "value": {
-                    "stringValue": "modweave.users"
-                  }
-                },
-                {
-                  "key": "db.operation",
-                  "value": {
-                    "stringValue": "SELECT"
-                  }
-                },
-                {
-                  "key": "db.name",
-                  "value": {
-                    "stringValue": "production"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "37"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8082-exec-1"
-                  }
-                }
-              ],
-              "status": {}
-            },
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "ChmrrV/eIOI=",
-              "parentSpanId": "MtelT/ko38I=",
-              "name": "SELECT modweave.users",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647342024214",
-              "endTimeUnixNano": "1795040647342540131",
-              "attributes": [
-                {
-                  "key": "db.user",
-                  "value": {
-                    "stringValue": "mw_identity_reader"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "postgres"
-                  }
-                },
-                {
-                  "key": "server.port",
-                  "value": {
-                    "intValue": "5432"
-                  }
-                },
-                {
-                  "key": "db.connection_string",
-                  "value": {
-                    "stringValue": "postgresql://postgres:5432"
-                  }
-                },
-                {
-                  "key": "db.system",
-                  "value": {
-                    "stringValue": "postgresql"
-                  }
-                },
-                {
-                  "key": "db.statement",
-                  "value": {
-                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
-                  }
-                },
-                {
-                  "key": "db.sql.table",
-                  "value": {
-                    "stringValue": "modweave.users"
-                  }
-                },
-                {
-                  "key": "db.operation",
-                  "value": {
-                    "stringValue": "SELECT"
-                  }
-                },
-                {
-                  "key": "db.name",
-                  "value": {
-                    "stringValue": "production"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "37"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8082-exec-1"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        },
-        {
-          "scope": {
-            "name": "io.opentelemetry.tomcat-10.0",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "MtelT/ko38I=",
-              "parentSpanId": "RynJiWsSy7g=",
-              "name": "GET /internal/v2/identity/users/{username}",
-              "kind": "SPAN_KIND_SERVER",
-              "startTimeUnixNano": "1795040647333912881",
-              "endTimeUnixNano": "1795040647346319839",
-              "attributes": [
-                {
-                  "key": "url.path",
-                  "value": {
-                    "stringValue": "/internal/v2/identity/users/lab6_20fe4e4791ce"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "web"
-                  }
-                },
-                {
-                  "key": "client.address",
-                  "value": {
-                    "stringValue": "172.19.0.26"
-                  }
-                },
-                {
-                  "key": "user_agent.original",
-                  "value": {
-                    "stringValue": "Java-http-client/25.0.5.0.3"
-                  }
-                },
-                {
-                  "key": "http.request.method",
-                  "value": {
-                    "stringValue": "GET"
-                  }
-                },
-                {
-                  "key": "url.scheme",
-                  "value": {
-                    "stringValue": "http"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "37"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8082-exec-1"
-                  }
-                },
-                {
-                  "key": "modweave.request_id",
-                  "value": {
-                    "stringValue": "356dd6267e9de6298e1e9edad6f2ec7c"
-                  }
-                },
-                {
-                  "key": "network.peer.port",
-                  "value": {
-                    "intValue": "33232"
-                  }
-                },
-                {
-                  "key": "network.peer.address",
-                  "value": {
-                    "stringValue": "172.19.0.26"
-                  }
-                },
-                {
-                  "key": "network.protocol.version",
-                  "value": {
-                    "stringValue": "1.1"
-                  }
-                },
-                {
-                  "key": "http.route",
-                  "value": {
-                    "stringValue": "/internal/v2/identity/users/{username}"
-                  }
-                },
-                {
-                  "key": "http.response.status_code",
-                  "value": {
-                    "intValue": "200"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        },
-        {
-          "scope": {
-            "name": "io.opentelemetry.hibernate-6.0",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "QsatqumFSqI=",
-              "parentSpanId": "MtelT/ko38I=",
-              "name": "Transaction.commit",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647339167089",
-              "endTimeUnixNano": "1795040647339581339",
-              "attributes": [
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "37"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8082-exec-1"
-                  }
-                }
-              ],
-              "status": {}
-            },
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "dqbm69wVYRo=",
-              "parentSpanId": "MtelT/ko38I=",
-              "name": "Transaction.commit",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647343748423",
-              "endTimeUnixNano": "1795040647344084339",
-              "attributes": [
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "37"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8082-exec-1"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "resource": {
-        "attributes": [
-          {
-            "key": "container.id",
-            "value": {
-              "stringValue": "ac0357218b0406dc38696422c9eb908dc6537ba3cbcdd900d4dfa590cf6c4706"
-            }
-          },
-          {
-            "key": "host.arch",
-            "value": {
-              "stringValue": "aarch64"
-            }
-          },
-          {
-            "key": "host.name",
-            "value": {
-              "stringValue": "ac0357218b04"
-            }
-          },
-          {
-            "key": "os.description",
-            "value": {
-              "stringValue": "Linux 6.10.14-linuxkit"
-            }
-          },
-          {
-            "key": "os.type",
-            "value": {
-              "stringValue": "linux"
-            }
-          },
-          {
-            "key": "os.version",
-            "value": {
-              "stringValue": "6.10.14-linuxkit"
-            }
-          },
-          {
-            "key": "process.command_args",
-            "value": {
-              "arrayValue": {
-                "values": [
-                  {
-                    "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
-                  },
-                  {
-                    "stringValue": "-javaagent:/opt/otel-agent.jar"
-                  },
-                  {
-                    "stringValue": "-jar"
-                  },
-                  {
-                    "stringValue": "/app/service.jar"
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "key": "process.executable.path",
-            "value": {
-              "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
-            }
-          },
-          {
-            "key": "process.pid",
-            "value": {
-              "intValue": "1"
-            }
-          },
-          {
-            "key": "process.runtime.description",
-            "value": {
-              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.0.3+1-LTS"
-            }
-          },
-          {
-            "key": "process.runtime.name",
-            "value": {
-              "stringValue": "OpenJDK Runtime Environment"
-            }
-          },
-          {
-            "key": "process.runtime.version",
-            "value": {
-              "stringValue": "25.0.5.0.3+1-LTS"
-            }
-          },
-          {
-            "key": "service.instance.id",
-            "value": {
-              "stringValue": "identity-1"
-            }
-          },
-          {
-            "key": "telemetry.distro.name",
-            "value": {
-              "stringValue": "opentelemetry-java-instrumentation"
-            }
-          },
-          {
-            "key": "telemetry.distro.version",
-            "value": {
-              "stringValue": "2.33.1"
-            }
-          },
-          {
-            "key": "telemetry.sdk.language",
-            "value": {
-              "stringValue": "java"
-            }
-          },
-          {
-            "key": "telemetry.sdk.name",
-            "value": {
-              "stringValue": "opentelemetry"
-            }
-          },
-          {
-            "key": "telemetry.sdk.version",
-            "value": {
-              "stringValue": "1.67.0"
-            }
-          },
-          {
-            "key": "service.name",
-            "value": {
-              "stringValue": "identity"
-            }
-          }
-        ]
-      },
-      "scopeSpans": [
-        {
-          "scope": {
-            "name": "io.opentelemetry.jdbc",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "Qx55jDnNT0g=",
-              "parentSpanId": "JxIK389vkvw=",
-              "name": "SELECT modweave.users",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647313662173",
-              "endTimeUnixNano": "1795040647314120339",
-              "attributes": [
-                {
-                  "key": "db.user",
-                  "value": {
-                    "stringValue": "mw_identity_writer"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "postgres"
-                  }
-                },
-                {
-                  "key": "server.port",
-                  "value": {
-                    "intValue": "5432"
-                  }
-                },
-                {
-                  "key": "db.connection_string",
-                  "value": {
-                    "stringValue": "postgresql://postgres:5432"
-                  }
-                },
-                {
-                  "key": "db.system",
-                  "value": {
-                    "stringValue": "postgresql"
-                  }
-                },
-                {
-                  "key": "db.statement",
-                  "value": {
-                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
-                  }
-                },
-                {
-                  "key": "db.sql.table",
-                  "value": {
-                    "stringValue": "modweave.users"
-                  }
-                },
-                {
-                  "key": "db.operation",
-                  "value": {
-                    "stringValue": "SELECT"
-                  }
-                },
-                {
-                  "key": "db.name",
-                  "value": {
-                    "stringValue": "production"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "45"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-8"
-                  }
-                }
-              ],
-              "status": {}
-            },
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "DkpO1gvgPTY=",
-              "parentSpanId": "JxIK389vkvw=",
-              "name": "SELECT modweave.users",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647315924923",
-              "endTimeUnixNano": "1795040647316136881",
-              "attributes": [
-                {
-                  "key": "db.user",
-                  "value": {
-                    "stringValue": "mw_identity_writer"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "postgres"
-                  }
-                },
-                {
-                  "key": "server.port",
-                  "value": {
-                    "intValue": "5432"
-                  }
-                },
-                {
-                  "key": "db.connection_string",
-                  "value": {
-                    "stringValue": "postgresql://postgres:5432"
-                  }
-                },
-                {
-                  "key": "db.system",
-                  "value": {
-                    "stringValue": "postgresql"
-                  }
-                },
-                {
-                  "key": "db.statement",
-                  "value": {
-                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
-                  }
-                },
-                {
-                  "key": "db.sql.table",
-                  "value": {
-                    "stringValue": "modweave.users"
-                  }
-                },
-                {
-                  "key": "db.operation",
-                  "value": {
-                    "stringValue": "SELECT"
-                  }
-                },
-                {
-                  "key": "db.name",
-                  "value": {
-                    "stringValue": "production"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "45"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-8"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        },
-        {
-          "scope": {
-            "name": "io.opentelemetry.hibernate-6.0",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "g73+usdq9+Q=",
-              "parentSpanId": "JxIK389vkvw=",
-              "name": "Transaction.commit",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647314306173",
-              "endTimeUnixNano": "1795040647314569673",
-              "attributes": [
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "45"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-8"
-                  }
-                }
-              ],
-              "status": {}
-            },
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "aVb1OEtLUGo=",
-              "parentSpanId": "JxIK389vkvw=",
-              "name": "Transaction.commit",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647316244298",
-              "endTimeUnixNano": "1795040647316388923",
-              "attributes": [
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "45"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-8"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        },
-        {
-          "scope": {
-            "name": "io.opentelemetry.tomcat-10.0",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "JxIK389vkvw=",
-              "parentSpanId": "ybH2DG9uqAI=",
-              "name": "GET /internal/v2/identity/users/{username}",
-              "kind": "SPAN_KIND_SERVER",
-              "startTimeUnixNano": "1795040647311602423",
-              "endTimeUnixNano": "1795040647317745214",
-              "attributes": [
-                {
-                  "key": "url.path",
-                  "value": {
-                    "stringValue": "/internal/v2/identity/users/lab6_20fe4e4791ce"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "web"
-                  }
-                },
-                {
-                  "key": "client.address",
-                  "value": {
-                    "stringValue": "172.19.0.26"
-                  }
-                },
-                {
-                  "key": "user_agent.original",
-                  "value": {
-                    "stringValue": "Java-http-client/25.0.5.0.3"
-                  }
-                },
-                {
-                  "key": "http.request.method",
-                  "value": {
-                    "stringValue": "GET"
-                  }
-                },
-                {
-                  "key": "url.scheme",
-                  "value": {
-                    "stringValue": "http"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "45"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-8"
-                  }
-                },
-                {
-                  "key": "modweave.request_id",
-                  "value": {
-                    "stringValue": "356dd6267e9de6298e1e9edad6f2ec7c"
-                  }
-                },
-                {
-                  "key": "network.peer.port",
-                  "value": {
-                    "intValue": "51960"
-                  }
-                },
-                {
-                  "key": "network.peer.address",
-                  "value": {
-                    "stringValue": "172.19.0.26"
-                  }
-                },
-                {
-                  "key": "network.protocol.version",
-                  "value": {
-                    "stringValue": "1.1"
-                  }
-                },
-                {
-                  "key": "http.route",
-                  "value": {
-                    "stringValue": "/internal/v2/identity/users/{username}"
-                  }
-                },
-                {
-                  "key": "http.response.status_code",
-                  "value": {
-                    "intValue": "200"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "resource": {
-        "attributes": [
-          {
-            "key": "container.id",
-            "value": {
-              "stringValue": "03df6a6b16a99676e112566d2e267995c493d6a89430197f0877dd5bd3162310"
-            }
-          },
-          {
-            "key": "host.arch",
-            "value": {
-              "stringValue": "aarch64"
-            }
-          },
-          {
-            "key": "host.name",
-            "value": {
-              "stringValue": "03df6a6b16a9"
-            }
-          },
-          {
-            "key": "os.description",
-            "value": {
-              "stringValue": "Linux 6.10.14-linuxkit"
-            }
-          },
-          {
-            "key": "os.type",
-            "value": {
-              "stringValue": "linux"
-            }
-          },
-          {
-            "key": "os.version",
-            "value": {
-              "stringValue": "6.10.14-linuxkit"
-            }
-          },
-          {
-            "key": "process.command_args",
-            "value": {
-              "arrayValue": {
-                "values": [
-                  {
-                    "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
-                  },
-                  {
-                    "stringValue": "-javaagent:/opt/otel-agent.jar"
-                  },
-                  {
-                    "stringValue": "-jar"
-                  },
-                  {
-                    "stringValue": "/app/service.jar"
-                  }
-                ]
-              }
-            }
-          },
-          {
-            "key": "process.executable.path",
-            "value": {
-              "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
-            }
-          },
-          {
-            "key": "process.pid",
-            "value": {
-              "intValue": "1"
-            }
-          },
-          {
-            "key": "process.runtime.description",
-            "value": {
-              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.0.3+1-LTS"
-            }
-          },
-          {
-            "key": "process.runtime.name",
-            "value": {
-              "stringValue": "OpenJDK Runtime Environment"
-            }
-          },
-          {
-            "key": "process.runtime.version",
-            "value": {
-              "stringValue": "25.0.5.0.3+1-LTS"
+              "stringValue": "25.0.5.1+2-LTS"
             }
           },
           {
@@ -1520,121 +137,18 @@
       "scopeSpans": [
         {
           "scope": {
-            "name": "io.opentelemetry.tomcat-10.0",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "HAVwfhntlGI=",
-              "name": "POST /api/{version}/comments",
-              "kind": "SPAN_KIND_SERVER",
-              "startTimeUnixNano": "1795040647305358006",
-              "endTimeUnixNano": "1795040647391245631",
-              "attributes": [
-                {
-                  "key": "url.path",
-                  "value": {
-                    "stringValue": "/api/v2/comments"
-                  }
-                },
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "localhost"
-                  }
-                },
-                {
-                  "key": "client.address",
-                  "value": {
-                    "stringValue": "172.19.0.1"
-                  }
-                },
-                {
-                  "key": "user_agent.original",
-                  "value": {
-                    "stringValue": "Python-urllib/3.14"
-                  }
-                },
-                {
-                  "key": "http.request.method",
-                  "value": {
-                    "stringValue": "POST"
-                  }
-                },
-                {
-                  "key": "url.scheme",
-                  "value": {
-                    "stringValue": "http"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "38"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-2"
-                  }
-                },
-                {
-                  "key": "modweave.request_id",
-                  "value": {
-                    "stringValue": "356dd6267e9de6298e1e9edad6f2ec7c"
-                  }
-                },
-                {
-                  "key": "network.peer.port",
-                  "value": {
-                    "intValue": "33462"
-                  }
-                },
-                {
-                  "key": "network.peer.address",
-                  "value": {
-                    "stringValue": "172.19.0.26"
-                  }
-                },
-                {
-                  "key": "network.protocol.version",
-                  "value": {
-                    "stringValue": "1.1"
-                  }
-                },
-                {
-                  "key": "http.route",
-                  "value": {
-                    "stringValue": "/api/{version}/comments"
-                  }
-                },
-                {
-                  "key": "http.response.status_code",
-                  "value": {
-                    "intValue": "201"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        },
-        {
-          "scope": {
             "name": "io.opentelemetry.jdbc",
             "version": "2.33.1-alpha"
           },
           "spans": [
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "nAEX6cg4jVQ=",
-              "parentSpanId": "HAVwfhntlGI=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "2Jov4XJ0oUk=",
+              "parentSpanId": "Vo87WiJMuQs=",
               "name": "production",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647323068673",
-              "endTimeUnixNano": "1795040647323457173",
+              "startTimeUnixNano": "1795950255978663010",
+              "endTimeUnixNano": "1795950255978983052",
               "attributes": [
                 {
                   "key": "db.user",
@@ -1681,26 +195,26 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
+                    "stringValue": "http-nio-8080-exec-10"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "evOhndbIlGI=",
-              "parentSpanId": "HAVwfhntlGI=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "vDWOVIP1IGU=",
+              "parentSpanId": "Vo87WiJMuQs=",
               "name": "INSERT modweave.idempotency_requests",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647323725131",
-              "endTimeUnixNano": "1795040647324639298",
+              "startTimeUnixNano": "1795950255980624718",
+              "endTimeUnixNano": "1795950255984102385",
               "attributes": [
                 {
                   "key": "db.user",
@@ -1759,26 +273,26 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
+                    "stringValue": "http-nio-8080-exec-10"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "tTy4bRzdEa4=",
-              "parentSpanId": "cxF+wxhfR0c=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "CtaQ30Ccmto=",
+              "parentSpanId": "m5rGWC7J58E=",
               "name": "SELECT modweave.comments",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647376380465",
-              "endTimeUnixNano": "1795040647376944590",
+              "startTimeUnixNano": "1795950256041295010",
+              "endTimeUnixNano": "1795950256041793010",
               "attributes": [
                 {
                   "key": "db.user",
@@ -1837,26 +351,26 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
+                    "stringValue": "http-nio-8080-exec-10"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "zeiBC2jidvQ=",
-              "parentSpanId": "HAVwfhntlGI=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "p/6x6BuTPUU=",
+              "parentSpanId": "Vo87WiJMuQs=",
               "name": "UPDATE modweave.idempotency_requests",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647382891090",
-              "endTimeUnixNano": "1795040647383757090",
+              "startTimeUnixNano": "1795950256104969802",
+              "endTimeUnixNano": "1795950256106430093",
               "attributes": [
                 {
                   "key": "db.user",
@@ -1915,26 +429,26 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
+                    "stringValue": "http-nio-8080-exec-10"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "tdK0Dvpzqeg=",
-              "parentSpanId": "fxFYiSVSVhI=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "sH8caTxR/Lo=",
+              "parentSpanId": "RPIacwBX3oA=",
               "name": "INSERT modweave.comments",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647385507006",
-              "endTimeUnixNano": "1795040647386620840",
+              "startTimeUnixNano": "1795950256107549593",
+              "endTimeUnixNano": "1795950256108084677",
               "attributes": [
                 {
                   "key": "db.user",
@@ -1993,13 +507,13 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
+                    "stringValue": "http-nio-8080-exec-10"
                   }
                 }
               ],
@@ -2009,53 +523,185 @@
         },
         {
           "scope": {
-            "name": "io.opentelemetry.hibernate-6.0",
+            "name": "io.opentelemetry.java-http-client",
             "version": "2.33.1-alpha"
           },
           "spans": [
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "cxF+wxhfR0c=",
-              "parentSpanId": "Hu4uqsNPpfQ=",
-              "name": "Session.merge git.walhay.modweave.persistence.comment.CommentEntity",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647375034298",
-              "endTimeUnixNano": "1795040647377946923",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "krxZ3oWJdAw=",
+              "parentSpanId": "Vo87WiJMuQs=",
+              "name": "GET",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950255956901677",
+              "endTimeUnixNano": "1795950255970055052",
               "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "web"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "8085"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.full",
+                  "value": {
+                    "stringValue": "http://web:8085/internal/v2/identity/users/lab6_91e30907ebbc"
+                  }
+                },
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
+                    "stringValue": "http-nio-8080-exec-10"
+                  }
+                },
+                {
+                  "key": "network.protocol.version",
+                  "value": {
+                    "stringValue": "1.1"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "fxFYiSVSVhI=",
-              "parentSpanId": "HAVwfhntlGI=",
-              "name": "Transaction.commit",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647383936590",
-              "endTimeUnixNano": "1795040647388117381",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "lrxc33t00Tg=",
+              "parentSpanId": "Vo87WiJMuQs=",
+              "name": "GET",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950255988266135",
+              "endTimeUnixNano": "1795950256028719927",
               "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "web"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "8085"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.full",
+                  "value": {
+                    "stringValue": "http://web:8085/internal/v2/catalog/mods/lab691e30907ebbc"
+                  }
+                },
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
+                    "stringValue": "http-nio-8080-exec-10"
+                  }
+                },
+                {
+                  "key": "network.protocol.version",
+                  "value": {
+                    "stringValue": "1.1"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "OIhdzb0r4/o=",
+              "parentSpanId": "Vo87WiJMuQs=",
+              "name": "GET",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950256030117427",
+              "endTimeUnixNano": "1795950256039262593",
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "web"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "8085"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.full",
+                  "value": {
+                    "stringValue": "http://web:8085/internal/v2/identity/users/lab6_91e30907ebbc"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "47"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8080-exec-10"
+                  }
+                },
+                {
+                  "key": "network.protocol.version",
+                  "value": {
+                    "stringValue": "1.1"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
                   }
                 }
               ],
@@ -2070,13 +716,13 @@
           },
           "spans": [
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "Hu4uqsNPpfQ=",
-              "parentSpanId": "HAVwfhntlGI=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "9KR4ez3oYrU=",
+              "parentSpanId": "Vo87WiJMuQs=",
               "name": "SpringDataCommentRepository.save",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647374430256",
-              "endTimeUnixNano": "1795040647378345590",
+              "startTimeUnixNano": "1795950256040207468",
+              "endTimeUnixNano": "1795950256042631010",
               "attributes": [
                 {
                   "key": "code.namespace",
@@ -2093,13 +739,13 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
+                    "stringValue": "http-nio-8080-exec-10"
                   }
                 }
               ],
@@ -2109,53 +755,82 @@
         },
         {
           "scope": {
-            "name": "io.opentelemetry.java-http-client",
+            "name": "io.opentelemetry.tomcat-10.0",
             "version": "2.33.1-alpha"
           },
           "spans": [
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "ybH2DG9uqAI=",
-              "parentSpanId": "HAVwfhntlGI=",
-              "name": "GET",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647309354673",
-              "endTimeUnixNano": "1795040647319422715",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "Vo87WiJMuQs=",
+              "name": "POST /api/{version}/comments",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1795950255952565760",
+              "endTimeUnixNano": "1795950256111878385",
               "attributes": [
                 {
-                  "key": "server.address",
+                  "key": "url.path",
                   "value": {
-                    "stringValue": "web"
+                    "stringValue": "/api/v2/comments"
                   }
                 },
                 {
-                  "key": "server.port",
+                  "key": "server.address",
                   "value": {
-                    "intValue": "8085"
+                    "stringValue": "localhost"
+                  }
+                },
+                {
+                  "key": "client.address",
+                  "value": {
+                    "stringValue": "172.18.0.1"
+                  }
+                },
+                {
+                  "key": "user_agent.original",
+                  "value": {
+                    "stringValue": "Python-urllib/3.14"
                   }
                 },
                 {
                   "key": "http.request.method",
                   "value": {
-                    "stringValue": "GET"
+                    "stringValue": "POST"
                   }
                 },
                 {
-                  "key": "url.full",
+                  "key": "url.scheme",
                   "value": {
-                    "stringValue": "http://web:8085/internal/v2/identity/users/lab6_20fe4e4791ce"
+                    "stringValue": "http"
                   }
                 },
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
+                    "stringValue": "http-nio-8080-exec-10"
+                  }
+                },
+                {
+                  "key": "modweave.request_id",
+                  "value": {
+                    "stringValue": "3c720704ffe6ae95c52b355e90947ad0"
+                  }
+                },
+                {
+                  "key": "network.peer.port",
+                  "value": {
+                    "intValue": "33594"
+                  }
+                },
+                {
+                  "key": "network.peer.address",
+                  "value": {
+                    "stringValue": "172.18.0.26"
                   }
                 },
                 {
@@ -2165,129 +840,71 @@
                   }
                 },
                 {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/api/{version}/comments"
+                  }
+                },
+                {
                   "key": "http.response.status_code",
                   "value": {
-                    "intValue": "200"
+                    "intValue": "201"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "io.opentelemetry.hibernate-6.0",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "m5rGWC7J58E=",
+              "parentSpanId": "9KR4ez3oYrU=",
+              "name": "Session.merge git.walhay.modweave.persistence.comment.CommentEntity",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950256040617593",
+              "endTimeUnixNano": "1795950256042451468",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "47"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8080-exec-10"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "F2dX+nDgpTM=",
-              "parentSpanId": "HAVwfhntlGI=",
-              "name": "GET",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647329186673",
-              "endTimeUnixNano": "1795040647358756298",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "RPIacwBX3oA=",
+              "parentSpanId": "Vo87WiJMuQs=",
+              "name": "Transaction.commit",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950256106647302",
+              "endTimeUnixNano": "1795950256108795885",
               "attributes": [
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "web"
-                  }
-                },
-                {
-                  "key": "server.port",
-                  "value": {
-                    "intValue": "8085"
-                  }
-                },
-                {
-                  "key": "http.request.method",
-                  "value": {
-                    "stringValue": "GET"
-                  }
-                },
-                {
-                  "key": "url.full",
-                  "value": {
-                    "stringValue": "http://web:8085/internal/v2/catalog/mods/lab620fe4e4791ce"
-                  }
-                },
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "38"
+                    "intValue": "47"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-2"
-                  }
-                },
-                {
-                  "key": "network.protocol.version",
-                  "value": {
-                    "stringValue": "1.1"
-                  }
-                },
-                {
-                  "key": "http.response.status_code",
-                  "value": {
-                    "intValue": "200"
-                  }
-                }
-              ],
-              "status": {}
-            },
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "pJd4OBYReCg=",
-              "parentSpanId": "HAVwfhntlGI=",
-              "name": "GET",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647360495631",
-              "endTimeUnixNano": "1795040647373383381",
-              "attributes": [
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "web"
-                  }
-                },
-                {
-                  "key": "server.port",
-                  "value": {
-                    "intValue": "8085"
-                  }
-                },
-                {
-                  "key": "http.request.method",
-                  "value": {
-                    "stringValue": "GET"
-                  }
-                },
-                {
-                  "key": "url.full",
-                  "value": {
-                    "stringValue": "http://web:8085/internal/v2/identity/users/lab6_20fe4e4791ce"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "38"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-2"
-                  }
-                },
-                {
-                  "key": "network.protocol.version",
-                  "value": {
-                    "stringValue": "1.1"
-                  }
-                },
-                {
-                  "key": "http.response.status_code",
-                  "value": {
-                    "intValue": "200"
+                    "stringValue": "http-nio-8080-exec-10"
                   }
                 }
               ],
@@ -2303,7 +920,7 @@
           {
             "key": "container.id",
             "value": {
-              "stringValue": "34daa69035a1ac576f36700d0ad7897b6e76a66d057bd5fd7278aa0d9bbfd141"
+              "stringValue": "9a55883ad81d0dc83dde6267d661c9b2b66b23d11e7d22fad4b8d10ffcf1aa32"
             }
           },
           {
@@ -2315,7 +932,7 @@
           {
             "key": "host.name",
             "value": {
-              "stringValue": "34daa69035a1"
+              "stringValue": "9a55883ad81d"
             }
           },
           {
@@ -2372,7 +989,7 @@
           {
             "key": "process.runtime.description",
             "value": {
-              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.0.3+1-LTS"
+              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS"
             }
           },
           {
@@ -2384,13 +1001,1396 @@
           {
             "key": "process.runtime.version",
             "value": {
-              "stringValue": "25.0.5.0.3+1-LTS"
+              "stringValue": "25.0.5.1+2-LTS"
             }
           },
           {
             "key": "service.instance.id",
             "value": {
-              "stringValue": "catalog-1"
+              "stringValue": "identity-1"
+            }
+          },
+          {
+            "key": "telemetry.distro.name",
+            "value": {
+              "stringValue": "opentelemetry-java-instrumentation"
+            }
+          },
+          {
+            "key": "telemetry.distro.version",
+            "value": {
+              "stringValue": "2.33.1"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "java"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.67.0"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "identity"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "io.opentelemetry.tomcat-10.0",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "4EGnbkMWg/w=",
+              "parentSpanId": "krxZ3oWJdAw=",
+              "name": "GET /internal/v2/identity/users/{username}",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1795950255959745343",
+              "endTimeUnixNano": "1795950255968434218",
+              "attributes": [
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/internal/v2/identity/users/lab6_91e30907ebbc"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "web"
+                  }
+                },
+                {
+                  "key": "client.address",
+                  "value": {
+                    "stringValue": "172.18.0.26"
+                  }
+                },
+                {
+                  "key": "user_agent.original",
+                  "value": {
+                    "stringValue": "Java-http-client/25.0.5.1"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.scheme",
+                  "value": {
+                    "stringValue": "http"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "39"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8080-exec-2"
+                  }
+                },
+                {
+                  "key": "modweave.request_id",
+                  "value": {
+                    "stringValue": "3c720704ffe6ae95c52b355e90947ad0"
+                  }
+                },
+                {
+                  "key": "network.peer.port",
+                  "value": {
+                    "intValue": "57848"
+                  }
+                },
+                {
+                  "key": "network.peer.address",
+                  "value": {
+                    "stringValue": "172.18.0.26"
+                  }
+                },
+                {
+                  "key": "network.protocol.version",
+                  "value": {
+                    "stringValue": "1.1"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/internal/v2/identity/users/{username}"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "io.opentelemetry.jdbc",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "EINPFJePnfA=",
+              "parentSpanId": "4EGnbkMWg/w=",
+              "name": "SELECT modweave.users",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950255962052427",
+              "endTimeUnixNano": "1795950255962605510",
+              "attributes": [
+                {
+                  "key": "db.user",
+                  "value": {
+                    "stringValue": "mw_identity_writer"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "postgres"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "5432"
+                  }
+                },
+                {
+                  "key": "db.connection_string",
+                  "value": {
+                    "stringValue": "postgresql://postgres:5432"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.statement",
+                  "value": {
+                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
+                  }
+                },
+                {
+                  "key": "db.sql.table",
+                  "value": {
+                    "stringValue": "modweave.users"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                },
+                {
+                  "key": "db.name",
+                  "value": {
+                    "stringValue": "production"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "39"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8080-exec-2"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "IfBVysRr3Cw=",
+              "parentSpanId": "4EGnbkMWg/w=",
+              "name": "SELECT modweave.users",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950255965385343",
+              "endTimeUnixNano": "1795950255965785510",
+              "attributes": [
+                {
+                  "key": "db.user",
+                  "value": {
+                    "stringValue": "mw_identity_writer"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "postgres"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "5432"
+                  }
+                },
+                {
+                  "key": "db.connection_string",
+                  "value": {
+                    "stringValue": "postgresql://postgres:5432"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.statement",
+                  "value": {
+                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
+                  }
+                },
+                {
+                  "key": "db.sql.table",
+                  "value": {
+                    "stringValue": "modweave.users"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                },
+                {
+                  "key": "db.name",
+                  "value": {
+                    "stringValue": "production"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "39"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8080-exec-2"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "io.opentelemetry.hibernate-6.0",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "u0SdOe3nKuU=",
+              "parentSpanId": "4EGnbkMWg/w=",
+              "name": "Transaction.commit",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950255962891802",
+              "endTimeUnixNano": "1795950255963307510",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "39"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8080-exec-2"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "sfnx7moeZQ4=",
+              "parentSpanId": "4EGnbkMWg/w=",
+              "name": "Transaction.commit",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950255966006635",
+              "endTimeUnixNano": "1795950255966385760",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "39"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8080-exec-2"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "container.id",
+            "value": {
+              "stringValue": "5999f38f59500d1d5155861a36833001f6e8bf358385e808d8a701c6d935e2b7"
+            }
+          },
+          {
+            "key": "host.arch",
+            "value": {
+              "stringValue": "aarch64"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "5999f38f5950"
+            }
+          },
+          {
+            "key": "os.description",
+            "value": {
+              "stringValue": "Linux 6.10.14-linuxkit"
+            }
+          },
+          {
+            "key": "os.type",
+            "value": {
+              "stringValue": "linux"
+            }
+          },
+          {
+            "key": "os.version",
+            "value": {
+              "stringValue": "6.10.14-linuxkit"
+            }
+          },
+          {
+            "key": "process.command_args",
+            "value": {
+              "arrayValue": {
+                "values": [
+                  {
+                    "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
+                  },
+                  {
+                    "stringValue": "-javaagent:/opt/otel-agent.jar"
+                  },
+                  {
+                    "stringValue": "-jar"
+                  },
+                  {
+                    "stringValue": "/app/service.jar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "process.executable.path",
+            "value": {
+              "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "process.runtime.description",
+            "value": {
+              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS"
+            }
+          },
+          {
+            "key": "process.runtime.name",
+            "value": {
+              "stringValue": "OpenJDK Runtime Environment"
+            }
+          },
+          {
+            "key": "process.runtime.version",
+            "value": {
+              "stringValue": "25.0.5.1+2-LTS"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "identity-2"
+            }
+          },
+          {
+            "key": "telemetry.distro.name",
+            "value": {
+              "stringValue": "opentelemetry-java-instrumentation"
+            }
+          },
+          {
+            "key": "telemetry.distro.version",
+            "value": {
+              "stringValue": "2.33.1"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "java"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.67.0"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "identity"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "io.opentelemetry.tomcat-10.0",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "9Z+Gf94JyMo=",
+              "parentSpanId": "qreWZ958818=",
+              "name": "GET /internal/v2/identity/users/{username}",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1795950255996533051",
+              "endTimeUnixNano": "1795950256006110051",
+              "attributes": [
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/internal/v2/identity/users/lab6_91e30907ebbc"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "web"
+                  }
+                },
+                {
+                  "key": "client.address",
+                  "value": {
+                    "stringValue": "172.18.0.26"
+                  }
+                },
+                {
+                  "key": "user_agent.original",
+                  "value": {
+                    "stringValue": "Java-http-client/25.0.5.1"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.scheme",
+                  "value": {
+                    "stringValue": "http"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "44"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8081-exec-6"
+                  }
+                },
+                {
+                  "key": "modweave.request_id",
+                  "value": {
+                    "stringValue": "3c720704ffe6ae95c52b355e90947ad0"
+                  }
+                },
+                {
+                  "key": "network.peer.port",
+                  "value": {
+                    "intValue": "36368"
+                  }
+                },
+                {
+                  "key": "network.peer.address",
+                  "value": {
+                    "stringValue": "172.18.0.26"
+                  }
+                },
+                {
+                  "key": "network.protocol.version",
+                  "value": {
+                    "stringValue": "1.1"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/internal/v2/identity/users/{username}"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "io.opentelemetry.jdbc",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "JmosnkkOEyE=",
+              "parentSpanId": "9Z+Gf94JyMo=",
+              "name": "SELECT modweave.users",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950255999016551",
+              "endTimeUnixNano": "1795950255999595510",
+              "attributes": [
+                {
+                  "key": "db.user",
+                  "value": {
+                    "stringValue": "mw_identity_reader"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "postgres"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "5432"
+                  }
+                },
+                {
+                  "key": "db.connection_string",
+                  "value": {
+                    "stringValue": "postgresql://postgres:5432"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.statement",
+                  "value": {
+                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
+                  }
+                },
+                {
+                  "key": "db.sql.table",
+                  "value": {
+                    "stringValue": "modweave.users"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                },
+                {
+                  "key": "db.name",
+                  "value": {
+                    "stringValue": "production"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "44"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8081-exec-6"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "HaP4+XAbg4U=",
+              "parentSpanId": "9Z+Gf94JyMo=",
+              "name": "SELECT modweave.users",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950256002304135",
+              "endTimeUnixNano": "1795950256002643926",
+              "attributes": [
+                {
+                  "key": "db.user",
+                  "value": {
+                    "stringValue": "mw_identity_reader"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "postgres"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "5432"
+                  }
+                },
+                {
+                  "key": "db.connection_string",
+                  "value": {
+                    "stringValue": "postgresql://postgres:5432"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.statement",
+                  "value": {
+                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
+                  }
+                },
+                {
+                  "key": "db.sql.table",
+                  "value": {
+                    "stringValue": "modweave.users"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                },
+                {
+                  "key": "db.name",
+                  "value": {
+                    "stringValue": "production"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "44"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8081-exec-6"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "io.opentelemetry.hibernate-6.0",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "Ke06jo6NrTg=",
+              "parentSpanId": "9Z+Gf94JyMo=",
+              "name": "Transaction.commit",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950255999855135",
+              "endTimeUnixNano": "1795950256000128510",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "44"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8081-exec-6"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "E1X8qm14dvE=",
+              "parentSpanId": "9Z+Gf94JyMo=",
+              "name": "Transaction.commit",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950256003449260",
+              "endTimeUnixNano": "1795950256003846010",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "44"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8081-exec-6"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "container.id",
+            "value": {
+              "stringValue": "55d408a53463e7b020472dd757438ea19e363c7cca32f8f43c89002c1fad6572"
+            }
+          },
+          {
+            "key": "host.arch",
+            "value": {
+              "stringValue": "aarch64"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "55d408a53463"
+            }
+          },
+          {
+            "key": "os.description",
+            "value": {
+              "stringValue": "Linux 6.10.14-linuxkit"
+            }
+          },
+          {
+            "key": "os.type",
+            "value": {
+              "stringValue": "linux"
+            }
+          },
+          {
+            "key": "os.version",
+            "value": {
+              "stringValue": "6.10.14-linuxkit"
+            }
+          },
+          {
+            "key": "process.command_args",
+            "value": {
+              "arrayValue": {
+                "values": [
+                  {
+                    "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
+                  },
+                  {
+                    "stringValue": "-javaagent:/opt/otel-agent.jar"
+                  },
+                  {
+                    "stringValue": "-jar"
+                  },
+                  {
+                    "stringValue": "/app/service.jar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "process.executable.path",
+            "value": {
+              "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "process.runtime.description",
+            "value": {
+              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS"
+            }
+          },
+          {
+            "key": "process.runtime.name",
+            "value": {
+              "stringValue": "OpenJDK Runtime Environment"
+            }
+          },
+          {
+            "key": "process.runtime.version",
+            "value": {
+              "stringValue": "25.0.5.1+2-LTS"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "identity-3"
+            }
+          },
+          {
+            "key": "telemetry.distro.name",
+            "value": {
+              "stringValue": "opentelemetry-java-instrumentation"
+            }
+          },
+          {
+            "key": "telemetry.distro.version",
+            "value": {
+              "stringValue": "2.33.1"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "java"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.67.0"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "identity"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "io.opentelemetry.jdbc",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "ydy/kro55cI=",
+              "parentSpanId": "RYZedTNM8B0=",
+              "name": "SELECT modweave.users",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950256033747718",
+              "endTimeUnixNano": "1795950256034213718",
+              "attributes": [
+                {
+                  "key": "db.user",
+                  "value": {
+                    "stringValue": "mw_identity_reader"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "postgres"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "5432"
+                  }
+                },
+                {
+                  "key": "db.connection_string",
+                  "value": {
+                    "stringValue": "postgresql://postgres:5432"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.statement",
+                  "value": {
+                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
+                  }
+                },
+                {
+                  "key": "db.sql.table",
+                  "value": {
+                    "stringValue": "modweave.users"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                },
+                {
+                  "key": "db.name",
+                  "value": {
+                    "stringValue": "production"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "45"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-7"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "uZaneDMhO+s=",
+              "parentSpanId": "RYZedTNM8B0=",
+              "name": "SELECT modweave.users",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950256036237677",
+              "endTimeUnixNano": "1795950256036476718",
+              "attributes": [
+                {
+                  "key": "db.user",
+                  "value": {
+                    "stringValue": "mw_identity_reader"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "postgres"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "5432"
+                  }
+                },
+                {
+                  "key": "db.connection_string",
+                  "value": {
+                    "stringValue": "postgresql://postgres:5432"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.statement",
+                  "value": {
+                    "stringValue": "SELECT * FROM modweave.users WHERE lower(username)=lower(?)"
+                  }
+                },
+                {
+                  "key": "db.sql.table",
+                  "value": {
+                    "stringValue": "modweave.users"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                },
+                {
+                  "key": "db.name",
+                  "value": {
+                    "stringValue": "production"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "45"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-7"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "io.opentelemetry.hibernate-6.0",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "KsS6gKyUSlI=",
+              "parentSpanId": "RYZedTNM8B0=",
+              "name": "Transaction.commit",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950256034468843",
+              "endTimeUnixNano": "1795950256034744968",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "45"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-7"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "aMMVWLVDqqw=",
+              "parentSpanId": "RYZedTNM8B0=",
+              "name": "Transaction.commit",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950256036587593",
+              "endTimeUnixNano": "1795950256036783677",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "45"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-7"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "io.opentelemetry.tomcat-10.0",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "RYZedTNM8B0=",
+              "parentSpanId": "OIhdzb0r4/o=",
+              "name": "GET /internal/v2/identity/users/{username}",
+              "kind": "SPAN_KIND_SERVER",
+              "startTimeUnixNano": "1795950256031410510",
+              "endTimeUnixNano": "1795950256038390135",
+              "attributes": [
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/internal/v2/identity/users/lab6_91e30907ebbc"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "web"
+                  }
+                },
+                {
+                  "key": "client.address",
+                  "value": {
+                    "stringValue": "172.18.0.26"
+                  }
+                },
+                {
+                  "key": "user_agent.original",
+                  "value": {
+                    "stringValue": "Java-http-client/25.0.5.1"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.scheme",
+                  "value": {
+                    "stringValue": "http"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "45"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-7"
+                  }
+                },
+                {
+                  "key": "modweave.request_id",
+                  "value": {
+                    "stringValue": "3c720704ffe6ae95c52b355e90947ad0"
+                  }
+                },
+                {
+                  "key": "network.peer.port",
+                  "value": {
+                    "intValue": "43296"
+                  }
+                },
+                {
+                  "key": "network.peer.address",
+                  "value": {
+                    "stringValue": "172.18.0.26"
+                  }
+                },
+                {
+                  "key": "network.protocol.version",
+                  "value": {
+                    "stringValue": "1.1"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/internal/v2/identity/users/{username}"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "container.id",
+            "value": {
+              "stringValue": "4c3f443cb937ee548a02a1ab1e68964d5619b86235226264cbdda21db646e292"
+            }
+          },
+          {
+            "key": "host.arch",
+            "value": {
+              "stringValue": "aarch64"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "4c3f443cb937"
+            }
+          },
+          {
+            "key": "os.description",
+            "value": {
+              "stringValue": "Linux 6.10.14-linuxkit"
+            }
+          },
+          {
+            "key": "os.type",
+            "value": {
+              "stringValue": "linux"
+            }
+          },
+          {
+            "key": "os.version",
+            "value": {
+              "stringValue": "6.10.14-linuxkit"
+            }
+          },
+          {
+            "key": "process.command_args",
+            "value": {
+              "arrayValue": {
+                "values": [
+                  {
+                    "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
+                  },
+                  {
+                    "stringValue": "-javaagent:/opt/otel-agent.jar"
+                  },
+                  {
+                    "stringValue": "-jar"
+                  },
+                  {
+                    "stringValue": "/app/service.jar"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "process.executable.path",
+            "value": {
+              "stringValue": "/usr/lib/jvm/zulu25-ca-arm64/bin/java"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "process.runtime.description",
+            "value": {
+              "stringValue": "Azul Systems, Inc. OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS"
+            }
+          },
+          {
+            "key": "process.runtime.name",
+            "value": {
+              "stringValue": "OpenJDK Runtime Environment"
+            }
+          },
+          {
+            "key": "process.runtime.version",
+            "value": {
+              "stringValue": "25.0.5.1+2-LTS"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "catalog-3"
             }
           },
           {
@@ -2434,171 +2434,89 @@
       "scopeSpans": [
         {
           "scope": {
-            "name": "io.opentelemetry.hibernate-6.0",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "8jegqWpESuQ=",
-              "parentSpanId": "COe+oVwhR/I=",
-              "name": "SELECT",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647349642214",
-              "endTimeUnixNano": "1795040647351860797",
-              "attributes": [
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "45"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-8"
-                  }
-                }
-              ],
-              "status": {}
-            },
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "QXxT72wOq/U=",
-              "parentSpanId": "wFi6p7VAdq8=",
-              "name": "Session.find git.walhay.modweave.persistence.mod.ModEntity",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647352223881",
-              "endTimeUnixNano": "1795040647353231964",
-              "attributes": [
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "45"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-8"
-                  }
-                }
-              ],
-              "status": {}
-            },
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "cO/2W8r3nJA=",
-              "parentSpanId": "4VYoGqBjN7Q=",
-              "name": "Transaction.commit",
-              "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647355625297",
-              "endTimeUnixNano": "1795040647356042756",
-              "attributes": [
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "45"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-8"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        },
-        {
-          "scope": {
-            "name": "io.opentelemetry.java-http-client",
-            "version": "2.33.1-alpha"
-          },
-          "spans": [
-            {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "RynJiWsSy7g=",
-              "parentSpanId": "4VYoGqBjN7Q=",
-              "name": "GET",
-              "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647332319006",
-              "endTimeUnixNano": "1795040647347235589",
-              "attributes": [
-                {
-                  "key": "server.address",
-                  "value": {
-                    "stringValue": "web"
-                  }
-                },
-                {
-                  "key": "server.port",
-                  "value": {
-                    "intValue": "8085"
-                  }
-                },
-                {
-                  "key": "http.request.method",
-                  "value": {
-                    "stringValue": "GET"
-                  }
-                },
-                {
-                  "key": "url.full",
-                  "value": {
-                    "stringValue": "http://web:8085/internal/v2/identity/users/lab6_20fe4e4791ce"
-                  }
-                },
-                {
-                  "key": "thread.id",
-                  "value": {
-                    "intValue": "45"
-                  }
-                },
-                {
-                  "key": "thread.name",
-                  "value": {
-                    "stringValue": "http-nio-8080-exec-8"
-                  }
-                },
-                {
-                  "key": "network.protocol.version",
-                  "value": {
-                    "stringValue": "1.1"
-                  }
-                },
-                {
-                  "key": "http.response.status_code",
-                  "value": {
-                    "intValue": "200"
-                  }
-                }
-              ],
-              "status": {}
-            }
-          ]
-        },
-        {
-          "scope": {
             "name": "io.opentelemetry.jdbc",
             "version": "2.33.1-alpha"
           },
           "spans": [
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "mr5gftFXjy8=",
-              "parentSpanId": "8jegqWpESuQ=",
-              "name": "SELECT production",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "3zcIIJrNDNo=",
+              "parentSpanId": "ZTaZvwELbUM=",
+              "name": "production",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647349975839",
-              "endTimeUnixNano": "1795040647351679422",
+              "startTimeUnixNano": "1795950256012116468",
+              "endTimeUnixNano": "1795950256012530385",
               "attributes": [
                 {
                   "key": "db.user",
                   "value": {
-                    "stringValue": "mw_catalog_writer"
+                    "stringValue": "mw_catalog_reader"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "postgres"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "5432"
+                  }
+                },
+                {
+                  "key": "db.connection_string",
+                  "value": {
+                    "stringValue": "postgresql://postgres:5432"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.statement",
+                  "value": {
+                    "stringValue": ""
+                  }
+                },
+                {
+                  "key": "db.name",
+                  "value": {
+                    "stringValue": "production"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "46"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-8"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "aURzV730bnk=",
+              "parentSpanId": "b1fHAaJGpD0=",
+              "name": "SELECT production",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950256016053260",
+              "endTimeUnixNano": "1795950256017258760",
+              "attributes": [
+                {
+                  "key": "db.user",
+                  "value": {
+                    "stringValue": "mw_catalog_reader"
                   }
                 },
                 {
@@ -2646,31 +2564,31 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "45"
+                    "intValue": "46"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-8"
+                    "stringValue": "http-nio-8082-exec-8"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "/RWDFwAkMOA=",
-              "parentSpanId": "QXxT72wOq/U=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "yuYmc7oSar4=",
+              "parentSpanId": "pXaqV67Prho=",
               "name": "SELECT modweave.mods",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647352423672",
-              "endTimeUnixNano": "1795040647352764964",
+              "startTimeUnixNano": "1795950256018898426",
+              "endTimeUnixNano": "1795950256019409718",
               "attributes": [
                 {
                   "key": "db.user",
                   "value": {
-                    "stringValue": "mw_catalog_writer"
+                    "stringValue": "mw_catalog_reader"
                   }
                 },
                 {
@@ -2724,31 +2642,31 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "45"
+                    "intValue": "46"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-8"
+                    "stringValue": "http-nio-8082-exec-8"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "gdpxeflYrHM=",
-              "parentSpanId": "4VYoGqBjN7Q=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "3vQkTsioLMY=",
+              "parentSpanId": "ZTaZvwELbUM=",
               "name": "SELECT modweave.mods_categories",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647353468422",
-              "endTimeUnixNano": "1795040647353822089",
+              "startTimeUnixNano": "1795950256020965593",
+              "endTimeUnixNano": "1795950256021398426",
               "attributes": [
                 {
                   "key": "db.user",
                   "value": {
-                    "stringValue": "mw_catalog_writer"
+                    "stringValue": "mw_catalog_reader"
                   }
                 },
                 {
@@ -2802,31 +2720,31 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "45"
+                    "intValue": "46"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-8"
+                    "stringValue": "http-nio-8082-exec-8"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "IVcvOnsR5CA=",
-              "parentSpanId": "4VYoGqBjN7Q=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "7TkvLnz1/sM=",
+              "parentSpanId": "ZTaZvwELbUM=",
               "name": "SELECT modweave.mod_versions",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647354271631",
-              "endTimeUnixNano": "1795040647354557256",
+              "startTimeUnixNano": "1795950256021756551",
+              "endTimeUnixNano": "1795950256022062343",
               "attributes": [
                 {
                   "key": "db.user",
                   "value": {
-                    "stringValue": "mw_catalog_writer"
+                    "stringValue": "mw_catalog_reader"
                   }
                 },
                 {
@@ -2880,31 +2798,31 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "45"
+                    "intValue": "46"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-8"
+                    "stringValue": "http-nio-8082-exec-8"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "NGUmWXMMfZ4=",
-              "parentSpanId": "4VYoGqBjN7Q=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "IHH6rqkgSbo=",
+              "parentSpanId": "ZTaZvwELbUM=",
               "name": "SELECT modweave.mod_files",
               "kind": "SPAN_KIND_CLIENT",
-              "startTimeUnixNano": "1795040647355083547",
-              "endTimeUnixNano": "1795040647355313672",
+              "startTimeUnixNano": "1795950256022809593",
+              "endTimeUnixNano": "1795950256023176468",
               "attributes": [
                 {
                   "key": "db.user",
                   "value": {
-                    "stringValue": "mw_catalog_writer"
+                    "stringValue": "mw_catalog_reader"
                   }
                 },
                 {
@@ -2958,13 +2876,161 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "45"
+                    "intValue": "46"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-8"
+                    "stringValue": "http-nio-8082-exec-8"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "io.opentelemetry.java-http-client",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "qreWZ958818=",
+              "parentSpanId": "ZTaZvwELbUM=",
+              "name": "GET",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1795950255993168093",
+              "endTimeUnixNano": "1795950256007570176",
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "web"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "8085"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.full",
+                  "value": {
+                    "stringValue": "http://web:8085/internal/v2/identity/users/lab6_91e30907ebbc"
+                  }
+                },
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "46"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-8"
+                  }
+                },
+                {
+                  "key": "network.protocol.version",
+                  "value": {
+                    "stringValue": "1.1"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        },
+        {
+          "scope": {
+            "name": "io.opentelemetry.hibernate-6.0",
+            "version": "2.33.1-alpha"
+          },
+          "spans": [
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "b1fHAaJGpD0=",
+              "parentSpanId": "rK4dHPfoFag=",
+              "name": "SELECT",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950256014823301",
+              "endTimeUnixNano": "1795950256017492343",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "46"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-8"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "pXaqV67Prho=",
+              "parentSpanId": "91W7BEEEOmc=",
+              "name": "Session.find git.walhay.modweave.persistence.mod.ModEntity",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950256018286135",
+              "endTimeUnixNano": "1795950256020502426",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "46"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-8"
+                  }
+                }
+              ],
+              "status": {}
+            },
+            {
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "GCEMu/Uu1Io=",
+              "parentSpanId": "ZTaZvwELbUM=",
+              "name": "Transaction.commit",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1795950256023688385",
+              "endTimeUnixNano": "1795950256024328051",
+              "attributes": [
+                {
+                  "key": "thread.id",
+                  "value": {
+                    "intValue": "46"
+                  }
+                },
+                {
+                  "key": "thread.name",
+                  "value": {
+                    "stringValue": "http-nio-8082-exec-8"
                   }
                 }
               ],
@@ -2979,13 +3045,13 @@
           },
           "spans": [
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "COe+oVwhR/I=",
-              "parentSpanId": "4VYoGqBjN7Q=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "rK4dHPfoFag=",
+              "parentSpanId": "ZTaZvwELbUM=",
               "name": "SpringDataModRepository.findByIdWithVersionStatus",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647349127922",
-              "endTimeUnixNano": "1795040647351959089",
+              "startTimeUnixNano": "1795950256012827010",
+              "endTimeUnixNano": "1795950256017775801",
               "attributes": [
                 {
                   "key": "code.namespace",
@@ -3002,26 +3068,26 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "45"
+                    "intValue": "46"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-8"
+                    "stringValue": "http-nio-8082-exec-8"
                   }
                 }
               ],
               "status": {}
             },
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "wFi6p7VAdq8=",
-              "parentSpanId": "4VYoGqBjN7Q=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "91W7BEEEOmc=",
+              "parentSpanId": "ZTaZvwELbUM=",
               "name": "SpringDataModRepository.findById",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1795040647352043006",
-              "endTimeUnixNano": "1795040647353283922",
+              "startTimeUnixNano": "1795950256017926426",
+              "endTimeUnixNano": "1795950256020614885",
               "attributes": [
                 {
                   "key": "code.namespace",
@@ -3038,13 +3104,13 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "45"
+                    "intValue": "46"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-8"
+                    "stringValue": "http-nio-8082-exec-8"
                   }
                 }
               ],
@@ -3059,18 +3125,18 @@
           },
           "spans": [
             {
-              "traceId": "ecWOeFJxUJcMMZyz3Vy9gw==",
-              "spanId": "4VYoGqBjN7Q=",
-              "parentSpanId": "F2dX+nDgpTM=",
+              "traceId": "UUxomzqv8CqtDRSp8t/A/A==",
+              "spanId": "ZTaZvwELbUM=",
+              "parentSpanId": "lrxc33t00Tg=",
               "name": "GET /internal/v2/catalog/mods/{id}",
               "kind": "SPAN_KIND_SERVER",
-              "startTimeUnixNano": "1795040647330828089",
-              "endTimeUnixNano": "1795040647357464797",
+              "startTimeUnixNano": "1795950255989697676",
+              "endTimeUnixNano": "1795950256027225926",
               "attributes": [
                 {
                   "key": "url.path",
                   "value": {
-                    "stringValue": "/internal/v2/catalog/mods/lab620fe4e4791ce"
+                    "stringValue": "/internal/v2/catalog/mods/lab691e30907ebbc"
                   }
                 },
                 {
@@ -3082,13 +3148,13 @@
                 {
                   "key": "client.address",
                   "value": {
-                    "stringValue": "172.19.0.26"
+                    "stringValue": "172.18.0.26"
                   }
                 },
                 {
                   "key": "user_agent.original",
                   "value": {
-                    "stringValue": "Java-http-client/25.0.5.0.3"
+                    "stringValue": "Java-http-client/25.0.5.1"
                   }
                 },
                 {
@@ -3106,31 +3172,31 @@
                 {
                   "key": "thread.id",
                   "value": {
-                    "intValue": "45"
+                    "intValue": "46"
                   }
                 },
                 {
                   "key": "thread.name",
                   "value": {
-                    "stringValue": "http-nio-8080-exec-8"
+                    "stringValue": "http-nio-8082-exec-8"
                   }
                 },
                 {
                   "key": "modweave.request_id",
                   "value": {
-                    "stringValue": "356dd6267e9de6298e1e9edad6f2ec7c"
+                    "stringValue": "3c720704ffe6ae95c52b355e90947ad0"
                   }
                 },
                 {
                   "key": "network.peer.port",
                   "value": {
-                    "intValue": "44608"
+                    "intValue": "53408"
                   }
                 },
                 {
                   "key": "network.peer.address",
                   "value": {
-                    "stringValue": "172.19.0.26"
+                    "stringValue": "172.18.0.26"
                   }
                 },
                 {

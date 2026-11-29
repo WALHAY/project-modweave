@@ -159,6 +159,9 @@ class Checks(lab4.Checks):
             trace_id = request_id = None
             for resource, values in (("comments", {"modId": mod_id, "content": "Idempotent comment"}), ("collections", {"name": tag})):
                 body = urllib.parse.urlencode(values).encode()
+                query_field = "content" if resource == "comments" else "description"
+                query_values = {"modId": mod_id} if resource == "comments" else {"name": tag + "_query"}
+                query_body = urllib.parse.urlencode(query_values).encode()
                 key = secrets.token_hex(16)
                 sent_id = secrets.token_hex(16)
                 idem_headers = {**headers, "Idempotency-Key": key, "X-Request-Id": sent_id}
@@ -168,6 +171,18 @@ class Checks(lab4.Checks):
                 assert h1["Idempotency-Replayed"] == "false" and h2["Idempotency-Replayed"] == "true"
                 assert h1["X-Trace-Id"] != h2["X-Trace-Id"]
                 self.raw("/api/v2/" + resource, "POST", body + b"&name=changed&content=changed", idem_headers, 409)
+                self.raw("/api/v2/" + resource, "POST", body, {**idem_headers, "Content-Type": "application/json"}, 415)
+                query_headers = {**headers, "Idempotency-Key": secrets.token_hex(16)}
+                query_path = f"/api/v2/{resource}?{query_field}=original"
+                _, original = self.raw(query_path, "POST", query_body, query_headers, 201)
+                replay_headers, replay = self.raw(query_path, "POST", query_body, query_headers, 201)
+                assert replay_headers["Idempotency-Replayed"] == "true" and replay == original
+                assert json.loads(original)[query_field] == "original"
+                self.raw(f"/api/v2/{resource}?{query_field}=changed", "POST", query_body, query_headers, 409)
+                self.raw(
+                    f"/api/v2/{resource}?{query_field}=%ZZ", "POST", query_body,
+                    {**headers, "Idempotency-Key": secrets.token_hex(16)}, 400,
+                )
                 concurrent_headers = {**headers, "Idempotency-Key": secrets.token_hex(16)}
                 concurrent_body = urllib.parse.urlencode({"name": tag + "_concurrent"}).encode() if resource == "collections" else body
                 with ThreadPoolExecutor(max_workers=2) as pool:
@@ -175,11 +190,20 @@ class Checks(lab4.Checks):
                 assert pair[0][1] == pair[1][1]
                 assert {p[0]["Idempotency-Replayed"] for p in pair} == {"true", "false"}
                 count = self.database(f"SELECT count(*) FROM modweave.{resource} WHERE {'user_id' if resource == 'comments' else 'owner'}='{tag}';").stdout.strip()
-                assert count == "2", count
-                results[resource] = {"same_response": True, "concurrent_single_mutation": True, "records": int(count), "conflict_status": 409}
+                assert count == "3", count
+                results[resource] = {
+                    "same_response": True,
+                    "concurrent_single_mutation": True,
+                    "records": int(count),
+                    "conflict_status": 409,
+                    "query_conflict_status": 409,
+                    "unsupported_media_status": 415,
+                    "malformed_form_status": 400,
+                }
                 if resource == "comments":
                     trace_id, request_id = h1["X-Trace-Id"], sent_id
             self.raw("/api/v2/collections", "POST", b"name=x", {**headers, "Idempotency-Key": "invalid key"}, 400)
+            outage_start = int(time.time())
             run("stop", *identity)
             started = time.monotonic()
             h, body = self.raw("/api/v2/collections", "POST", urllib.parse.urlencode({"name": tag + "_outage"}).encode(), headers, 503)
@@ -198,7 +222,7 @@ class Checks(lab4.Checks):
             assert len(retry_lines) == 3, retry_lines
             results["outage"] = {"status": 503, "duration_seconds": elapsed, "retry_attempts": len(retry_lines), "guest_catalog_available": True, "no_mutation": True, "recovered": True}
             print("OK idempotency including concurrency; identity outage gives bounded 503 and recovery")
-            return results, trace_id, request_id
+            return results, trace_id, request_id, outage_start
         finally:
             run("up", "-d", "--wait", *identity)
             if game_id:
@@ -206,7 +230,7 @@ class Checks(lab4.Checks):
             self.database(f"DELETE FROM modweave.idempotency_requests WHERE scope LIKE '{tag}:%'; DELETE FROM modweave.users WHERE username='{tag}';")
             self.caught_up()
 
-    def observability(self, trace_id, request_id):
+    def observability(self, trace_id, request_id, outage_start):
         auth = "Basic " + base64.b64encode((self.env["SERVICE_USER"] + ":" + self.env["GRAFANA_PASSWORD"]).encode()).decode()
         headers = {"Authorization": auth}
         prefix = "/monitoring/api/datasources/proxy/uid/"
@@ -224,6 +248,21 @@ class Checks(lab4.Checks):
             if time.monotonic() >= deadline:
                 raise AssertionError("Prometheus did not observe recovery of all twelve instances")
             time.sleep(2)
+        query = urllib.parse.urlencode({
+            "query": 'up{job="modweave-services",service="identity",deployment="primary"}',
+            "start": outage_start - 10,
+            "end": time.time(),
+            "step": "1s",
+        })
+        _, body = self.request(prefix + "prometheus/api/v1/query_range?" + query, headers=headers)
+        history = json.loads(body)["data"]["result"]
+        names = {item["metric"]["instance"].split(":")[0] for item in history}
+        assert names == {"identity-1", "identity-2", "identity-3"}, names
+        for item in history:
+            values = [value for _, value in item["values"]]
+            assert values[0] == values[-1] == "1" and "0" in values, item
+        history_path = ROOT / "build/lab6/availability-history.json"
+        history_path.write_text(json.dumps({"identity_primary_history": history}, indent=2) + "\n")
         metrics = []
         for panel in panels:
             if panel["datasource"]["uid"] != "prometheus":
@@ -269,6 +308,35 @@ class Checks(lab4.Checks):
         print("OK Grafana timeline/metrics, Loki correlation and one distributed trace through all three services")
         return result
 
+    def independent_redeployment(self):
+        service = "community-3"
+        gateway_id = run("ps", "-q", "web").stdout.strip()
+        previous_id = run("ps", "-q", service).stdout.strip()
+        assert gateway_id and previous_id
+        run("up", "-d", "--no-deps", "--force-recreate", "--wait", service)
+        assert run("ps", "-q", service).stdout.strip() not in ("", previous_id)
+        assert run("ps", "-q", "web").stdout.strip() == gateway_id
+        path = "/api/v2/collections/00000000-0000-0000-0000-000000000000"
+        instances = Counter()
+        deadline = time.monotonic() + 20
+        while True:
+            for _ in range(40):
+                headers, _ = self.raw(path, expected=404)
+                instances[headers["X-ModWeave-Instance"]] += 1
+            if set(instances) == {"community-1", "community-2", "community-3"}:
+                break
+            assert time.monotonic() < deadline, instances
+            time.sleep(1)
+        self.request("/ready")
+        result = {
+            "recreated_service": service,
+            "gateway_unchanged": True,
+            "read_instances": dict(instances),
+            "ready_status": 200,
+        }
+        (ROOT / "build/lab6/redeployment.json").write_text(json.dumps(result, indent=2) + "\n")
+        print("OK Community instance recreated independently and returned to rotation")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -304,8 +372,9 @@ def main():
         return
     distributions = checks.balance_and_roles()
     lag_ms = checks.replica_lag()
-    resilience, trace_id, request_id = checks.resilience()
-    monitoring = checks.observability(trace_id, request_id)
+    resilience, trace_id, request_id, outage_start = checks.resilience()
+    monitoring = checks.observability(trace_id, request_id, outage_start)
+    checks.independent_redeployment()
     for name in ("web", "mirror-web"):
         run("exec", "-T", name, "nginx", "-t")
     result = {"http_checks": checks.count, "api_operations_per_entry_point": 39, "read_distribution": distributions, "replica_resume_visibility_ms": lag_ms, "resilience": resilience, "monitoring": monitoring}

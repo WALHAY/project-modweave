@@ -1,40 +1,46 @@
 {
-  "http_checks": 442,
+  "http_checks": 494,
   "api_operations_per_entry_point": 39,
   "read_distribution": {
     "identity": {
       "identity-1": 40,
-      "identity-3": 20,
-      "identity-2": 20
+      "identity-2": 20,
+      "identity-3": 20
     },
     "catalog": {
       "catalog-2": 20,
-      "catalog-1": 40,
-      "catalog-3": 20
+      "catalog-3": 20,
+      "catalog-1": 40
     },
     "community": {
-      "community-3": 20,
+      "community-2": 20,
       "community-1": 40,
-      "community-2": 20
+      "community-3": 20
     }
   },
-  "replica_resume_visibility_ms": 508.45,
+  "replica_resume_visibility_ms": 502.21,
   "resilience": {
     "comments": {
       "same_response": true,
       "concurrent_single_mutation": true,
-      "records": 2,
-      "conflict_status": 409
+      "records": 3,
+      "conflict_status": 409,
+      "query_conflict_status": 409,
+      "unsupported_media_status": 415,
+      "malformed_form_status": 400
     },
     "collections": {
       "same_response": true,
       "concurrent_single_mutation": true,
-      "records": 2,
-      "conflict_status": 409
+      "records": 3,
+      "conflict_status": 409,
+      "query_conflict_status": 409,
+      "unsupported_media_status": 415,
+      "malformed_form_status": 400
     },
     "outage": {
       "status": 503,
-      "duration_seconds": 3.39,
+      "duration_seconds": 3.369,
       "retry_attempts": 3,
       "guest_catalog_available": true,
       "no_mutation": true,
@@ -50,111 +56,13 @@
             "metric": {
               "__name__": "up",
               "deployment": "primary",
-              "instance": "catalog-1:8080",
-              "job": "modweave-services",
-              "role": "writer",
-              "service": "catalog"
-            },
-            "value": [
-              1795040710.482,
-              "1"
-            ]
-          },
-          {
-            "metric": {
-              "__name__": "up",
-              "deployment": "primary",
-              "instance": "catalog-2:8081",
-              "job": "modweave-services",
-              "role": "reader",
-              "service": "catalog"
-            },
-            "value": [
-              1795040710.482,
-              "1"
-            ]
-          },
-          {
-            "metric": {
-              "__name__": "up",
-              "deployment": "primary",
-              "instance": "identity-3:8082",
-              "job": "modweave-services",
-              "role": "reader",
-              "service": "identity"
-            },
-            "value": [
-              1795040710.482,
-              "1"
-            ]
-          },
-          {
-            "metric": {
-              "__name__": "up",
-              "deployment": "mirror",
-              "instance": "catalog-mirror:8083",
-              "job": "modweave-services",
-              "role": "reader",
-              "service": "catalog"
-            },
-            "value": [
-              1795040710.482,
-              "1"
-            ]
-          },
-          {
-            "metric": {
-              "__name__": "up",
-              "deployment": "primary",
-              "instance": "identity-2:8081",
-              "job": "modweave-services",
-              "role": "reader",
-              "service": "identity"
-            },
-            "value": [
-              1795040710.482,
-              "1"
-            ]
-          },
-          {
-            "metric": {
-              "__name__": "up",
-              "deployment": "primary",
               "instance": "catalog-3:8082",
               "job": "modweave-services",
               "role": "reader",
               "service": "catalog"
             },
             "value": [
-              1795040710.482,
-              "1"
-            ]
-          },
-          {
-            "metric": {
-              "__name__": "up",
-              "deployment": "primary",
-              "instance": "community-1:8080",
-              "job": "modweave-services",
-              "role": "writer",
-              "service": "community"
-            },
-            "value": [
-              1795040710.482,
-              "1"
-            ]
-          },
-          {
-            "metric": {
-              "__name__": "up",
-              "deployment": "primary",
-              "instance": "community-3:8082",
-              "job": "modweave-services",
-              "role": "reader",
-              "service": "community"
-            },
-            "value": [
-              1795040710.482,
+              1795950311.627,
               "1"
             ]
           },
@@ -168,7 +76,7 @@
               "service": "community"
             },
             "value": [
-              1795040710.482,
+              1795950311.627,
               "1"
             ]
           },
@@ -182,7 +90,7 @@
               "service": "community"
             },
             "value": [
-              1795040710.482,
+              1795950311.627,
               "1"
             ]
           },
@@ -190,13 +98,27 @@
             "metric": {
               "__name__": "up",
               "deployment": "primary",
-              "instance": "identity-1:8080",
+              "instance": "identity-2:8081",
               "job": "modweave-services",
-              "role": "writer",
+              "role": "reader",
               "service": "identity"
             },
             "value": [
-              1795040710.482,
+              1795950311.627,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "catalog-1:8080",
+              "job": "modweave-services",
+              "role": "writer",
+              "service": "catalog"
+            },
+            "value": [
+              1795950311.627,
               "1"
             ]
           },
@@ -210,7 +132,91 @@
               "service": "identity"
             },
             "value": [
-              1795040710.482,
+              1795950311.627,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "community-1:8080",
+              "job": "modweave-services",
+              "role": "writer",
+              "service": "community"
+            },
+            "value": [
+              1795950311.627,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "identity-3:8082",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "identity"
+            },
+            "value": [
+              1795950311.627,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "identity-1:8080",
+              "job": "modweave-services",
+              "role": "writer",
+              "service": "identity"
+            },
+            "value": [
+              1795950311.627,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "mirror",
+              "instance": "catalog-mirror:8083",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "catalog"
+            },
+            "value": [
+              1795950311.627,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "catalog-2:8081",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "catalog"
+            },
+            "value": [
+              1795950311.627,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "deployment": "primary",
+              "instance": "community-3:8082",
+              "job": "modweave-services",
+              "role": "reader",
+              "service": "community"
+            },
+            "value": [
+              1795950311.627,
               "1"
             ]
           }
@@ -221,10 +227,19 @@
         "result": [
           {
             "metric": {
+              "instance": "community-1"
+            },
+            "value": [
+              1795950311.641,
+              "0.2363249650057263"
+            ]
+          },
+          {
+            "metric": {
               "instance": "catalog-3"
             },
             "value": [
-              1795040710.492,
+              1795950311.641,
               "0"
             ]
           },
@@ -233,26 +248,17 @@
               "instance": "catalog-1"
             },
             "value": [
-              1795040710.492,
-              "0"
+              1795950311.641,
+              "0.05454446282794859"
             ]
           },
           {
             "metric": {
-              "instance": "community-1"
+              "instance": "catalog-2"
             },
             "value": [
-              1795040710.492,
-              "0.01818181818181818"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "community-3"
-            },
-            "value": [
-              1795040710.492,
-              "0"
+              1795950311.641,
+              "0.018182148766341208"
             ]
           },
           {
@@ -260,7 +266,16 @@
               "instance": "community-2"
             },
             "value": [
-              1795040710.492,
+              1795950311.641,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-3"
+            },
+            "value": [
+              1795950311.641,
               "0"
             ]
           },
@@ -269,7 +284,7 @@
               "instance": "identity-mirror"
             },
             "value": [
-              1795040710.492,
+              1795950311.641,
               "0"
             ]
           },
@@ -278,7 +293,7 @@
               "instance": "catalog-mirror"
             },
             "value": [
-              1795040710.492,
+              1795950311.641,
               "0"
             ]
           },
@@ -287,16 +302,7 @@
               "instance": "community-mirror"
             },
             "value": [
-              1795040710.492,
-              "0"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-2"
-            },
-            "value": [
-              1795040710.492,
+              1795950311.641,
               "0"
             ]
           }
@@ -307,64 +313,10 @@
         "result": [
           {
             "metric": {
-              "instance": "catalog-3"
-            },
-            "value": [
-              1795040710.511,
-              "NaN"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-1"
-            },
-            "value": [
-              1795040710.511,
-              "NaN"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "community-1"
-            },
-            "value": [
-              1795040710.511,
-              "0.6218754717499999"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "community-3"
-            },
-            "value": [
-              1795040710.511,
-              "NaN"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "identity-mirror"
-            },
-            "value": [
-              1795040710.511,
-              "NaN"
-            ]
-          },
-          {
-            "metric": {
               "instance": "catalog-mirror"
             },
             "value": [
-              1795040710.511,
-              "NaN"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "community-2"
-            },
-            "value": [
-              1795040710.511,
+              1795950311.66,
               "NaN"
             ]
           },
@@ -373,7 +325,25 @@
               "instance": "community-mirror"
             },
             "value": [
-              1795040710.511,
+              1795950311.66,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-1"
+            },
+            "value": [
+              1795950311.66,
+              "0.5681883807499999"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-3"
+            },
+            "value": [
+              1795950311.66,
               "NaN"
             ]
           },
@@ -382,7 +352,43 @@
               "instance": "catalog-2"
             },
             "value": [
-              1795040710.511,
+              1795950311.66,
+              "0.022090000749999998"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-3"
+            },
+            "value": [
+              1795950311.66,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-1"
+            },
+            "value": [
+              1795950311.66,
+              "0.43397065325"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-2"
+            },
+            "value": [
+              1795950311.66,
+              "NaN"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-mirror"
+            },
+            "value": [
+              1795950311.66,
               "NaN"
             ]
           }
@@ -396,61 +402,25 @@
               "instance": "community-1"
             },
             "value": [
-              1795040710.547,
+              1795950311.69,
               "0"
             ]
           },
           {
             "metric": {
-              "instance": "identity-2"
+              "instance": "identity-3"
             },
             "value": [
-              1795040710.547,
+              1795950311.69,
               "0"
             ]
           },
           {
             "metric": {
-              "instance": "catalog-1"
+              "instance": "identity-1"
             },
             "value": [
-              1795040710.547,
-              "0"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-2"
-            },
-            "value": [
-              1795040710.547,
-              "0"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-3"
-            },
-            "value": [
-              1795040710.547,
-              "0"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "identity-mirror"
-            },
-            "value": [
-              1795040710.547,
-              "0"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-mirror"
-            },
-            "value": [
-              1795040710.547,
+              1795950311.69,
               "0"
             ]
           },
@@ -459,16 +429,7 @@
               "instance": "community-3"
             },
             "value": [
-              1795040710.547,
-              "0"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "community-mirror"
-            },
-            "value": [
-              1795040710.547,
+              1795950311.69,
               "0"
             ]
           },
@@ -477,7 +438,70 @@
               "instance": "community-2"
             },
             "value": [
-              1795040710.547,
+              1795950311.69,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-2"
+            },
+            "value": [
+              1795950311.69,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-mirror"
+            },
+            "value": [
+              1795950311.69,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-mirror"
+            },
+            "value": [
+              1795950311.69,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-3"
+            },
+            "value": [
+              1795950311.69,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-1"
+            },
+            "value": [
+              1795950311.69,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-mirror"
+            },
+            "value": [
+              1795950311.69,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-2"
+            },
+            "value": [
+              1795950311.69,
               "0"
             ]
           }
@@ -492,8 +516,8 @@
               "service": "catalog"
             },
             "value": [
-              1795040710.562,
-              "NaN"
+              1795950311.705,
+              "0"
             ]
           },
           {
@@ -502,7 +526,27 @@
               "service": "catalog"
             },
             "value": [
-              1795040710.562,
+              1795950311.705,
+              "0"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-2",
+              "service": "catalog"
+            },
+            "value": [
+              1795950311.705,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-2",
+              "service": "community"
+            },
+            "value": [
+              1795950311.705,
               "NaN"
             ]
           },
@@ -512,7 +556,7 @@
               "service": "community"
             },
             "value": [
-              1795040710.562,
+              1795950311.705,
               "NaN"
             ]
           },
@@ -522,27 +566,7 @@
               "service": "community"
             },
             "value": [
-              1795040710.562,
-              "NaN"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "community-2",
-              "service": "community"
-            },
-            "value": [
-              1795040710.562,
-              "NaN"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-2",
-              "service": "catalog"
-            },
-            "value": [
-              1795040710.562,
+              1795950311.705,
               "NaN"
             ]
           }
@@ -556,17 +580,8 @@
               "instance": "identity-3"
             },
             "value": [
-              1795040710.582,
-              "78730928"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "identity-2"
-            },
-            "value": [
-              1795040710.582,
-              "92310688"
+              1795950311.729,
+              "91046536"
             ]
           },
           {
@@ -574,53 +589,8 @@
               "instance": "identity-1"
             },
             "value": [
-              1795040710.582,
-              "91285672"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-2"
-            },
-            "value": [
-              1795040710.582,
-              "97092728"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-3"
-            },
-            "value": [
-              1795040710.582,
-              "98823160"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-1"
-            },
-            "value": [
-              1795040710.582,
-              "137810496"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "identity-mirror"
-            },
-            "value": [
-              1795040710.582,
-              "122413624"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "catalog-mirror"
-            },
-            "value": [
-              1795040710.582,
-              "113951880"
+              1795950311.729,
+              "86546024"
             ]
           },
           {
@@ -628,17 +598,8 @@
               "instance": "community-3"
             },
             "value": [
-              1795040710.582,
-              "114023512"
-            ]
-          },
-          {
-            "metric": {
-              "instance": "community-mirror"
-            },
-            "value": [
-              1795040710.582,
-              "124313072"
+              1795950311.729,
+              "97850704"
             ]
           },
           {
@@ -646,8 +607,8 @@
               "instance": "community-2"
             },
             "value": [
-              1795040710.582,
-              "95064712"
+              1795950311.729,
+              "93825024"
             ]
           },
           {
@@ -655,8 +616,71 @@
               "instance": "community-1"
             },
             "value": [
-              1795040710.582,
-              "117283456"
+              1795950311.729,
+              "97015984"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-2"
+            },
+            "value": [
+              1795950311.729,
+              "91641984"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "community-mirror"
+            },
+            "value": [
+              1795950311.729,
+              "123307672"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "identity-mirror"
+            },
+            "value": [
+              1795950311.729,
+              "91059824"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-3"
+            },
+            "value": [
+              1795950311.729,
+              "121683120"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-1"
+            },
+            "value": [
+              1795950311.729,
+              "111982272"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-mirror"
+            },
+            "value": [
+              1795950311.729,
+              "140349016"
+            ]
+          },
+          {
+            "metric": {
+              "instance": "catalog-2"
+            },
+            "value": [
+              1795950311.729,
+              "137759024"
             ]
           }
         ]
@@ -676,14 +700,14 @@
       "identity-3",
       "identity-mirror"
     ],
-    "trace_id": "79c58e78527150970c319cb3dd5cbd83",
-    "request_id": "356dd6267e9de6298e1e9edad6f2ec7c",
+    "trace_id": "514c689b3aaff02aad0d14a9f2dfc0fc",
+    "request_id": "3c720704ffe6ae95c52b355e90947ad0",
     "trace_services": [
       "catalog",
       "community",
       "identity"
     ],
-    "span_count": 39,
+    "span_count": 40,
     "trace_table_frames": 1
   }
 }

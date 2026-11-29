@@ -131,9 +131,9 @@ OK 204 client deleteCategory
 OK 401 /api/v2/categories
 OK client exercised all 39 OpenAPI operations
 OK three services: weighted reads, writer-only mutations, isolated DB roles and physical replica
-OK 200 /api/v2/categories/lab6_lag_6492449538
-OK 404 /mirror/api/v2/categories/lab6_lag_6492449538
-OK 200 /mirror/api/v2/categories/lab6_lag_6492449538
+OK 200 /api/v2/categories/lab6_lag_013f247e20
+OK 404 /mirror/api/v2/categories/lab6_lag_013f247e20
+OK 200 /mirror/api/v2/categories/lab6_lag_013f247e20
 OK 200 /api/v2/categories
 OK 503 /ready
 OK 200 /ready
@@ -141,6 +141,7 @@ OK idempotency including concurrency; identity outage gives bounded 503 and reco
 OK 200 /monitoring/login
 OK 200 /monitoring/api/dashboards/uid/modweave-lab6
 OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=up%7Bjob%3D%22modweave-services%22%7D
+OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query_range?query=up%7Bjob%3D%22modweave-services%22%2Cservice%3D%22identity%22%2Cdeployment%3D%22primary%22%7D&start=1795950246&end=1795950311.5987499&step=1s
 OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=up%7Bjob%3D%22modweave-services%22%7D
 OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum%20by%28instance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Curi%3D~%22%2Fapi%2F.%2A%22%7D%5B1m%5D%29%29
 OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=histogram_quantile%280.95%2C%20sum%20by%28instance%2Cle%29%20%28rate%28http_server_requests_seconds_bucket%7Bapplication%3D%22modweave%22%2Curi%3D~%22%2Fapi%2F.%2A%22%7D%5B1m%5D%29%29%29
@@ -148,8 +149,10 @@ OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=%28su
 OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum%20by%28service%2Cinstance%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Cmethod%3D%22GET%22%2Curi%3D~%22%2Fapi%2F.%2A%22%2Curi%21~%22%2Fapi%2F%5B%5E%2F%5D%2B%2Ffiles%28%2F.%2A%29%3F%22%2Cinstance%21~%22.%2A-mirror%22%7D%5B1m%5D%29%29%20%2F%20on%28service%29%20group_left%20sum%20by%28service%29%20%28rate%28http_server_requests_seconds_count%7Bapplication%3D%22modweave%22%2Cmethod%3D%22GET%22%2Curi%3D~%22%2Fapi%2F.%2A%22%2Curi%21~%22%2Fapi%2F%5B%5E%2F%5D%2B%2Ffiles%28%2F.%2A%29%3F%22%2Cinstance%21~%22.%2A-mirror%22%7D%5B1m%5D%29%29
 OK 200 /monitoring/api/datasources/proxy/uid/prometheus/api/v1/query?query=sum%20by%28instance%29%20%28jvm_memory_used_bytes%7Bapplication%3D%22modweave%22%2Carea%3D%22heap%22%7D%29
 OK 200 /monitoring/api/datasources/proxy/uid/loki/loki/api/v1/label/instance/values
-OK 200 /monitoring/api/datasources/proxy/uid/loki/loki/api/v1/query_range?query=%7Bapplication%3D%22modweave%22%7D%20%7C%3D%20%22requestId%3D356dd6267e9de6298e1e9edad6f2ec7c%22&limit=1000
-OK 200 /monitoring/api/datasources/proxy/uid/tempo/api/traces/79c58e78527150970c319cb3dd5cbd83
+OK 200 /monitoring/api/datasources/proxy/uid/loki/loki/api/v1/query_range?query=%7Bapplication%3D%22modweave%22%7D%20%7C%3D%20%22requestId%3D3c720704ffe6ae95c52b355e90947ad0%22&limit=1000
+OK 200 /monitoring/api/datasources/proxy/uid/tempo/api/traces/514c689b3aaff02aad0d14a9f2dfc0fc
 OK 200 /monitoring/api/datasources/proxy/uid/tempo/api/search?q=%7Bresource.service.name%20%3D~%20%22identity%7Ccatalog%7Ccommunity%22%7D
 OK Grafana timeline/metrics, Loki correlation and one distributed trace through all three services
-PASS: 442 checks; results: /Users/walhay/Projects/project-modweave/build/lab6/acceptance.json
+OK 200 /ready
+OK Community instance recreated independently and returned to rotation
+PASS: 494 checks; results: build/lab6/acceptance.json

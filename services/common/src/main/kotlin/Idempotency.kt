@@ -14,6 +14,8 @@ import java.nio.charset.StandardCharsets.UTF_8
 import java.security.MessageDigest
 import java.util.Collections
 import org.springframework.core.annotation.Order
+import org.springframework.http.InvalidMediaTypeException
+import org.springframework.http.MediaType
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.transaction.annotation.Transactional
@@ -79,7 +81,8 @@ class IdempotencyFilter(private val executor: IdempotencyExecutor) : OncePerRequ
     val key = request.getHeader("Idempotency-Key")
     if (key == null ||
         request.method != "POST" ||
-        path !in setOf("/api/v2/comments", "/api/v2/collections")) {
+        path !in setOf("/api/v2/comments", "/api/v2/collections") ||
+        !isFormRequest(request)) {
       chain.doFilter(request, response)
       return
     }
@@ -92,7 +95,13 @@ class IdempotencyFilter(private val executor: IdempotencyExecutor) : OncePerRequ
       problem(response, 413, "Idempotent requests are limited to 64 KiB")
       return
     }
-    val wrapped = BufferedBodyRequest(request, body)
+    val wrapped =
+        try {
+          BufferedBodyRequest(request, body)
+        } catch (_: IllegalArgumentException) {
+          problem(response, 400, "Invalid form encoding")
+          return
+        }
     val output = ContentCachingResponseWrapper(response)
     val username = SecurityContextHolder.getContext().authentication?.name
     if (username == null) {
@@ -100,8 +109,16 @@ class IdempotencyFilter(private val executor: IdempotencyExecutor) : OncePerRequ
       return
     }
     val scope = "$username:${request.contextPath}:$path"
-    val hash =
-        MessageDigest.getInstance("SHA-256").digest(body).joinToString("") { "%02x".format(it) }
+    val digest = MessageDigest.getInstance("SHA-256")
+    digest.update(body)
+    // Keep the original fingerprint for requests with no query string.
+    request.queryString
+        ?.takeIf { it.isNotEmpty() }
+        ?.let { query ->
+          digest.update(0)
+          digest.update(query.toByteArray(UTF_8))
+        }
+    val hash = digest.digest().joinToString("") { "%02x".format(it) }
     try {
       val result =
           executor.execute(scope, key, hash) {
@@ -124,6 +141,16 @@ class IdempotencyFilter(private val executor: IdempotencyExecutor) : OncePerRequ
       output.copyBodyToResponse()
     } catch (_: IdempotencyConflict) {
       problem(response, 409, "Idempotency-Key was already used for a different request")
+    }
+  }
+
+  private fun isFormRequest(request: HttpServletRequest): Boolean {
+    val contentType = request.contentType ?: return false
+    return try {
+      MediaType.APPLICATION_FORM_URLENCODED.equalsTypeAndSubtype(
+          MediaType.parseMediaType(contentType))
+    } catch (_: InvalidMediaTypeException) {
+      false
     }
   }
 
@@ -152,8 +179,7 @@ private class BufferedBodyRequest(request: HttpServletRequest, private val body:
                   }
             }
             parse(request.queryString)
-            if (request.contentType?.startsWith("application/x-www-form-urlencoded") == true)
-                parse(body.toString(UTF_8))
+            parse(body.toString(UTF_8))
           }
           .mapValues { it.value.toTypedArray() }
 

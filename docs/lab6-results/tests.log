@@ -1,89 +1,6 @@
-> Task :ktfmtFormatMain UP-TO-DATE
-> Task :ktfmtFormatScripts NO-SOURCE
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
-WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
-WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
-WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-> Task :ktfmtFormatTest
-> Task :ktfmtFormat
-> Task :api:ktfmtFormatMain UP-TO-DATE
-> Task :api:ktfmtFormatScripts NO-SOURCE
-> Task :api:ktfmtFormatTest NO-SOURCE
-> Task :api:ktfmtFormat UP-TO-DATE
-> Task :catalog:ktfmtFormatMain UP-TO-DATE
-> Task :catalog:ktfmtFormatScripts NO-SOURCE
-> Task :catalog:ktfmtFormatTest NO-SOURCE
-> Task :catalog:ktfmtFormat UP-TO-DATE
-> Task :community:ktfmtFormatMain UP-TO-DATE
-> Task :community:ktfmtFormatScripts NO-SOURCE
-> Task :community:ktfmtFormatTest NO-SOURCE
-> Task :community:ktfmtFormat UP-TO-DATE
-> Task :domain:ktfmtFormatMain UP-TO-DATE
-> Task :domain:ktfmtFormatScripts NO-SOURCE
-> Task :domain:ktfmtFormatTest NO-SOURCE
-> Task :domain:ktfmtFormat UP-TO-DATE
-> Task :identity:ktfmtFormatMain UP-TO-DATE
-> Task :identity:ktfmtFormatScripts NO-SOURCE
-> Task :identity:ktfmtFormatTest NO-SOURCE
-> Task :identity:ktfmtFormat UP-TO-DATE
-> Task :persistence:ktfmtFormatMain UP-TO-DATE
-> Task :persistence:ktfmtFormatScripts NO-SOURCE
-> Task :persistence:ktfmtFormatTest NO-SOURCE
-> Task :persistence:ktfmtFormat UP-TO-DATE
-> Task :service-common:ktfmtFormatMain UP-TO-DATE
-> Task :service-common:ktfmtFormatScripts NO-SOURCE
-> Task :service-common:ktfmtFormatTest NO-SOURCE
-> Task :service-common:ktfmtFormat UP-TO-DATE
 > Task :ktfmtCheckMain UP-TO-DATE
 > Task :ktfmtCheckScripts NO-SOURCE
-> Task :ktfmtCheckTest
-
-> Task :lintOpenApi
-validating openapi/openapi.yaml using lint rules for api 'modweave'...
-openapi/openapi.yaml: validated in 123ms
-
-validating openapi/arazzo.yaml using lint rules for api 'mock'...
-openapi/arazzo.yaml: validated in 3ms
-
-Woohoo! Your API descriptions are valid. 🎉
-
-
+> Task :ktfmtCheckTest UP-TO-DATE
 > Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :api:ktfmtCheckMain UP-TO-DATE
 > Task :api:ktfmtCheckScripts NO-SOURCE
@@ -114,22 +31,81 @@ Woohoo! Your API descriptions are valid. 🎉
 > Task :persistence:jar UP-TO-DATE
 > Task :compileKotlin UP-TO-DATE
 > Task :compileJava NO-SOURCE
+
+> Task :lintOpenApi
+validating openapi/openapi.yaml using lint rules for api 'modweave'...
+openapi/openapi.yaml: validated in 115ms
+
+validating openapi/arazzo.yaml using lint rules for api 'mock'...
+openapi/arazzo.yaml: validated in 2ms
+
+Woohoo! Your API descriptions are valid. 🎉
+
+
 > Task :buildOpenApi UP-TO-DATE
 > Task :processResources UP-TO-DATE
 > Task :classes UP-TO-DATE
 > Task :jar UP-TO-DATE
+> Task :compileTestKotlin UP-TO-DATE
+> Task :compileTestJava NO-SOURCE
 > Task :processTestResources UP-TO-DATE
+> Task :testClasses UP-TO-DATE
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :test
+
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-29 14:02:47 [tomcat-shutdown] INFO  o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] DEBUG o.s.w.c.s.GenericWebApplicationContext - Closing org.springframework.web.context.support.GenericWebApplicationContext@7eec5837, started on Sun Nov 29 14:02:39 MSK 2026
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] DEBUG o.s.w.c.s.GenericWebApplicationContext - Closing org.springframework.web.context.support.GenericWebApplicationContext@353430e0, started on Sun Nov 29 14:02:41 MSK 2026
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown completed.
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown completed.
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Shutdown completed.
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Shutdown completed.
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Shutdown completed.
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown completed.
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Shutdown initiated...
+2026-11-29 14:02:47 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Shutdown completed.
+
 > Task :api:compileTestKotlin NO-SOURCE
 > Task :api:compileTestJava NO-SOURCE
 > Task :api:processTestResources NO-SOURCE
 > Task :api:testClasses UP-TO-DATE
 > Task :api:test NO-SOURCE
-> Task :api:check UP-TO-DATE
 > Task :catalog:ktfmtCheckMain UP-TO-DATE
 > Task :catalog:ktfmtCheckScripts NO-SOURCE
 > Task :catalog:ktfmtCheckTest NO-SOURCE
 > Task :catalog:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :service-common:ktfmtCheckMain UP-TO-DATE
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
+WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jetbrains.kotlin.com.intellij.util.containers.Unsafe (file:/Users/walhay/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.3.0/dfa7ae7e29f042fe2abf0708315aa367989bb07d/kotlin-compiler-embeddable-2.3.0.jar)
+WARNING: Please consider reporting this to the maintainers of class org.jetbrains.kotlin.com.intellij.util.containers.Unsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+> Task :service-common:ktfmtCheckMain
 > Task :service-common:ktfmtCheckScripts NO-SOURCE
 > Task :service-common:ktfmtCheckTest NO-SOURCE
 > Task :service-common:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -137,117 +113,83 @@ Woohoo! Your API descriptions are valid. 🎉
 > Task :service-common:compileJava NO-SOURCE
 > Task :service-common:processResources NO-SOURCE
 > Task :service-common:classes UP-TO-DATE
-> Task :service-common:jar UP-TO-DATE
-> Task :catalog:compileKotlin UP-TO-DATE
-> Task :catalog:compileJava NO-SOURCE
+> Task :service-common:jar
 > Task :catalog:processResources UP-TO-DATE
-> Task :catalog:classes UP-TO-DATE
-> Task :catalog:jar UP-TO-DATE
-> Task :catalog:compileTestKotlin NO-SOURCE
-> Task :catalog:compileTestJava NO-SOURCE
 > Task :catalog:processTestResources NO-SOURCE
-> Task :catalog:testClasses UP-TO-DATE
-> Task :catalog:test NO-SOURCE
-> Task :catalog:check UP-TO-DATE
 > Task :community:ktfmtCheckMain UP-TO-DATE
 > Task :community:ktfmtCheckScripts NO-SOURCE
 > Task :community:ktfmtCheckTest NO-SOURCE
 > Task :community:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :community:compileKotlin UP-TO-DATE
+> Task :catalog:compileKotlin
+> Task :catalog:compileJava NO-SOURCE
+> Task :catalog:classes UP-TO-DATE
+> Task :catalog:resolveMainClassName UP-TO-DATE
+> Task :community:compileKotlin
+> Task :catalog:bootJar
+> Task :catalog:jar UP-TO-DATE
+> Task :catalog:compileTestKotlin NO-SOURCE
+> Task :catalog:compileTestJava NO-SOURCE
+> Task :catalog:testClasses UP-TO-DATE
+> Task :catalog:test NO-SOURCE
 > Task :community:compileJava NO-SOURCE
 > Task :community:processResources UP-TO-DATE
 > Task :community:classes UP-TO-DATE
+> Task :community:resolveMainClassName UP-TO-DATE
+> Task :community:bootJar
 > Task :community:jar UP-TO-DATE
 > Task :community:compileTestKotlin NO-SOURCE
 > Task :community:compileTestJava NO-SOURCE
 > Task :community:processTestResources NO-SOURCE
 > Task :community:testClasses UP-TO-DATE
 > Task :community:test NO-SOURCE
-> Task :community:check UP-TO-DATE
 > Task :domain:compileTestKotlin NO-SOURCE
 > Task :domain:compileTestJava NO-SOURCE
 > Task :domain:processTestResources NO-SOURCE
 > Task :domain:testClasses UP-TO-DATE
 > Task :domain:test NO-SOURCE
-> Task :domain:check UP-TO-DATE
 > Task :identity:ktfmtCheckMain UP-TO-DATE
 > Task :identity:ktfmtCheckScripts NO-SOURCE
 > Task :identity:ktfmtCheckTest NO-SOURCE
 > Task :identity:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :identity:compileKotlin UP-TO-DATE
-> Task :identity:compileJava NO-SOURCE
 > Task :identity:processResources UP-TO-DATE
-> Task :identity:classes UP-TO-DATE
-> Task :identity:jar UP-TO-DATE
-> Task :identity:compileTestKotlin NO-SOURCE
-> Task :identity:compileTestJava NO-SOURCE
 > Task :identity:processTestResources NO-SOURCE
-> Task :identity:testClasses UP-TO-DATE
-> Task :identity:test NO-SOURCE
-> Task :identity:check UP-TO-DATE
 > Task :persistence:compileTestKotlin NO-SOURCE
 > Task :persistence:compileTestJava NO-SOURCE
 > Task :persistence:processTestResources NO-SOURCE
 > Task :persistence:testClasses UP-TO-DATE
 > Task :persistence:test NO-SOURCE
-> Task :persistence:check UP-TO-DATE
 > Task :service-common:compileTestKotlin NO-SOURCE
 > Task :service-common:compileTestJava NO-SOURCE
 > Task :service-common:processTestResources NO-SOURCE
 > Task :service-common:testClasses UP-TO-DATE
 > Task :service-common:test NO-SOURCE
-> Task :service-common:check UP-TO-DATE
-> Task :ktfmtCheck
+> Task :check
+> Task :api:check UP-TO-DATE
+> Task :catalog:check UP-TO-DATE
+> Task :community:check UP-TO-DATE
+> Task :domain:check UP-TO-DATE
+> Task :persistence:check UP-TO-DATE
+> Task :service-common:check
+> Task :ktfmtCheck UP-TO-DATE
 > Task :api:ktfmtCheck UP-TO-DATE
 > Task :catalog:ktfmtCheck UP-TO-DATE
 > Task :community:ktfmtCheck UP-TO-DATE
 > Task :domain:ktfmtCheck UP-TO-DATE
 > Task :identity:ktfmtCheck UP-TO-DATE
 > Task :persistence:ktfmtCheck UP-TO-DATE
-> Task :service-common:ktfmtCheck UP-TO-DATE
-> Task :compileTestKotlin
-> Task :compileTestJava NO-SOURCE
-> Task :testClasses UP-TO-DATE
-Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
-> Task :test
+> Task :service-common:ktfmtCheck
+> Task :identity:compileKotlin
+> Task :identity:compileJava NO-SOURCE
+> Task :identity:classes UP-TO-DATE
+> Task :identity:resolveMainClassName UP-TO-DATE
+> Task :identity:bootJar
+> Task :identity:jar UP-TO-DATE
+> Task :identity:compileTestKotlin NO-SOURCE
+> Task :identity:compileTestJava NO-SOURCE
+> Task :identity:testClasses UP-TO-DATE
+> Task :identity:test NO-SOURCE
+> Task :identity:check UP-TO-DATE
 
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] DEBUG o.s.w.c.s.GenericWebApplicationContext - Closing org.springframework.web.context.support.GenericWebApplicationContext@5792c08c, started on Thu Nov 19 01:15:39 MSK 2026
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-19 01:16:25 [tomcat-shutdown] INFO  o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] DEBUG o.s.w.c.s.GenericWebApplicationContext - Closing org.springframework.web.context.support.GenericWebApplicationContext@7242c801, started on Thu Nov 19 01:16:10 MSK 2026
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown completed.
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown completed.
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Shutdown completed.
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Shutdown completed.
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Shutdown completed.
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown completed.
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Shutdown initiated...
-2026-11-19 01:16:25 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Shutdown completed.
-
-> Task :check
-
-BUILD SUCCESSFUL in 59s
-43 actionable tasks: 5 executed, 38 up-to-date
+BUILD SUCCESSFUL in 49s
+40 actionable tasks: 10 executed, 30 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
