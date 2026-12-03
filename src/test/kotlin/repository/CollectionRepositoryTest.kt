@@ -2,8 +2,6 @@ package git.walhay.modweave.repository
 
 import git.walhay.modweave.domain.collection.Collection
 import git.walhay.modweave.domain.collection.CollectionRepository
-import git.walhay.modweave.domain.common.paging.PageRequest
-import git.walhay.modweave.domain.common.paging.SortOrder
 import git.walhay.modweave.domain.game.Game
 import git.walhay.modweave.domain.mod.Mod
 import git.walhay.modweave.domain.mod.ModId
@@ -65,7 +63,7 @@ class CollectionRepositoryTest : PostgresTestTemplate() {
             name = "Favorites",
             description = "fav mods",
             owner = owner.username,
-            mods = mutableListOf(mod),
+            modIds = mutableListOf(mod.id),
         ),
     )
   }
@@ -114,25 +112,20 @@ class CollectionRepositoryTest : PostgresTestTemplate() {
   @Test
   fun `reordering and removing collection items survives reload`() {
     val collection = seedCollection()
-    val original = collection.mods.single()
+    val originalId = collection.modIds.single()
+    val original = modRepository.findById(originalId)!!
     val second = modRepository.save(original.copy(id = ModId("mod2"), name = "Mod 2"))
-    collection.mods.add(0, second)
+    collection.modIds.add(0, second.id)
     collectionRepository.save(collection)
     entityManager.flush()
     entityManager.clear()
     assertEquals(
-        listOf(second.id, original.id),
-        collectionRepository.findById(collection.id)!!.mods.map { it.id })
-    val ordered =
-        modRepository.findModsInCollection(
-            collection.id, PageRequest(0, 10, listOf(SortOrder("index"))))
-    assertEquals(listOf(second.id, original.id), ordered.content.map { it.id })
-    collection.mods.removeAt(1)
+        listOf(second.id, original.id), collectionRepository.findById(collection.id)!!.modIds)
+    collection.modIds.removeAt(1)
     collectionRepository.save(collection)
     entityManager.flush()
     entityManager.clear()
-    assertEquals(
-        listOf(second.id), collectionRepository.findById(collection.id)!!.mods.map { it.id })
+    assertEquals(listOf(second.id), collectionRepository.findById(collection.id)!!.modIds)
     assertNotNull(modRepository.findById(original.id))
   }
 
@@ -141,10 +134,9 @@ class CollectionRepositoryTest : PostgresTestTemplate() {
     val first = seedCollection()
     val second =
         collectionRepository.save(
-            Collection("Other", null, first.owner, first.mods.toMutableList()))
+            Collection("Other", null, first.owner, first.modIds.toMutableList()))
     entityManager.flush()
     entityManager.clear()
-    assertEquals(
-        first.mods.single().id, collectionRepository.findById(second.id)!!.mods.single().id)
+    assertEquals(first.modIds.single(), collectionRepository.findById(second.id)!!.modIds.single())
   }
 }

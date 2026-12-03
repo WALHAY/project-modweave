@@ -5,13 +5,27 @@ COPY --from=node /usr/local/ /usr/local/
 WORKDIR /workspace
 COPY gradlew settings.gradle build.gradle redocly.yaml ./
 COPY gradle/ gradle/
-COPY layers/ layers/
-COPY services/ services/
-COPY src/ src/
-COPY sql/ sql/
+COPY services/common/ services/common/
+COPY services/identity/build.gradle services/identity/build.gradle
+COPY services/catalog/build.gradle services/catalog/build.gradle
+COPY services/community/build.gradle services/community/build.gradle
+COPY src/main/resources/application.yaml src/main/resources/application.yaml
 COPY openapi/ openapi/
-RUN --mount=type=cache,target=/root/.gradle --mount=type=cache,target=/root/.npm \
-    chmod +x gradlew && ./gradlew --no-daemon --max-workers=2 :identity:bootJar :catalog:bootJar :community:bootJar
+
+FROM build AS identity-build
+COPY services/identity/src/ services/identity/src/
+RUN --mount=type=cache,target=/root/.gradle,sharing=locked --mount=type=cache,target=/root/.npm \
+    ./gradlew --no-daemon --max-workers=2 :identity:bootJar
+
+FROM build AS catalog-build
+COPY services/catalog/src/ services/catalog/src/
+RUN --mount=type=cache,target=/root/.gradle,sharing=locked --mount=type=cache,target=/root/.npm \
+    ./gradlew --no-daemon --max-workers=2 :catalog:bootJar
+
+FROM build AS community-build
+COPY services/community/src/ services/community/src/
+RUN --mount=type=cache,target=/root/.gradle,sharing=locked --mount=type=cache,target=/root/.npm \
+    ./gradlew --no-daemon --max-workers=2 :community:bootJar
 
 FROM azul/zulu-openjdk:25-jre AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
@@ -22,10 +36,10 @@ USER 10001:10001
 ENTRYPOINT ["java", "-javaagent:/opt/otel-agent.jar", "-jar", "/app/service.jar"]
 
 FROM runtime AS identity
-COPY --from=build /workspace/services/identity/build/libs/identity.jar /app/service.jar
+COPY --from=identity-build /workspace/services/identity/build/libs/identity.jar /app/service.jar
 
 FROM runtime AS catalog
-COPY --from=build /workspace/services/catalog/build/libs/catalog.jar /app/service.jar
+COPY --from=catalog-build /workspace/services/catalog/build/libs/catalog.jar /app/service.jar
 
 FROM runtime AS community
-COPY --from=build /workspace/services/community/build/libs/community.jar /app/service.jar
+COPY --from=community-build /workspace/services/community/build/libs/community.jar /app/service.jar

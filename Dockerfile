@@ -5,14 +5,13 @@ COPY --from=node /usr/local/ /usr/local/
 WORKDIR /workspace
 COPY gradlew settings.gradle build.gradle redocly.yaml ./
 COPY gradle/ gradle/
-COPY layers/ layers/
 COPY services/ services/
 COPY src/ src/
 COPY sql/ sql/
 COPY openapi/ openapi/
-RUN --mount=type=cache,target=/root/.gradle \
+RUN --mount=type=cache,target=/root/.gradle,sharing=locked \
     --mount=type=cache,target=/root/.npm \
-    chmod +x gradlew && ./gradlew --no-daemon --max-workers=2 bootJar && \
+    chmod +x gradlew && ./gradlew --no-daemon --max-workers=2 :bootJar && \
     npx --yes @redocly/cli@2.58.2 bundle openapi/openapi.yaml \
       --output build/generated/openapi/openapi.json
 

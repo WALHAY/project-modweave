@@ -1,8 +1,6 @@
 package git.walhay.modweave.regression
 
 import git.walhay.modweave.api.version.*
-import git.walhay.modweave.domain.collection.CollectionRepository
-import git.walhay.modweave.domain.comment.CommentRepository
 import git.walhay.modweave.domain.common.paging.Page
 import git.walhay.modweave.domain.common.paging.PageRequest
 import git.walhay.modweave.domain.common.paging.PageSizePolicy
@@ -15,6 +13,7 @@ import git.walhay.modweave.domain.mod.Mod
 import git.walhay.modweave.domain.mod.ModId
 import git.walhay.modweave.domain.mod.ModRepository
 import git.walhay.modweave.domain.security.AccessSecurity
+import git.walhay.modweave.domain.security.CatalogAccessSecurity
 import git.walhay.modweave.domain.user.UserId
 import git.walhay.modweave.domain.version.*
 import git.walhay.modweave.domain.version.VersionCreateCommand
@@ -40,15 +39,11 @@ class ServiceSecurityTest {
   @Configuration(proxyBeanMethods = false)
   @EnableMethodSecurity(proxyTargetClass = true)
   @EnableCaching(proxyTargetClass = true)
-  @Import(VersionService::class, AccessSecurity::class)
+  @Import(VersionService::class, AccessSecurity::class, CatalogAccessSecurity::class)
   class Config {
     @Bean fun mods(): ModRepository = mock(ModRepository::class.java)
 
     @Bean fun versions(): VersionRepository = mock(VersionRepository::class.java)
-
-    @Bean fun collections(): CollectionRepository = mock(CollectionRepository::class.java)
-
-    @Bean fun comments(): CommentRepository = mock(CommentRepository::class.java)
 
     @Bean
     fun storage(): git.walhay.modweave.domain.storage.ISimpleStorageService =

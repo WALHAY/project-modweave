@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
 import org.springframework.context.annotation.Import
+import org.springframework.security.authentication.AuthenticationManager
 import org.springframework.security.authentication.AuthenticationServiceException
 import org.springframework.security.core.userdetails.User
 import org.springframework.security.core.userdetails.UserDetailsService
@@ -42,6 +43,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers.*
     SecurityConfiguration::class,
     BearerProblemHandler::class,
     JwtConfiguration::class,
+    JwtIssuerConfiguration::class,
     CurrentUserJwtConverter::class,
     JwtService::class,
     WebConfiguration::class,
@@ -54,6 +56,7 @@ class ApiRoutingTest {
   @MockitoBean lateinit var mods: ModService
   @MockitoBean lateinit var versions: VersionService
   @MockitoBean lateinit var users: UserDetailsService
+  @MockitoBean lateinit var authenticationManager: AuthenticationManager
 
   @Test
   fun `account dependency outage is retryable while deleted accounts remain unauthorized`() {

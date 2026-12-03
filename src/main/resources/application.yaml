@@ -17,7 +17,7 @@ spring:
     type: redis
     redis:
       time-to-live: 1h
-      key-prefix: "modweave:domain-v2:"
+      key-prefix: "modweave:${SERVICE_NAME:monolith}:domain-v3:"
       cache-null-values: false
   data:
     redis:

@@ -23,7 +23,8 @@ class JwtTest {
           Duration.ofMinutes(15),
           Duration.ofDays(30))
   private val config = JwtConfiguration(properties)
-  private val jwt = JwtService(properties, config.jwtEncoder(), config.refreshJwtDecoder())
+  private val issuer = JwtIssuerConfiguration(properties)
+  private val jwt = JwtService(properties, issuer.jwtEncoder(), issuer.refreshJwtDecoder())
   private val user = User.withUsername("owner").password("password").roles("USER").build()
 
   @Test
@@ -60,7 +61,7 @@ class JwtTest {
               .claim("type", "access")
       expiration?.let { claims.expiresAt(it) }
       subject?.let { claims.subject(it) }
-      return config
+      return issuer
           .jwtEncoder()
           .encode(
               JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims.build()))

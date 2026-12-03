@@ -4,7 +4,7 @@ import git.walhay.modweave.api.category.CategoryController
 import git.walhay.modweave.api.comment.CommentController
 import git.walhay.modweave.api.common.apiLink
 import git.walhay.modweave.api.game.GameResponseDto
-import git.walhay.modweave.api.mod.ModResponseDto
+import git.walhay.modweave.api.mod.toModResponseDto
 import git.walhay.modweave.domain.game.*
 import git.walhay.modweave.domain.mod.*
 import git.walhay.modweave.domain.user.UserId
@@ -49,7 +49,7 @@ class ApiLinksTest {
               imagePath = "internal/key.png",
               publisherId = UserId("owner"),
               gameId = GameId("game"))
-      val image = ModResponseDto.fromMod(mod).imagePath
+      val image = mod.toModResponseDto().imagePath
       assertEquals("/gateway/api/v2/mods/мод + тест/image", URI.create(image).path)
       assertTrue(image.contains("%2B"))
       assertFalse(image.contains("internal"))

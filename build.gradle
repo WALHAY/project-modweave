@@ -44,9 +44,10 @@ allprojects {
 apply plugin: 'org.springframework.boot'
 
 dependencies {
-  implementation project(':domain')
-  implementation project(':persistence')
-  implementation project(':api')
+  implementation project(':service-common')
+  implementation project(':identity')
+  implementation project(':catalog')
+  implementation project(':community')
   implementation 'org.springframework.boot:spring-boot-starter-data-redis'
   implementation 'org.springframework.boot:spring-boot-starter-cache'
   implementation 'org.springframework.boot:spring-boot-starter-actuator'

@@ -10,7 +10,9 @@
 | Catalog | Игры, категории, публикация и модерация модов/версий, файлы и S3 | `games`, `categories`, `mods`, `mods_categories`, `mod_versions`, `mod_files`, `storage_cleanup_tasks` | Остальные разделы каталога |
 | Community | Обсуждение модов и пользовательские подборки | `comments`, `collections`, `collections_mods`, `idempotency_requests` | `/comments`, `/collections` |
 
-У каждого сервиса собственный Gradle-модуль, исполняемый JAR, Docker target и образ. Например, `docker compose -f compose.lab6.yaml build community-1` собирает образ Community; `up -d --no-deps community-1 community-2 community-3 community-mirror` обновляет только его экземпляры. NGINX обновляет адреса upstream через Docker DNS каждые 5 секунд: смена IP контейнера не требует перезапуска gateway. Общие исходники слоёв №3 используются как библиотеки: запуск импортирует только контроллеры, доменные операции и репозитории своего бизнеса. В Identity и Community JDBC-адаптеры не гидратируют чужие JPA-сущности; сведения о публикациях и пользователях запрашиваются через контракт.
+Каждый модуль в `services/` владеет своими контроллерами, бизнес-операциями, JPA-сущностями и репозиториями. Сервисы получают сведения других владельцев через внутренний REST API. Подборка в Community хранит упорядоченный список ID модов. Catalog разрешает эти ID в данные опубликованных модов по запросу. `service-common` содержит DTO контрактов и общую инфраструктуру HTTP, безопасности, пагинации и корреляции запросов. Приложение для предыдущих лабораторных подключает те же модули и вызывает операции внутри процесса через локальные адаптеры.
+
+У каждого сервиса собственный исполняемый JAR и Docker target. Команда `docker compose -f compose.lab6.yaml build community-1` собирает Community и его общую библиотеку. Команда `up -d --no-deps community-1 community-2 community-3 community-mirror` обновляет экземпляры Community. NGINX обновляет адреса upstream через Docker DNS каждые 5 секунд.
 
 Сохраняется одна схема PostgreSQL с отдельными ролями `mw_{identity,catalog,community}_{writer,reader}`. Роли видят только свои таблицы; внешние ключи и каскадное удаление сохраняют существующую целостность. Это компромисс миграции: приложения развёртываются независимо, но схема, FK и доступность общей БД остаются общей зависимостью. Для полной независимости хранения потребуется заменить межсервисные FK событиями и локальными проекциями. Сейчас эта дополнительная миграция не нужна для выбранных сценариев.
 
@@ -18,13 +20,13 @@
 
 Внешняя OpenAPI и 39 operationId сохранены; схема и исходники находятся в `openapi/`. Версии v1/v2, формы, multipart, изображения, скачивание и ссылки продолжают работать через основную версию и зеркало.
 
-Внутренние DTO определены в `services/common/src/main/kotlin/InternalContracts.kt`, адаптеры — в `RemoteQueries.kt`. Все существенные вызовы — синхронные REST GET через внутренний порт NGINX 8085. Порт не публикуется; требуется `X-Service-Key`, а публичный gateway очищает этот заголовок. Ответы JSON, даты ISO LocalDateTime, UUID строкой. DTO не содержат паролей, bearer-токенов или сериализованных JPA-сущностей.
+Внутренние DTO и пути определены в `services/common/src/main/kotlin/InternalContracts.kt`. Контроллеры и адаптеры чтения находятся в модулях соответствующих сервисов. Сервисы выполняют синхронные REST GET через внутренний порт NGINX 8085 с заголовком `X-Service-Key`. NGINX очищает этот заголовок на публичном входе. В ответах JSON даты передаются в формате ISO LocalDateTime, UUID передаются строками.
 
 | Вызывающий → владелец | Путь `/internal/v2/…` | Результат | Причина синхронного вызова |
 |---|---|---|---|
 | Catalog/Community → Identity | `identity/users/{username}` | AccountView: username, name, email, isAdmin, registerDate | Авторизацию нужно проверить по текущим ролям до бизнес-операции |
 | Community → Catalog | `catalog/mods/{id}` | ModView: id, name, description, imagePath, creationDate, publisherId, gameId, categories | Перед комментарием или добавлением в подборку проверить существование и видимость мода |
-| Community → Catalog | `catalog/mods?ids=…` | ModListView: content ModView[]; только опубликованные моды | Пользователь ожидает сразу получить доступные элементы подборки |
+| Community → Catalog | `catalog/mods?ids=…` | ModListView: до 50 ID за вызов, опубликованные моды в порядке ID запроса | Community применяет пагинацию после фильтрации по видимости и рассчитывает точный размер списка |
 | Identity → Catalog | `catalog/users/{username}/mods?page=…&size=…&sort=…` | ModPageView: content, page, size, totalElements, totalPages | Ответ старого `/users/{username}/mods` требует страницу публикаций |
 | Identity → Community | `community/users/{username}/collections?page=…&size=…&sort=…` | CollectionPageView; элемент: id, name, description, owner | Ответ профиля требует страницу подборок |
 | Readiness → владельцы | `{owner}/ready` | `{ "status": "UP" }` либо 503/DOWN | Проверить собственные БД/Redis перед готовностью всего маршрута |

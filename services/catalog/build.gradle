@@ -1,1 +1,11 @@
 apply from: rootProject.file('gradle/scripts/service.gradle')
+
+dependencies {
+  implementation 'commons-io:commons-io:2.16.1'
+  implementation platform("software.amazon.awssdk:bom:${rootProject.awsSdkVersion}")
+  implementation('software.amazon.awssdk:s3') {
+    exclude group: 'software.amazon.awssdk', module: 'apache-client'
+    exclude group: 'software.amazon.awssdk', module: 'netty-nio-client'
+  }
+  implementation 'software.amazon.awssdk:url-connection-client'
+}

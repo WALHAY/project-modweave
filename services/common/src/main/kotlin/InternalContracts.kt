@@ -1,32 +1,24 @@
 package git.walhay.services.common
 
-import git.walhay.modweave.domain.category.CategoryId
-import git.walhay.modweave.domain.collection.Collection
-import git.walhay.modweave.domain.collection.CollectionId
 import git.walhay.modweave.domain.common.paging.Page
-import git.walhay.modweave.domain.game.GameId
-import git.walhay.modweave.domain.mod.Mod
-import git.walhay.modweave.domain.mod.ModId
-import git.walhay.modweave.domain.user.User
-import git.walhay.modweave.domain.user.UserId
 import java.time.LocalDateTime
 import java.util.UUID
 
-/** Internal contracts deliberately omit passwords, JPA objects and authorization tokens. */
+object InternalRoutes {
+  const val ACCOUNT = "/internal/v2/identity/users/{username}"
+  const val MODS = "/internal/v2/catalog/mods"
+  const val MOD = "$MODS/{id}"
+  const val USER_MODS = "/internal/v2/catalog/users/{username}/mods"
+  const val USER_COLLECTIONS = "/internal/v2/community/users/{username}/collections"
+}
+
 data class AccountView(
     val username: String,
     val name: String,
     val email: String,
     val isAdmin: Boolean,
-    val registerDate: LocalDateTime
-) {
-  fun toDomain() = User(UserId(username), name, email, "", registerDate, isAdmin)
-
-  companion object {
-    fun from(user: User) =
-        AccountView(user.username.value, user.name, user.email, user.isAdmin, user.registerDate)
-  }
-}
+    val registerDate: LocalDateTime,
+)
 
 data class ModView(
     val id: String,
@@ -36,86 +28,38 @@ data class ModView(
     val creationDate: LocalDateTime,
     val publisherId: String,
     val gameId: String,
-    val categories: List<String>
-) {
-  fun toDomain() =
-      Mod(
-          ModId(id),
-          name,
-          description,
-          imagePath,
-          creationDate,
-          UserId(publisherId),
-          GameId(gameId),
-          categories.map(::CategoryId).toSet())
+    val categories: List<String>,
+)
 
+data class ModListView(val content: List<ModView>) {
   companion object {
-    fun from(mod: Mod) =
-        ModView(
-            mod.id.value,
-            mod.name,
-            mod.description,
-            mod.imagePath,
-            mod.creationDate,
-            mod.publisherId.value,
-            mod.gameId.value,
-            mod.categories.map { it.value })
+    const val MAX_IDS = 50
   }
 }
-
-data class ModListView(val content: List<ModView>)
 
 data class ModPageView(
     val content: List<ModView>,
     val page: Int,
     val size: Int,
     val totalElements: Long,
-    val totalPages: Int
+    val totalPages: Int,
 ) {
-  fun toDomain() = Page(content.map { it.toDomain() }, page, size, totalElements, totalPages)
-
-  companion object {
-    fun from(page: Page<Mod>) =
-        ModPageView(
-            page.content.map(ModView::from),
-            page.page,
-            page.size,
-            page.totalElements,
-            page.totalPages)
-  }
+  fun toPage() = Page(content, page, size, totalElements, totalPages)
 }
 
 data class CollectionView(
     val id: UUID,
     val name: String,
     val description: String?,
-    val owner: String
-) {
-  fun toDomain() = Collection(CollectionId(id), name, description, UserId(owner))
-
-  companion object {
-    fun from(collection: Collection) =
-        CollectionView(
-            collection.id.value, collection.name, collection.description, collection.owner.value)
-  }
-}
+    val owner: String,
+)
 
 data class CollectionPageView(
     val content: List<CollectionView>,
     val page: Int,
     val size: Int,
     val totalElements: Long,
-    val totalPages: Int
+    val totalPages: Int,
 ) {
-  fun toDomain() = Page(content.map { it.toDomain() }, page, size, totalElements, totalPages)
-
-  companion object {
-    fun from(page: Page<Collection>) =
-        CollectionPageView(
-            page.content.map(CollectionView::from),
-            page.page,
-            page.size,
-            page.totalElements,
-            page.totalPages)
-  }
+  fun toPage() = Page(content, page, size, totalElements, totalPages)
 }

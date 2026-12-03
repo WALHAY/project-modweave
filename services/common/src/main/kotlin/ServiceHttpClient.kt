@@ -1,6 +1,7 @@
 package git.walhay.services.common
 
 import git.walhay.modweave.api.common.UpstreamUnavailableException
+import git.walhay.modweave.domain.common.paging.SortOrder
 import io.opentelemetry.api.trace.Span
 import java.net.http.HttpClient
 import java.time.Duration
@@ -38,6 +39,7 @@ class ServiceHttpClient(
       path: String,
       type: Class<T>,
       query: Map<String, List<String>> = emptyMap(),
+      pathVariables: Map<String, String> = emptyMap(),
       maxAttempts: Int = 3,
   ): T {
     val request =
@@ -54,7 +56,7 @@ class ServiceHttpClient(
                   query.forEach { (name, values) ->
                     values.forEach { builder.queryParam(name, it) }
                   }
-                  builder.build()
+                  builder.build(pathVariables)
                 }
                 .headers { headers ->
                   headers.set("X-Service-Key", secret)
@@ -85,3 +87,12 @@ class ServiceHttpClient(
     throw UpstreamUnavailableException(service, failure)
   }
 }
+
+fun pageQuery(page: Int, size: Int, sort: List<SortOrder>): Map<String, List<String>> =
+    mapOf(
+        "page" to listOf(page.toString()),
+        "size" to listOf(size.toString()),
+        "sort" to
+            sort.map {
+              "${it.property},${it.direction.name.lowercase()}${if (it.ignoreCase) ",ignorecase" else ""}"
+            })
